@@ -4,6 +4,7 @@ import {
   BarChartOutlined,
   BookOutlined,
   FileTextOutlined,
+  FormOutlined,
   LogoutOutlined,
   ReadOutlined,
   SolutionOutlined,
@@ -32,7 +33,9 @@ export default function MainLayout() {
         ? '/exams'
         : location.pathname.startsWith('/analysis')
           ? '/analysis'
-          : '/plans'
+          : location.pathname.startsWith('/papers')
+            ? '/papers'
+            : '/plans'
 
   return (
     <Layout className="app-shell">
@@ -52,6 +55,7 @@ export default function MainLayout() {
             { key: '/lessons', icon: <BookOutlined />, label: '课次备课' },
             { key: '/exams', icon: <SolutionOutlined />, label: '真题库' },
             { key: '/analysis', icon: <BarChartOutlined />, label: '考点分析' },
+            { key: '/papers', icon: <FormOutlined />, label: '组卷中心' },
             { key: '/graph', icon: <ApartmentOutlined />, label: '知识图谱' },
           ]}
           onClick={({ key }) => navigate(key)}

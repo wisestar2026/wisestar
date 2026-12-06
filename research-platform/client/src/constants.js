@@ -44,3 +44,8 @@ export const DIFFICULTY_OPTIONS = [
   { value: '中等', label: '中等' },
   { value: '困难', label: '困难' },
 ]
+
+export const PAPER_VIEWS = [
+  { value: 'STUDENT', label: '学生卷' },
+  { value: 'TEACHER', label: '教师卷' },
+]

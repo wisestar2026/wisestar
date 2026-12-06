@@ -11,6 +11,9 @@ const LessonEditPage = lazy(() => import('./pages/LessonEditPage'))
 const ExamListPage = lazy(() => import('./pages/ExamListPage'))
 const ExamEditPage = lazy(() => import('./pages/ExamEditPage'))
 const AnalysisPage = lazy(() => import('./pages/AnalysisPage'))
+const PaperListPage = lazy(() => import('./pages/PaperListPage'))
+const PaperEditPage = lazy(() => import('./pages/PaperEditPage'))
+const PaperTemplatesPage = lazy(() => import('./pages/PaperTemplatesPage'))
 
 const basename = (import.meta.env.BASE_URL || '/').replace(/\/$/, '') || '/'
 
@@ -34,6 +37,10 @@ export default function App() {
             <Route path="exams" element={<ExamListPage />} />
             <Route path="exams/:id" element={<ExamEditPage />} />
             <Route path="analysis" element={<AnalysisPage />} />
+            <Route path="papers" element={<PaperListPage />} />
+            <Route path="papers/new" element={<PaperEditPage />} />
+            <Route path="papers/templates" element={<PaperTemplatesPage />} />
+            <Route path="papers/:id" element={<PaperEditPage />} />
             <Route path="graph" element={<KnowledgeGraphPage />} />
           </Route>
           <Route path="*" element={<Navigate to="/plans" replace />} />

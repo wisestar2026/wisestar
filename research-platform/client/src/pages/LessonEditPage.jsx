@@ -266,6 +266,13 @@ export default function LessonEditPage() {
           </Title>
           <Tag color={meta.color}>{meta.label}</Tag>
           <span className="spacer" />
+          <Button
+            onClick={() =>
+              navigate(`/papers/new?name=${encodeURIComponent(`${lesson.title} 练习卷`)}`)
+            }
+          >
+            去组卷
+          </Button>
           {lesson.status === 'DRAFT' && (
             <Button
               type="primary"

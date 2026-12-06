@@ -161,6 +161,49 @@ CREATE TABLE IF NOT EXISTS t_research_exam_question (
 );
 CREATE INDEX IF NOT EXISTS idx_research_exam_question_paper ON t_research_exam_question (paper_id, sort_no);
 
+CREATE TABLE IF NOT EXISTS t_research_paper (
+    id VARCHAR(32) NOT NULL,
+    name VARCHAR(200) NOT NULL,
+    semester VARCHAR(32),
+    grade VARCHAR(32),
+    subject VARCHAR(32),
+    plan_id VARCHAR(32),
+    total_score DECIMAL(6,1) NOT NULL DEFAULT 0,
+    duration INT,
+    author VARCHAR(64),
+    remark VARCHAR(500),
+    is_template TINYINT NOT NULL DEFAULT 0,
+    template_name VARCHAR(200),
+    template_from VARCHAR(32),
+    view_type VARCHAR(16),
+    owner_name VARCHAR(64),
+    create_at DATETIME,
+    create_by VARCHAR(32),
+    update_at DATETIME,
+    update_by VARCHAR(32),
+    is_deleted TINYINT NOT NULL DEFAULT 0,
+    PRIMARY KEY (id)
+);
+CREATE INDEX IF NOT EXISTS idx_research_paper_filter ON t_research_paper (subject, grade, is_template);
+CREATE INDEX IF NOT EXISTS idx_research_paper_owner ON t_research_paper (create_by, is_template);
+
+CREATE TABLE IF NOT EXISTS t_research_paper_question (
+    id VARCHAR(32) NOT NULL,
+    paper_id VARCHAR(32) NOT NULL,
+    sort_no INT NOT NULL DEFAULT 1,
+    source_type VARCHAR(16),
+    source_id VARCHAR(64),
+    score DECIMAL(5,1) NOT NULL DEFAULT 0,
+    question_snapshot TEXT,
+    create_at DATETIME,
+    create_by VARCHAR(32),
+    update_at DATETIME,
+    update_by VARCHAR(32),
+    is_deleted TINYINT NOT NULL DEFAULT 0,
+    PRIMARY KEY (id)
+);
+CREATE INDEX IF NOT EXISTS idx_research_paper_question_paper ON t_research_paper_question (paper_id, sort_no);
+
 -- 内置管理员：admin / 123456（BCrypt），远端不可用时仍可登录
 INSERT INTO t_research_admin (id, username, password, name, role, status, create_at, create_by, is_deleted)
 SELECT '1', 'admin', '$2a$10$KUohXnxBeIYysDpXDJ2OXeyLasTmoz19wo8fE5qhan82dBkFLk2A2', '教研管理员', 'ADMIN', 1, CURRENT_TIMESTAMP, 'system', 0

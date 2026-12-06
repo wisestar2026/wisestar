@@ -304,3 +304,99 @@ body {
     position: static;
   }
 }
+
+.paper-print-area {
+  font-family: 'Songti SC', 'SimSun', serif;
+  color: #111;
+  padding: 8px 4px 24px;
+}
+
+.paper-print-title {
+  text-align: center;
+  font-size: 24px;
+  margin: 0 0 8px;
+}
+
+.paper-print-meta {
+  text-align: center;
+  font-size: 13px;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+.paper-print-q {
+  margin-bottom: 18px;
+  page-break-inside: avoid;
+}
+
+.paper-print-stem {
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.paper-print-no {
+  font-weight: 600;
+  margin-right: 6px;
+}
+
+.paper-print-score {
+  font-size: 12px;
+  color: #888;
+  margin-right: 6px;
+}
+
+.paper-print-answer {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #0a6b3d;
+  background: #f3fbf6;
+  padding: 6px 8px;
+  border-radius: 6px;
+  white-space: pre-wrap;
+}
+
+.paper-print-analysis {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #555;
+  white-space: pre-wrap;
+}
+
+@media print {
+  .app-shell {
+    display: none !important;
+  }
+
+  .ant-modal-mask,
+  .ant-modal-header,
+  .ant-modal-footer,
+  .ant-modal-close {
+    display: none !important;
+  }
+
+  .ant-modal-root .ant-modal-wrap {
+    position: static !important;
+    overflow: visible !important;
+  }
+
+  .ant-modal {
+    max-width: 100% !important;
+    width: 100% !important;
+    top: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .ant-modal-content {
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+
+  .ant-modal-body {
+    padding: 0 !important;
+  }
+
+  .paper-print-area {
+    padding: 0 !important;
+  }
+}

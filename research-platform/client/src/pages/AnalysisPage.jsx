@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Alert, Card, Select, Space, Table, Tabs, Tag, Typography } from 'antd'
+import { useNavigate } from 'react-router-dom'
+import { Alert, Button, Card, Select, Space, Table, Tabs, Tag, Typography } from 'antd'
 import { GRADES, SEMESTERS, SUBJECTS } from '../constants'
 import { fetchExams } from '../api/exam'
 import { fetchPlans } from '../api/plan'
@@ -13,6 +14,7 @@ import {
 const { Text } = Typography
 
 export default function AnalysisPage() {
+  const navigate = useNavigate()
   const [filters, setFilters] = useState({ semester: undefined, grade: undefined, subject: undefined })
   const [paperIds, setPaperIds] = useState([])
   const [archived, setArchived] = useState([])
@@ -185,6 +187,22 @@ export default function AnalysisPage() {
         showIcon
         message="仅统计「已归档」真题；知识点占比 = 该知识点累计分值 / 本次范围内全部题目分值。"
       />
+
+      <Space style={{ marginBottom: 12 }}>
+        <Button
+          type="primary"
+          onClick={() => {
+            const params = new URLSearchParams()
+            if (filters.semester) params.set('semester', filters.semester)
+            if (filters.grade) params.set('grade', filters.grade)
+            if (filters.subject) params.set('subject', filters.subject)
+            navigate(`/papers/new?${params.toString()}`)
+          }}
+        >
+          按当前范围去组卷
+        </Button>
+        <Text type="secondary">携带学期、年级、学科进入组卷工作台</Text>
+      </Space>
 
       <Tabs
         items={[
