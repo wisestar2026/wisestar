@@ -111,6 +111,56 @@ CREATE TABLE IF NOT EXISTS t_research_lesson_card (
 );
 CREATE INDEX IF NOT EXISTS idx_research_card_lesson ON t_research_lesson_card (lesson_id, sort_no);
 
+CREATE TABLE IF NOT EXISTS t_research_exam_paper (
+    id VARCHAR(32) NOT NULL,
+    name VARCHAR(200) NOT NULL,
+    district VARCHAR(100),
+    school VARCHAR(100),
+    semester VARCHAR(32),
+    grade VARCHAR(32),
+    subject VARCHAR(32),
+    exam_type VARCHAR(32),
+    total_score DECIMAL(6,1) NOT NULL DEFAULT 0,
+    pdf_url VARCHAR(500),
+    status VARCHAR(16) NOT NULL DEFAULT 'DRAFT',
+    plan_id VARCHAR(32),
+    reject_reason VARCHAR(500),
+    owner_name VARCHAR(64),
+    submit_by VARCHAR(32),
+    submit_at DATETIME,
+    approve_by VARCHAR(32),
+    approve_at DATETIME,
+    create_at DATETIME,
+    create_by VARCHAR(32),
+    update_at DATETIME,
+    update_by VARCHAR(32),
+    is_deleted TINYINT NOT NULL DEFAULT 0,
+    PRIMARY KEY (id)
+);
+CREATE INDEX IF NOT EXISTS idx_research_exam_paper_filter ON t_research_exam_paper (semester, grade, subject, status);
+
+CREATE TABLE IF NOT EXISTS t_research_exam_question (
+    id VARCHAR(32) NOT NULL,
+    paper_id VARCHAR(32) NOT NULL,
+    no VARCHAR(20) NOT NULL,
+    type VARCHAR(32),
+    score DECIMAL(5,1) NOT NULL DEFAULT 0,
+    difficulty VARCHAR(16),
+    stem TEXT,
+    answer TEXT,
+    analysis TEXT,
+    kp_refs TEXT,
+    is_key TINYINT NOT NULL DEFAULT 0,
+    sort_no INT NOT NULL DEFAULT 1,
+    create_at DATETIME,
+    create_by VARCHAR(32),
+    update_at DATETIME,
+    update_by VARCHAR(32),
+    is_deleted TINYINT NOT NULL DEFAULT 0,
+    PRIMARY KEY (id)
+);
+CREATE INDEX IF NOT EXISTS idx_research_exam_question_paper ON t_research_exam_question (paper_id, sort_no);
+
 -- 内置管理员：admin / 123456（BCrypt），远端不可用时仍可登录
 INSERT INTO t_research_admin (id, username, password, name, role, status, create_at, create_by, is_deleted)
 SELECT '1', 'admin', '$2a$10$KUohXnxBeIYysDpXDJ2OXeyLasTmoz19wo8fE5qhan82dBkFLk2A2', '教研管理员', 'ADMIN', 1, CURRENT_TIMESTAMP, 'system', 0

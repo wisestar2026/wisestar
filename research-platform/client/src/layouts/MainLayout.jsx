@@ -1,5 +1,13 @@
 import { Layout, Menu, Space, Tag, Typography, Button } from 'antd'
-import { ApartmentOutlined, BookOutlined, FileTextOutlined, LogoutOutlined, ReadOutlined } from '@ant-design/icons'
+import {
+  ApartmentOutlined,
+  BarChartOutlined,
+  BookOutlined,
+  FileTextOutlined,
+  LogoutOutlined,
+  ReadOutlined,
+  SolutionOutlined,
+} from '@ant-design/icons'
 import { Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useAuthStore } from '../store/auth'
 
@@ -20,7 +28,11 @@ export default function MainLayout() {
     ? '/graph'
     : location.pathname.startsWith('/lessons')
       ? '/lessons'
-      : '/plans'
+      : location.pathname.startsWith('/exams')
+        ? '/exams'
+        : location.pathname.startsWith('/analysis')
+          ? '/analysis'
+          : '/plans'
 
   return (
     <Layout className="app-shell">
@@ -38,6 +50,8 @@ export default function MainLayout() {
           items={[
             { key: '/plans', icon: <FileTextOutlined />, label: '班课方案' },
             { key: '/lessons', icon: <BookOutlined />, label: '课次备课' },
+            { key: '/exams', icon: <SolutionOutlined />, label: '真题库' },
+            { key: '/analysis', icon: <BarChartOutlined />, label: '考点分析' },
             { key: '/graph', icon: <ApartmentOutlined />, label: '知识图谱' },
           ]}
           onClick={({ key }) => navigate(key)}

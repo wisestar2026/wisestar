@@ -39,6 +39,8 @@ AI 自习室一侧的改动仍需按其根目录 `AGENTS.md` 构建：`cd server
 - `plan`：班课方案实体、服务、接口、DTO
 - `lesson`：课次实体、状态流转、服务、接口、DTO（单方案最多 20 节）
 - `card`：知识点卡片实体、完成度计算、排序、服务、接口、DTO
+- `exam`：真题试卷与逐题录入、草稿→待审核→已归档流转、绑定方案、服务、接口、DTO
+- `analysis`：基于已归档真题的知识点/题型/重点题统计与课次匹配（只读）
 - `flow`：流程日志（创建/修改/提交/审核/撤回/删除）
 - `system`：健康检查
 - `server/src/main/resources/db`：H2 与 MySQL 两份幂等脚本，必须同步修改
@@ -51,6 +53,8 @@ AI 自习室一侧的改动仍需按其根目录 `AGENTS.md` 构建：`cd server
 - 课次状态：`DRAFT → PENDING → FINAL`，撤回/驳回回 `DRAFT`；单方案最多 20 节，超出拒绝新增；数据权限跟随所属方案（老师仅本人方案）
 - 知识点卡片：名称、时长、学情预判、学习目标、题型清单、授课策略均非空才 `completed`；课次 `PENDING` 时禁止增删改；卡片/课次信息变更使已定稿课次回流 `DRAFT` 并记 `REOPEN`
 - 双来源选题/跳转组卷依赖远端题库检索接口，当前契约（`contract/open-research-v1.yaml`）未提供，先保留卡片 `examples/exercises/card_homework` 字段，接口就绪后再接入
+- 真题状态：`DRAFT → PENDING → ARCHIVED`，驳回回 `DRAFT` 并写 `reject_reason`；只有草稿可改题目，只有已归档进入分析库；题目 `kp_refs` 存 `[{id,name}]` JSON，只保留远端引用与展示名
+- 考点分析（`/analysis/*`）只统计 `ARCHIVED` 真题；知识点占比 = 该知识点累计分值 / 范围内全部题目分值；`lesson-matches` 按知识点名称与课次/卡片文本做名称匹配，仅作推荐，绑定仍人工确认
 - 同一 `semester + subject + grade + classType` 只允许一个已发布方案：发布时写 `published_key='1'`，其余为 NULL，靠唯一索引兜底
 - 学员账号不能登录教研平台；远端服务不可用时仅本地管理员可登录
 - 审核通过/驳回必须写 `t_research_flow_log`，不要绕过 `FlowLogService`
