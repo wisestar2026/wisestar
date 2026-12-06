@@ -30,6 +30,7 @@ import cn.wisestar.research.lesson.dto.LessonView;
 import cn.wisestar.research.plan.PlanStatus;
 import cn.wisestar.research.plan.PlanService;
 import cn.wisestar.research.plan.ResearchPlan;
+import cn.wisestar.research.resource.ResourceService;
 import lombok.RequiredArgsConstructor;
 
 @Service
@@ -47,6 +48,8 @@ public class LessonService {
 	private final PlanService planService;
 
 	private final FlowLogService flowLogService;
+
+	private final ResourceService resourceService;
 
 	public PageResult<LessonView> list(String planId, long current, long pageSize, String status, String keyword) {
 		planService.requireAccessible(planId);
@@ -114,6 +117,7 @@ public class LessonService {
 		lesson.setStatus(LessonStatus.DRAFT);
 		apply(lesson, request);
 		lessonMapper.insert(lesson);
+		resourceService.replaceLessonRefs(lesson.getId(), request.resourceIds());
 		flowLogService.record(BIZ_TYPE, lesson.getId(), "CREATE", null, LessonStatus.DRAFT, user, null);
 		return toView(lesson);
 	}
@@ -125,6 +129,7 @@ public class LessonService {
 		boolean wasFinal = LessonStatus.FINAL.equals(lesson.getStatus());
 		apply(lesson, request);
 		lessonMapper.updateById(lesson);
+		resourceService.replaceLessonRefs(id, request.resourceIds());
 		flowLogService.record(BIZ_TYPE, id, "UPDATE", lesson.getStatus(), lesson.getStatus(), user, null);
 		if (wasFinal) {
 			revertToDraftIfFinal(lesson);
@@ -137,6 +142,7 @@ public class LessonService {
 		CurrentUser user = UserContext.require();
 		ResearchLesson lesson = requireEditable(id);
 		lessonMapper.deleteById(id);
+		resourceService.deleteLessonRefs(id);
 		resequence(lesson.getPlanId());
 		flowLogService.record(BIZ_TYPE, id, "DELETE", lesson.getStatus(), null, user, null);
 	}
@@ -268,7 +274,7 @@ public class LessonService {
 				.eq(ResearchLessonCard::getLessonId, lesson.getId()));
 		long done = cardMapper.selectCount(Wrappers.<ResearchLessonCard>lambdaQuery()
 				.eq(ResearchLessonCard::getLessonId, lesson.getId()).eq(ResearchLessonCard::getCompleted, 1));
-		return LessonView.of(lesson, (int) total, (int) done);
+		return LessonView.of(lesson, (int) total, (int) done, resourceService.resolveRefs(lesson.getId()));
 	}
 
 }

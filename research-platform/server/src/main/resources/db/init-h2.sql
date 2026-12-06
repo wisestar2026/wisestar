@@ -204,6 +204,57 @@ CREATE TABLE IF NOT EXISTS t_research_paper_question (
 );
 CREATE INDEX IF NOT EXISTS idx_research_paper_question_paper ON t_research_paper_question (paper_id, sort_no);
 
+CREATE TABLE IF NOT EXISTS t_research_resource (
+    id VARCHAR(32) NOT NULL,
+    name VARCHAR(200) NOT NULL,
+    url VARCHAR(500) NOT NULL,
+    subject VARCHAR(32),
+    grade VARCHAR(32),
+    category VARCHAR(32),
+    intro VARCHAR(1000),
+    kp_refs TEXT,
+    owner_name VARCHAR(64),
+    create_at DATETIME,
+    create_by VARCHAR(32),
+    update_at DATETIME,
+    update_by VARCHAR(32),
+    is_deleted TINYINT NOT NULL DEFAULT 0,
+    PRIMARY KEY (id)
+);
+CREATE INDEX IF NOT EXISTS idx_research_resource_filter ON t_research_resource (category, subject, grade);
+
+CREATE TABLE IF NOT EXISTS t_research_lesson_resource (
+    id VARCHAR(32) NOT NULL,
+    lesson_id VARCHAR(32) NOT NULL,
+    resource_id VARCHAR(32) NOT NULL,
+    sort_no INT NOT NULL DEFAULT 1,
+    create_at DATETIME,
+    create_by VARCHAR(32),
+    update_at DATETIME,
+    update_by VARCHAR(32),
+    is_deleted TINYINT NOT NULL DEFAULT 0,
+    PRIMARY KEY (id)
+);
+CREATE INDEX IF NOT EXISTS idx_research_lesson_resource ON t_research_lesson_resource (lesson_id, sort_no);
+
+CREATE TABLE IF NOT EXISTS t_research_export_record (
+    id VARCHAR(32) NOT NULL,
+    export_type VARCHAR(16),
+    doc_type VARCHAR(16),
+    lesson_ids TEXT,
+    file_path VARCHAR(500),
+    status VARCHAR(16),
+    error_message VARCHAR(500),
+    owner_name VARCHAR(64),
+    create_at DATETIME,
+    create_by VARCHAR(32),
+    update_at DATETIME,
+    update_by VARCHAR(32),
+    is_deleted TINYINT NOT NULL DEFAULT 0,
+    PRIMARY KEY (id)
+);
+CREATE INDEX IF NOT EXISTS idx_research_export_owner ON t_research_export_record (create_by, doc_type);
+
 -- 内置管理员：admin / 123456（BCrypt），远端不可用时仍可登录
 INSERT INTO t_research_admin (id, username, password, name, role, status, create_at, create_by, is_deleted)
 SELECT '1', 'admin', '$2a$10$KUohXnxBeIYysDpXDJ2OXeyLasTmoz19wo8fE5qhan82dBkFLk2A2', '教研管理员', 'ADMIN', 1, CURRENT_TIMESTAMP, 'system', 0

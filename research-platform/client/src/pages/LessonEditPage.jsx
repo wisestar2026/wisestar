@@ -11,6 +11,7 @@ import {
   Modal,
   Progress,
   Radio,
+  Select,
   Space,
   Table,
   Tag,
@@ -31,6 +32,7 @@ import {
   withdrawLesson,
 } from '../api/lesson'
 import { createCard, deleteCard, fetchCards, reorderCards, updateCard } from '../api/card'
+import { fetchResources } from '../api/resource'
 import { useAuthStore } from '../store/auth'
 
 const { Text, Title } = Typography
@@ -48,6 +50,7 @@ export default function LessonEditPage() {
 
   const [lesson, setLesson] = useState(null)
   const [cards, setCards] = useState([])
+  const [resources, setResources] = useState([])
   const [loading, setLoading] = useState(false)
   const [saving, setSaving] = useState(false)
   const [cardOpen, setCardOpen] = useState(false)
@@ -62,7 +65,7 @@ export default function LessonEditPage() {
       const [detail, cardList] = await Promise.all([fetchLesson(id), fetchCards(id)])
       setLesson(detail)
       setCards(cardList)
-      form.setFieldsValue(detail)
+      form.setFieldsValue({ ...detail, resourceRefs: (detail.resourceRefs || []).map((item) => item.id) })
     } catch (e) {
       message.error(e.message)
     } finally {
@@ -74,6 +77,12 @@ export default function LessonEditPage() {
     load()
   }, [load])
 
+  useEffect(() => {
+    fetchResources({ current: 1, pageSize: 200 })
+      .then((data) => setResources(data.list))
+      .catch(() => setResources([]))
+  }, [])
+
   const completed = cards.filter((card) => card.completed).length
   const percent = cards.length ? Math.round((completed / cards.length) * 100) : 0
 
@@ -82,7 +91,8 @@ export default function LessonEditPage() {
       const values = await form.validateFields()
       setSaving(true)
       const wasFinal = lesson.status === 'FINAL'
-      await updateLesson(id, values)
+      const { resourceRefs, ...rest } = values
+      await updateLesson(id, { ...rest, resourceIds: resourceRefs })
       await load()
       message.success(wasFinal ? '已保存，定稿状态重置为草稿，请重新提交审核' : '课次信息已保存')
     } catch (e) {
@@ -327,6 +337,19 @@ export default function LessonEditPage() {
           </Form.Item>
           <Form.Item name="attachments" label="课程附件 / 资源链接">
             <Input.TextArea rows={2} maxLength={4000} showCount placeholder="链接或资料说明，多个可换行" />
+          </Form.Item>
+          <Form.Item name="resourceRefs" label="关联资源（来自资源导航）">
+            <Select
+              mode="multiple"
+              allowClear
+              showSearch
+              optionFilterProp="label"
+              placeholder="选择要关联到本课次的外部资源"
+              options={resources.map((item) => ({
+                value: item.id,
+                label: `${item.name}${item.category ? `（${item.category}）` : ''}`,
+              }))}
+            />
           </Form.Item>
           <Form.Item name="homework" label="整课作业">
             <Input.TextArea rows={2} maxLength={4000} showCount />

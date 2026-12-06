@@ -42,6 +42,8 @@ AI 自习室一侧的改动仍需按其根目录 `AGENTS.md` 构建：`cd server
 - `exam`：真题试卷与逐题录入、草稿→待审核→已归档流转、绑定方案、服务、接口、DTO
 - `analysis`：基于已归档真题的知识点/题型/重点题统计与课次匹配（只读）
 - `paper`：组卷试卷与题目快照、学生卷/教师卷预览、打印 HTML、模板保存与复用，服务、接口、DTO
+- `resource`：外部资源导航（名称/链接/学科/年级/分类/简介/知识点引用）与课次资源关联，服务、接口、DTO
+- `export`：按方案与课次生成教师版/家长版 HTML 文档、导出记录与下载，服务、接口、DTO
 - `flow`：流程日志（创建/修改/提交/审核/撤回/删除）
 - `system`：健康检查
 - `server/src/main/resources/db`：H2 与 MySQL 两份幂等脚本，必须同步修改
@@ -61,6 +63,8 @@ AI 自习室一侧的改动仍需按其根目录 `AGENTS.md` 构建：`cd server
 - 模板是 `is_template=1` 的独立试卷行，保存模板复制当前题目快照与分值；`POST /papers/from-template/{id}` 再复制一份新试卷，模板本身不被改动
 - 试卷/模板数据权限：老师仅本人创建，主管与管理员可查看全部
 - PDF 导出走浏览器打印（预览弹窗 + `window.print`），后端 `GET /papers/{id}/print?view=` 额外提供 A4 打印友好 HTML，不引入额外 PDF 组件
+- 资源导航（`/resources`）无审核、全登录用户可见；`url` 必须 `http://` 或 `https://`；课次通过 `t_research_lesson_resource` 多对多引用资源，保存课次时整体替换并保持顺序，删除资源会同步移除课次引用
+- 文档导出（`/exports/teacher`、`/exports/parent`）按方案 + 课次同步生成 HTML，文件写入 `research.export.dir`（默认 `./data/exports`），记录状态 `RUNNING/SUCCESS/FAILED`；教师版含全部卡片字段，家长版只含课程基本信息、学习目标、核心知识点、题型与课后安排，不含题目/答案/授课策略，文档内不含页眉页脚与机构水印，且不调用 AI 生成
 - 同一 `semester + subject + grade + classType` 只允许一个已发布方案：发布时写 `published_key='1'`，其余为 NULL，靠唯一索引兜底
 - 学员账号不能登录教研平台；远端服务不可用时仅本地管理员可登录
 - 审核通过/驳回必须写 `t_research_flow_log`，不要绕过 `FlowLogService`

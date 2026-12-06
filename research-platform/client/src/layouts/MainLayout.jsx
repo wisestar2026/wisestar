@@ -2,9 +2,11 @@ import { Layout, Menu, Space, Tag, Typography, Button } from 'antd'
 import {
   ApartmentOutlined,
   BarChartOutlined,
+  DownloadOutlined,
   BookOutlined,
   FileTextOutlined,
   FormOutlined,
+  LinkOutlined,
   LogoutOutlined,
   ReadOutlined,
   SolutionOutlined,
@@ -35,7 +37,11 @@ export default function MainLayout() {
           ? '/analysis'
           : location.pathname.startsWith('/papers')
             ? '/papers'
-            : '/plans'
+            : location.pathname.startsWith('/resources')
+              ? '/resources'
+              : location.pathname.startsWith('/export')
+                ? '/export'
+                : '/plans'
 
   return (
     <Layout className="app-shell">
@@ -56,6 +62,8 @@ export default function MainLayout() {
             { key: '/exams', icon: <SolutionOutlined />, label: '真题库' },
             { key: '/analysis', icon: <BarChartOutlined />, label: '考点分析' },
             { key: '/papers', icon: <FormOutlined />, label: '组卷中心' },
+            { key: '/resources', icon: <LinkOutlined />, label: '资源导航' },
+            { key: '/export', icon: <DownloadOutlined />, label: '文档导出' },
             { key: '/graph', icon: <ApartmentOutlined />, label: '知识图谱' },
           ]}
           onClick={({ key }) => navigate(key)}

@@ -207,6 +207,57 @@ CREATE TABLE IF NOT EXISTS t_research_paper_question (
     KEY idx_research_paper_question_paper (paper_id, sort_no)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+CREATE TABLE IF NOT EXISTS t_research_resource (
+    id VARCHAR(32) NOT NULL,
+    name VARCHAR(200) NOT NULL,
+    url VARCHAR(500) NOT NULL,
+    subject VARCHAR(32),
+    grade VARCHAR(32),
+    category VARCHAR(32),
+    intro VARCHAR(1000),
+    kp_refs TEXT,
+    owner_name VARCHAR(64),
+    create_at DATETIME,
+    create_by VARCHAR(32),
+    update_at DATETIME,
+    update_by VARCHAR(32),
+    is_deleted TINYINT NOT NULL DEFAULT 0,
+    PRIMARY KEY (id),
+    KEY idx_research_resource_filter (category, subject, grade)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS t_research_lesson_resource (
+    id VARCHAR(32) NOT NULL,
+    lesson_id VARCHAR(32) NOT NULL,
+    resource_id VARCHAR(32) NOT NULL,
+    sort_no INT NOT NULL DEFAULT 1,
+    create_at DATETIME,
+    create_by VARCHAR(32),
+    update_at DATETIME,
+    update_by VARCHAR(32),
+    is_deleted TINYINT NOT NULL DEFAULT 0,
+    PRIMARY KEY (id),
+    KEY idx_research_lesson_resource (lesson_id, sort_no)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS t_research_export_record (
+    id VARCHAR(32) NOT NULL,
+    export_type VARCHAR(16),
+    doc_type VARCHAR(16),
+    lesson_ids TEXT,
+    file_path VARCHAR(500),
+    status VARCHAR(16),
+    error_message VARCHAR(500),
+    owner_name VARCHAR(64),
+    create_at DATETIME,
+    create_by VARCHAR(32),
+    update_at DATETIME,
+    update_by VARCHAR(32),
+    is_deleted TINYINT NOT NULL DEFAULT 0,
+    PRIMARY KEY (id),
+    KEY idx_research_export_owner (create_by, doc_type)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 INSERT INTO t_research_admin (id, username, password, name, role, status, create_at, create_by, is_deleted)
 SELECT '1', 'admin', '$2a$10$KUohXnxBeIYysDpXDJ2OXeyLasTmoz19wo8fE5qhan82dBkFLk2A2', '教研管理员', 'ADMIN', 1, NOW(), 'system', 0
 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM t_research_admin WHERE username = 'admin');

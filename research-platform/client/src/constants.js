@@ -49,3 +49,21 @@ export const PAPER_VIEWS = [
   { value: 'STUDENT', label: '学生卷' },
   { value: 'TEACHER', label: '教师卷' },
 ]
+
+export const RESOURCE_CATEGORIES = [
+  '国家官方教育平台',
+  '试卷资源站点',
+  '课文素材',
+  '习题参考',
+  '课件站点',
+  '拓展阅读',
+  '其他资源',
+]
+
+export const EXPORT_DOC_TYPES = [
+  { value: 'TEACHER', label: '教师版', color: 'blue' },
+  { value: 'PARENT', label: '家长版', color: 'green' },
+]
+
+export const exportDocTypeMeta = (value) =>
+  EXPORT_DOC_TYPES.find((item) => item.value === value) || EXPORT_DOC_TYPES[0]
