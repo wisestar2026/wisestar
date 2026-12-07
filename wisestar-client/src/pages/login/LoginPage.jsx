@@ -9,7 +9,7 @@
  * 页面布局:
  *   - 全屏渐变背景（紫色渐变）
  *   - 居中白色卡片（400px 宽）
- *   - 表单包含：用户名输入框、密码输入框、登录按钮、学员端登录入口
+ *   - 表单包含：用户名输入框、密码输入框、登录按钮、学员端登录入口、教研平台登录入口
  *
  * 被谁引用: App.jsx（公开路由 /login，无需登录）
  *
@@ -106,9 +106,10 @@ export default function LoginPage() {
             </Button>
           </Form.Item>
 
-          {/* 学员端登录入口（海洋智学） */}
-          <div style={{ textAlign: 'center', marginTop: 12 }}>
+          {/* 学员端 / 教研平台登录入口 */}
+          <div style={{ textAlign: 'center', marginTop: 12, display: 'flex', flexDirection: 'column', gap: 8 }}>
             <Link to="/student-login">🌊 学员端登录入口（海洋智学）</Link>
+            <a href="/research/login">教研平台登录入口 ›</a>
           </div>
         </Form>
       </Card>
