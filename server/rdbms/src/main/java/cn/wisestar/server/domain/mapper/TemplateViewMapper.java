@@ -23,7 +23,8 @@ public interface TemplateViewMapper extends BaseModelMapper<TemplateRequest, Tem
 
 	@Named("ownerType")
 	default boolean itemToOwner(Template item) {
-		return SecurityContextUtils.getUserId().equals(item.getCreateBy());
+		String userId = SecurityContextUtils.getUserId();
+		return userId != null && userId.equals(item.getCreateBy());
 	}
 
 }

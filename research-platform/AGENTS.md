@@ -42,6 +42,7 @@ AI 自习室一侧的改动仍需按其根目录 `AGENTS.md` 构建：`cd server
 - `exam`：真题试卷与逐题录入、草稿→待审核→已归档流转、绑定方案、服务、接口、DTO
 - `analysis`：基于已归档真题的知识点/题型/重点题统计与课次匹配（只读）
 - `paper`：组卷试卷与题目快照、学生卷/教师卷预览、打印 HTML、模板保存与复用，服务、接口、DTO
+- `remote`：AI 自习室只读客户端（教材树 + 远端题库检索），统一超时、服务令牌、短缓存与 503 降级，服务、接口、DTO
 - `resource`：外部资源导航（名称/链接/学科/年级/分类/简介/知识点引用）与课次资源关联，服务、接口、DTO
 - `export`：按方案与课次生成教师版/家长版 HTML 文档、导出记录与下载，服务、接口、DTO
 - `flow`：流程日志（创建/修改/提交/审核/撤回/删除）
@@ -55,11 +56,11 @@ AI 自习室一侧的改动仍需按其根目录 `AGENTS.md` 构建：`cd server
 - 方案状态：`DRAFT → PENDING → APPROVED / REJECTED`；撤回 `APPROVED → DRAFT`
 - 课次状态：`DRAFT → PENDING → FINAL`，撤回/驳回回 `DRAFT`；单方案最多 20 节，超出拒绝新增；数据权限跟随所属方案（老师仅本人方案）
 - 知识点卡片：名称、时长、学情预判、学习目标、题型清单、授课策略均非空才 `completed`；课次 `PENDING` 时禁止增删改；卡片/课次信息变更使已定稿课次回流 `DRAFT` 并记 `REOPEN`
-- 双来源选题依赖远端题库检索接口，当前契约（`contract/open-research-v1.yaml`）未提供；组卷选题先支持已归档真题（`EXAM`）与手动临时题（`TEMP`），接口就绪后再加 `REMOTE`
+- 组卷选题三来源：已归档真题（`EXAM`）、远端只读题库（`REMOTE`，经 `RemoteResearchClient` 代理 `/open/research/v1/questions`）、手动临时题（`TEMP`）；远端不可用时接口返回 503，前端提示后本地组卷继续可用
 - 真题状态：`DRAFT → PENDING → ARCHIVED`，驳回回 `DRAFT` 并写 `reject_reason`；只有草稿可改题目，只有已归档进入分析库；题目 `kp_refs` 存 `[{id,name}]` JSON，只保留远端引用与展示名
 - 考点分析（`/analysis/*`）只统计 `ARCHIVED` 真题；知识点占比 = 该知识点累计分值 / 范围内全部题目分值；`lesson-matches` 按知识点名称与课次/卡片文本做名称匹配，仅作推荐，绑定仍人工确认
 - 组卷无审核，老师保存即定稿；题目正文/答案/解析在加入试卷时写入 `question_snapshot`，后续源题修改不影响历史试卷；排序、分值、题干修改只作用于当前试卷
-- 试题来源 `t_research_paper_question.source_type`：`EXAM`（真题引用）与 `TEMP`（手动补题）；同一试卷内按 `EXAM.source_id` 判重
+- 试题来源 `t_research_paper_question.source_type`：`EXAM`（真题引用）、`REMOTE`（远端题库引用）与 `TEMP`（手动补题）；同一试卷内按 `source_id` 判重
 - 模板是 `is_template=1` 的独立试卷行，保存模板复制当前题目快照与分值；`POST /papers/from-template/{id}` 再复制一份新试卷，模板本身不被改动
 - 试卷/模板数据权限：老师仅本人创建，主管与管理员可查看全部
 - PDF 导出走浏览器打印（预览弹窗 + `window.print`），后端 `GET /papers/{id}/print?view=` 额外提供 A4 打印友好 HTML，不引入额外 PDF 组件
@@ -86,3 +87,5 @@ AI 自习室一侧的改动仍需按其根目录 `AGENTS.md` 构建：`cd server
 - JWT 密钥至少 32 字符，生产必须覆盖默认值
 - 前端直接访问 `/login` 需要 nginx 的 SPA 兜底，否则刷新 404
 - 1991/7010 只在内网监听，`/open/research/**` 不走 nginx；上线前用安全组确认公网访问不到 1991
+- 远端只读客户端构造 URL 时不要先 `builder.build().encode()` 再交给 `RestTemplate.exchange(String)`，中文查询条件会被二次编码导致筛选为空；直接传未编码的 `toUriString()`，由 RestTemplate 统一编码
+- 主站 `TemplateQuery.unscoped=true` 只给 `/open/research/v1/questions` 使用，用于跳过创建人/共享范围过滤；普通管理端不要设置

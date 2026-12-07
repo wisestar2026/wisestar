@@ -88,6 +88,209 @@ paths:
                     properties:
                       data:
                         $ref: '#/components/schemas/KnowledgeGraph'
+  /open/research/v1/knowledge/chapters:
+    get:
+      summary: 章节列表（远端教材树）
+      security:
+        - ServiceToken: []
+      parameters:
+        - in: query
+          name: subjectId
+          required: false
+          schema:
+            type: string
+        - in: query
+          name: grade
+          required: false
+          schema:
+            type: string
+        - in: query
+          name: term
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 统一响应，data 为章节数组
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/ApiResponse'
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/RemoteChapter'
+  /open/research/v1/knowledge/sections:
+    get:
+      summary: 小节列表（按章节）
+      security:
+        - ServiceToken: []
+      parameters:
+        - in: query
+          name: chapterId
+          required: false
+          schema:
+            type: string
+        - in: query
+          name: grade
+          required: false
+          schema:
+            type: string
+        - in: query
+          name: term
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 统一响应，data 为小节数组
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/ApiResponse'
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/RemoteSection'
+  /open/research/v1/knowledge/knowledge-points:
+    get:
+      summary: 知识点列表（按小节/章节/学科）
+      security:
+        - ServiceToken: []
+      parameters:
+        - in: query
+          name: sectionId
+          required: false
+          schema:
+            type: string
+        - in: query
+          name: chapterId
+          required: false
+          schema:
+            type: string
+        - in: query
+          name: subjectId
+          required: false
+          schema:
+            type: string
+        - in: query
+          name: grade
+          required: false
+          schema:
+            type: string
+        - in: query
+          name: term
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 统一响应，data 为知识点数组
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/ApiResponse'
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/RemoteKnowledgePoint'
+  /open/research/v1/questions:
+    get:
+      summary: 远端题库检索（只读）
+      description: 只返回题库已有题目，答案/解析随题目返回；不回写主站题库。
+      security:
+        - ServiceToken: []
+      parameters:
+        - in: query
+          name: current
+          required: false
+          schema:
+            type: integer
+            default: 1
+        - in: query
+          name: pageSize
+          required: false
+          schema:
+            type: integer
+            default: 10
+            maximum: 50
+        - in: query
+          name: type
+          required: false
+          schema:
+            type: string
+            description: 题型（单选/多选/填空/判断/解答，兼容 QuestionType 枚举名）
+        - in: query
+          name: difficulty
+          required: false
+          schema:
+            type: string
+            description: 容易 / 中等 / 困难（兼容 easy/medium/hard）
+        - in: query
+          name: subject
+          required: false
+          schema:
+            type: string
+        - in: query
+          name: grade
+          required: false
+          schema:
+            type: string
+        - in: query
+          name: knowledgePoint
+          required: false
+          schema:
+            type: string
+        - in: query
+          name: keyword
+          required: false
+          schema:
+            type: string
+            description: 题干关键词
+      responses:
+        '200':
+          description: 统一响应，data 为分页对象
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/ApiResponse'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/RemoteQuestionPage'
+  /open/research/v1/questions/{id}:
+    get:
+      summary: 远端题目详情
+      security:
+        - ServiceToken: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 统一响应，data 为题目
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/ApiResponse'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/RemoteQuestion'
   /open/research/v1/ping:
     get:
       summary: 连通性探针
@@ -215,3 +418,119 @@ components:
           items:
             type: string
           description: admin / principal / teacher / consultant 等角色编码
+    RemoteChapter:
+      type: object
+      properties:
+        id:
+          type: string
+        subjectId:
+          type: string
+        name:
+          type: string
+        grade:
+          type: string
+        term:
+          type: string
+        version:
+          type: string
+        sectionCount:
+          type: integer
+    RemoteSection:
+      type: object
+      properties:
+        id:
+          type: string
+        chapterId:
+          type: string
+        name:
+          type: string
+        grade:
+          type: string
+        term:
+          type: string
+        importance:
+          type: string
+        knowledgePointCount:
+          type: integer
+    RemoteKnowledgePoint:
+      type: object
+      properties:
+        id:
+          type: string
+        sectionId:
+          type: string
+        name:
+          type: string
+        grade:
+          type: string
+        term:
+          type: string
+        subjectName:
+          type: string
+        chapterName:
+          type: string
+        sectionName:
+          type: string
+    RemoteOption:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+    RemoteQuestion:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        type:
+          type: string
+          description: 主站 QuestionType 枚举名
+        typeName:
+          type: string
+          description: 中文题型
+        difficulty:
+          type: string
+          description: easy / medium / hard
+        difficultyName:
+          type: string
+          description: 容易 / 中等 / 困难
+        subject:
+          type: string
+        grade:
+          type: string
+        chapter:
+          type: string
+        section:
+          type: string
+        knowledgePoints:
+          type: array
+          items:
+            type: string
+        options:
+          type: array
+          items:
+            $ref: '#/components/schemas/RemoteOption'
+        answer:
+          type: string
+        analysis:
+          type: string
+        repoId:
+          type: string
+        repoName:
+          type: string
+    RemoteQuestionPage:
+      type: object
+      properties:
+        total:
+          type: integer
+        list:
+          type: array
+          items:
+            $ref: '#/components/schemas/RemoteQuestion'
+        current:
+          type: integer
+        pageSize:
+          type: integer

@@ -61,6 +61,16 @@ public class PaperController {
 				keyword));
 	}
 
+	@GetMapping("/remote-bank")
+	public R<PageResult<QuestionBankView>> remoteBank(@RequestParam(defaultValue = "1") long current,
+			@RequestParam(defaultValue = "10") long pageSize, @RequestParam(required = false) String grade,
+			@RequestParam(required = false) String subject, @RequestParam(required = false) String type,
+			@RequestParam(required = false) String difficulty, @RequestParam(required = false) String kp,
+			@RequestParam(required = false) String keyword) {
+		return R.ok(paperService.searchRemoteQuestions(current, pageSize, subject, grade, type, difficulty, kp,
+				keyword));
+	}
+
 	@GetMapping("/{id}")
 	public R<PaperDetailView> detail(@PathVariable String id) {
 		return R.ok(paperService.detail(id));

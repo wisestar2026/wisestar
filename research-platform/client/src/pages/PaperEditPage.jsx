@@ -39,6 +39,7 @@ import {
   createPaper,
   fetchPaper,
   fetchQuestionBank,
+  fetchRemoteBank,
   savePaperTemplate,
   updatePaper,
 } from '../api/paper'
@@ -81,7 +82,7 @@ export default function PaperEditPage() {
   const [bankRows, setBankRows] = useState([])
   const [bankTotal, setBankTotal] = useState(0)
   const [bankLoading, setBankLoading] = useState(false)
-  const [bankQuery, setBankQuery] = useState({ current: 1, pageSize: 10, mode: 'kp', kp: '' })
+  const [bankQuery, setBankQuery] = useState({ current: 1, pageSize: 10, source: 'EXAM', mode: 'kp', kp: '' })
   const [bankFilters, setBankFilters] = useState({})
   const [selectedKeys, setSelectedKeys] = useState([])
   const [selectedMap, setSelectedMap] = useState({})
@@ -132,7 +133,8 @@ export default function PaperEditPage() {
     setBankLoading(true)
     const values = paperForm.getFieldsValue()
     const defaultGrade = values.grade || paper?.grade || undefined
-    fetchQuestionBank({
+    const remote = bankQuery.source === 'REMOTE'
+    const params = {
       current: bankQuery.current,
       pageSize: bankQuery.pageSize,
       subject: values.subject || paper?.subject || undefined,
@@ -143,13 +145,15 @@ export default function PaperEditPage() {
             : defaultGrade
           : defaultGrade,
       ...(bankQuery.mode === 'kp'
-        ? { kp: bankQuery.kp || undefined }
+        ? { [remote ? 'knowledgePoint' : 'kp']: bankQuery.kp || undefined }
         : {
             type: bankFilters.type || undefined,
             difficulty: bankFilters.difficulty || undefined,
             keyword: bankFilters.keyword || undefined,
           }),
-    })
+    }
+    const request = remote ? fetchRemoteBank(params) : fetchQuestionBank(params)
+    request
       .then((data) => {
         if (!active) return
         setBankRows(data.list)
@@ -167,7 +171,7 @@ export default function PaperEditPage() {
   }, [bankOpen, bankQuery, bankFilters, paper, paperForm, message])
 
   const openBank = () => {
-    setBankQuery({ current: 1, pageSize: 10, mode: 'kp', kp: searchParams.get('kp') || '' })
+    setBankQuery({ current: 1, pageSize: 10, source: 'EXAM', mode: 'kp', kp: searchParams.get('kp') || '' })
     setBankFilters({})
     setSelectedKeys([])
     setSelectedMap({})
@@ -186,9 +190,10 @@ export default function PaperEditPage() {
         .filter((q) => !existing.has(q.questionId))
         .map((q) => {
           added += 1
+          const remote = q.sourceType === 'REMOTE'
           return {
             _key: q.questionId,
-            sourceType: 'EXAM',
+            sourceType: q.sourceType || 'EXAM',
             sourceId: q.questionId,
             score: Number(q.score || 5),
             snapshot: {
@@ -198,7 +203,9 @@ export default function PaperEditPage() {
               answer: q.answer,
               analysis: q.analysis,
               kpRefs: q.kpRefs || [],
-              sourceLabel: `真题·${q.examPaperName || ''} 第${q.no}题`,
+              sourceLabel: remote
+                ? `远端·${q.examPaperName || '题库'}`
+                : `真题·${q.examPaperName || ''} 第${q.no}题`,
             },
           }
         })
@@ -409,7 +416,7 @@ export default function PaperEditPage() {
       width: 200,
       ellipsis: true,
       render: (_, record) => (
-        <Tag color={record.sourceType === 'EXAM' ? 'blue' : 'default'}>
+        <Tag color={record.sourceType === 'EXAM' ? 'blue' : record.sourceType === 'REMOTE' ? 'green' : 'default'}>
           {record.snapshot?.sourceLabel || record.sourceType}
         </Tag>
       ),
@@ -465,7 +472,7 @@ export default function PaperEditPage() {
           </Space>
           <Space wrap>
             <Button icon={<SnippetsOutlined />} onClick={openBank}>
-              从真题库选题
+              从题库选题
             </Button>
             <Button icon={<PlusOutlined />} onClick={openTemp}>
               手动补题
@@ -522,7 +529,7 @@ export default function PaperEditPage() {
           columns={columns}
           dataSource={items}
           pagination={false}
-          locale={{ emptyText: <Empty description="还没有题目，从真题库选题或手动补题" /> }}
+          locale={{ emptyText: <Empty description="还没有题目，从题库选题或手动补题" /> }}
           footer={() => (
             <Text strong>
               共 {items.length} 题，合计 {totalScore} 分
@@ -533,7 +540,7 @@ export default function PaperEditPage() {
 
       <Modal
         open={bankOpen}
-        title="从真题库选题"
+        title="从题库选题"
         width={1000}
         okText={`加入已选（${selectedKeys.length}）`}
         cancelText="取消"
@@ -542,8 +549,26 @@ export default function PaperEditPage() {
       >
         <Space orientation="vertical" size={12} style={{ width: '100%' }}>
           <Radio.Group
+            value={bankQuery.source}
+            onChange={(e) =>
+              setBankQuery({
+                current: 1,
+                pageSize: 10,
+                source: e.target.value,
+                mode: 'kp',
+                kp: '',
+              })
+            }
+            optionType="button"
+          >
+            <Radio.Button value="EXAM">真题库</Radio.Button>
+            <Radio.Button value="REMOTE">远端题库</Radio.Button>
+          </Radio.Group>
+          <Radio.Group
             value={bankQuery.mode}
-            onChange={(e) => setBankQuery({ current: 1, pageSize: 10, mode: e.target.value, kp: '' })}
+            onChange={(e) =>
+              setBankQuery((prev) => ({ ...prev, current: 1, mode: e.target.value, kp: '' }))
+            }
             optionType="button"
           >
             <Radio.Button value="kp">按知识点筛选</Radio.Button>

@@ -8,6 +8,8 @@ export const fetchPaper = (id) => request.get(`/papers/${id}`)
 
 export const fetchQuestionBank = (params) => request.get('/papers/question-bank', { params })
 
+export const fetchRemoteBank = (params) => request.get('/papers/remote-bank', { params })
+
 export const createPaper = (data) => request.post('/papers', data)
 
 export const updatePaper = (id, data) => request.put(`/papers/${id}`, data)

@@ -41,6 +41,10 @@ import cn.wisestar.research.paper.dto.PaperSaveRequest;
 import cn.wisestar.research.paper.dto.PaperView;
 import cn.wisestar.research.paper.dto.QuestionBankView;
 import cn.wisestar.research.paper.dto.QuestionSnapshot;
+import cn.wisestar.research.remote.RemoteResearchClient;
+import cn.wisestar.research.remote.dto.RemoteOptionView;
+import cn.wisestar.research.remote.dto.RemotePageView;
+import cn.wisestar.research.remote.dto.RemoteQuestionView;
 import lombok.RequiredArgsConstructor;
 
 @Service
@@ -61,6 +65,8 @@ public class PaperService {
 	private final ResearchExamPaperMapper examPaperMapper;
 
 	private final ResearchExamQuestionMapper examQuestionMapper;
+
+	private final RemoteResearchClient remoteClient;
 
 	private final ObjectMapper objectMapper;
 
@@ -294,9 +300,41 @@ public class PaperService {
 					paper == null ? null : paper.getSemester(), paper == null ? null : paper.getGrade(),
 					paper == null ? null : paper.getSubject(), q.getNo(), q.getType(),
 					q.getScore() == null ? BigDecimal.ZERO : q.getScore(), q.getDifficulty(), q.getStem(),
-					q.getAnswer(), q.getAnalysis(), parseKpRefs(q.getKpRefs()));
+					q.getAnswer(), q.getAnalysis(), parseKpRefs(q.getKpRefs()), "EXAM");
 		}).toList();
 		return new PageResult<>(page.getTotal(), list, page.getCurrent(), page.getSize());
+	}
+
+	public PageResult<QuestionBankView> searchRemoteQuestions(long current, long pageSize, String subject,
+			String grade, String type, String difficulty, String knowledgePoint, String keyword) {
+		RemotePageView<RemoteQuestionView> page = remoteClient.searchQuestions(current, pageSize, subject, grade, type,
+				difficulty, knowledgePoint, keyword);
+		List<QuestionBankView> list = page.getList().stream().map(q -> {
+			List<KpRef> kpRefs = q.getKnowledgePoints() == null ? List.of()
+					: q.getKnowledgePoints().stream().map(name -> new KpRef(name, name)).toList();
+			String paperName = StringUtils.hasText(q.getRepoName()) ? q.getRepoName() : "远端题库";
+			return new QuestionBankView(q.getId(), q.getRepoId(), paperName, null, q.getGrade(), q.getSubject(),
+					null, q.getTypeName(), new BigDecimal("5"), q.getDifficultyName(), remoteStem(q), q.getAnswer(),
+					q.getAnalysis(), kpRefs, "REMOTE");
+		}).toList();
+		return new PageResult<>(page.getTotal() == null ? 0 : page.getTotal(), list,
+				page.getCurrent() == null ? current : page.getCurrent(),
+				page.getPageSize() == null ? pageSize : page.getPageSize());
+	}
+
+	private static String remoteStem(RemoteQuestionView question) {
+		StringBuilder stem = new StringBuilder(question.getTitle() == null ? "" : question.getTitle());
+		List<RemoteOptionView> options = question.getOptions();
+		if (options != null && !options.isEmpty()) {
+			for (int i = 0; i < options.size(); i++) {
+				RemoteOptionView option = options.get(i);
+				if (option == null || !StringUtils.hasText(option.getTitle())) {
+					continue;
+				}
+				stem.append('\n').append((char) ('A' + i)).append(". ").append(option.getTitle());
+			}
+		}
+		return stem.toString();
 	}
 
 	public String printHtml(String id, String view) {

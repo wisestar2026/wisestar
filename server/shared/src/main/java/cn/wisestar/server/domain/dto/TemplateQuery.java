@@ -73,4 +73,11 @@ public class TemplateQuery extends PageQuery {
 	 */
 	private Boolean hasImage;
 
+	/**
+	 * 是否跳过「创建人/共享范围」过滤（仅远端只读开放接口使用）。
+	 *
+	 * <p>开放接口没有登录上下文，需要按题库全量只读检索；普通管理端不要设置。</p>
+	 */
+	private Boolean unscoped;
+
 }

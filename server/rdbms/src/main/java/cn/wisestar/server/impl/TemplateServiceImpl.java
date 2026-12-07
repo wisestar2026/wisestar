@@ -109,6 +109,7 @@ public class TemplateServiceImpl extends BaseService<TemplateMapper, Template> i
      */
     @Override
     public PaginationResponse<TemplateView> listTemplate(TemplateQuery query) {
+        String currentUserId = Boolean.TRUE.equals(query.getUnscoped()) ? null : SecurityContextUtils.getUserId();
         Page<Template> templatePage = pageByQuery(query, Wrappers.<Template>lambdaQuery()
                 .like(isNotEmpty(query.getName()), Template::getName, query.getName())
                 .eq(query.getQuestionType() != null, Template::getQuestionType, query.getQuestionType())
@@ -130,9 +131,10 @@ public class TemplateServiceImpl extends BaseService<TemplateMapper, Template> i
                         String.format("select 1 from t_tag t where t.entity_id = t_template.id and t.name in (%s)",
                                 query.getTag().stream().map(x -> "'" + x + "'").collect(Collectors.joining(","))))
                 .eq(query.getShared() != null, Template::getShared, query.getShared())
-                .eq(query.getShared() != null && query.getShared() == 0, Template::getCreateBy,
-                        SecurityContextUtils.getUserId())
-                .eq(query.getShared() == null && query.getRepoId() == null, Template::getCreateBy, SecurityContextUtils.getUserId())
+                .eq(!Boolean.TRUE.equals(query.getUnscoped()) && query.getShared() != null && query.getShared() == 0,
+                        Template::getCreateBy, currentUserId)
+                .eq(!Boolean.TRUE.equals(query.getUnscoped()) && query.getShared() == null
+                        && query.getRepoId() == null, Template::getCreateBy, currentUserId)
                 .orderByAsc(Template::getPriority));
         return new PaginationResponse<>(templatePage.getTotal(),
                 templatePage.getRecords().stream().map(templateViewMapper::toView).collect(Collectors.toList()));
