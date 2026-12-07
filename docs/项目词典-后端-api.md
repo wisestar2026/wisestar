@@ -864,6 +864,42 @@
 
     **功能**：逻辑删除订单与该订单的全部权限行。
 
+### `api/src/main/java/cn/wisestar/server/api/OpenResearchApi.java`
+- 包: `cn.wisestar.server.api`
+- 类型: `class OpenResearchApi`
+- 注解: @Slf4j, @RestController, @RequestMapping, @RequiredArgsConstructor
+- **类说明**：
+  教研平台只读开放接口。全部路由挂在 `/open/research/v1/**`，不经过 JWT，改用 `X-Research-Token` 服务令牌校验；只读、不新增表、不写业务数据。令牌取 `research.open.token`，缺省回退 `RESEARCH_OPEN_TOKEN` 或 `dev-research-token`。该前缀只在回环/私网暴露，nginx 不转发 `/open/`。
+- 注入/字段:
+  - `UserService userService`
+  - `PasswordEncoder passwordEncoder`
+  - `KnowledgeGraphService knowledgeGraphService`
+  - `SubjectService subjectService`
+  - `ChapterService chapterService`
+  - `SectionService sectionService`
+  - `KnowledgePointService knowledgePointService`
+  - `TemplateService templateService`
+  - `String openToken`
+- 方法:
+  - `public VerifyResult verify(String token, VerifyRequest request)`
+    账号校验：POST `/open/research/v1/auth/verify`；校验密码、拒绝学员与停用账号，返回 `{userId, username, name, userType, roleCodes}`。角色映射 `admin→ADMIN`、`principal→SUPERVISOR`、`teacher/consultant→TEACHER`。
+  - `public Map<String, Object> ping(String token)`
+    健康探针：GET `/ping`，返回 `{ok:true, version:"v1"}`。
+  - `public List<SubjectView> knowledgeSubjects(String token)`
+    学科列表：GET `/knowledge/subjects`。
+  - `public KnowledgeGraphView knowledgeGraph(String token, KnowledgeGraphQuery query)`
+    知识点关系图谱：GET `/knowledge/graph`，按学科与可选年级/学期只读返回节点与边。
+  - `public List<RemoteChapter> knowledgeChapters(String token, String subjectId, String grade, String term)`
+    章节列表：GET `/knowledge/chapters`，供教研平台远端选题教材树。
+  - `public List<RemoteSection> knowledgeSections(String token, String chapterId, String grade, String term)`
+    小节列表：GET `/knowledge/sections`。
+  - `public List<RemoteKnowledgePoint> knowledgePoints(String token, String sectionId, String chapterId, String subjectId, String grade, String term)`
+    知识点列表：GET `/knowledge/knowledge-points`，内部按 `current=1/pageSize=1000` 取全量后映射。
+  - `public RemotePage<RemoteQuestion> questions(String token, Integer current, Integer pageSize, String type, String difficulty, String subject, String grade, String knowledgePoint, String keyword)`
+    题库分页：GET `/questions`，`pageSize` 上限 50；复用 `TemplateQuery.unscoped=true` 跳过创建人/共享过滤；题型/难度兼容中文与枚举名。
+  - `public RemoteQuestion question(String token, String id)`
+    题目详情：GET `/questions/{id}`，内部走 `TemplateService.getTemplate`，不存在返回 `ProjectNotFound`。
+
 ### `api/src/main/java/cn/wisestar/server/api/PracticeApi.java`
 - 包: `cn.wisestar.server.api`
 - 类型: `class PracticeApi`
