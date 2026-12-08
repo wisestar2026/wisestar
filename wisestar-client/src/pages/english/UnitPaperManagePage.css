@@ -1,7 +1,7 @@
 /* UnitPaperManagePage.css - 英语单元练习卷（后台组卷 + 打印） */
 
 .paper-page {
-  max-width: 900px;
+  max-width: 980px;
 }
 
 .paper-toolbar {
@@ -133,5 +133,127 @@
 
   body {
     background: #fff !important;
+  }
+}
+
+
+/* 纸张提示与错题标记 */
+.paper-warnings {
+  margin-bottom: 12px;
+}
+
+.paper-warning-item {
+  color: #8a6d3b;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.paper-q-wrong {
+  color: #d4380d;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* 阅读 / 完形整篇块 */
+.paper-passage-block {
+  margin: 0 0 26px;
+  padding: 16px 18px 6px;
+  border: 1px solid #e7e9ed;
+  border-radius: 8px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.paper-passage-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.paper-passage-title {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.paper-passage-unit {
+  color: #888;
+  font-size: 12px;
+}
+
+.paper-passage-body {
+  background: #f7f9fc;
+  border-radius: 6px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+
+.paper-passage-paragraph {
+  margin: 0 0 8px;
+  line-height: 1.95;
+  text-align: justify;
+}
+
+.paper-passage-paragraph:last-child {
+  margin-bottom: 0;
+}
+
+.paper-cloze-blank {
+  display: inline-block;
+  min-width: 78px;
+  margin: 0 2px;
+  color: #1f4fa0;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.paper-passage-questions {
+  margin-top: 4px;
+}
+
+/* 参考答案 */
+.paper-answers {
+  margin-top: 30px;
+  padding-top: 16px;
+  border-top: 1px dashed #c8c8c8;
+}
+
+.paper-answers-title {
+  font-size: 17px;
+  font-weight: 800;
+  margin: 0 0 12px;
+}
+
+.paper-answer-item {
+  margin-bottom: 12px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.paper-answer-no {
+  font-weight: 700;
+  margin-right: 4px;
+}
+
+.paper-answer-value {
+  font-weight: 600;
+  color: #1f4fa0;
+}
+
+.paper-answer-analysis {
+  margin-top: 4px;
+  color: #555;
+  white-space: pre-line;
+}
+
+@media print {
+  .paper-passage-block {
+    border-color: #ddd;
+  }
+
+  .paper-passage-body {
+    background: #fff;
   }
 }

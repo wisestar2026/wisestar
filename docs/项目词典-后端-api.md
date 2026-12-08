@@ -417,6 +417,18 @@
   - `public void delete(@RequestParam String id)`
     删除语法（`english:grammar:delete`）。
 
+### `api/src/main/java/cn/wisestar/server/api/EnglishPaperApi.java`
+- 包: `cn.wisestar.server.api`
+- 类型: `class EnglishPaperApi`
+- 注解: @RestController, @RequestMapping, @RequiredArgsConstructor
+- **类说明**：
+  英语错题针对性组卷接口（后台管理端，类级路径 `${api.prefix}/english/paper`）。
+- 方法:
+  - `public List<EnglishPaperStudentView> students(@RequestParam(required = false) String keyword)`
+    按学号/姓名搜索学员（`template:list`）。
+  - `public EnglishPaperView wrong(@RequestBody EnglishPaperRequest request)`
+    按学员未消灭错题组卷，阅读/完形整篇输出（`template:list`）。
+
 ### `api/src/main/java/cn/wisestar/server/api/EnglishSectionApi.java`
 - 包: `cn.wisestar.server.api`
 - 类型: `class EnglishSectionApi`
