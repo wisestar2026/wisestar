@@ -1,6 +1,6 @@
 -- H2 2.1.214; 
 ;              
-CREATE USER IF NOT EXISTS "SA" SALT '82d0369403722c62' HASH '48719b6d2015f9fced31e8abdd4565449cbea57b319d1821cc6e374a0ef88d4f' ADMIN;          
+CREATE USER IF NOT EXISTS "SA" SALT 'fd95bf6b4c85f734' HASH '6571237ca3d772418be093edc5bbff5ac641b73d5fbd51da4360add5915c0421' ADMIN;          
 DROP TABLE IF EXISTS "public"."t_research_admin" CASCADE;      
 DROP TABLE IF EXISTS "public"."t_research_plan" CASCADE;       
 DROP TABLE IF EXISTS "public"."t_research_flow_log" CASCADE;   
