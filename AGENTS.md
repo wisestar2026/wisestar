@@ -30,7 +30,7 @@ cd server && ./start-preview.sh
 # 前端
 cd wisestar-client && npm ci && npm run dev
 
-# 教研平台后端（独立 H2，首次启动自动建表。7010 仅内部使用，浏览器不直接访问）
+# 教研平台后端（独立 H2，首次启动自动建表；库缺失时自动从快照恢复。7010 仅内部使用，浏览器不直接访问）
 cd research-platform/server && mvn clean package -DskipTests && ./start-preview.sh
 
 # 教研平台前端（3100 仅内部使用；主站 3000 的 /research/ 会反代到它）
@@ -110,7 +110,7 @@ cd research-platform/client && npm install && npm run dev
 - 业务表统一审计列：`id / create_at / create_by / update_at / update_by / is_deleted`，实体继承 `BaseModel`。
 - 新增权限点必须同时在 `shared/.../constant/PermissionConsts.java` 与两份脚本登记。
 - 知识点关系图谱（前置关系）：边表 `t_knowledge_edge`（`from_id/to_id/relation default 'prereq'/strength 1=必须 2=建议/note`，唯一键 `uk_knowledge_edge(from_id,to_id,relation)`，`idx` 建在 from/to），方向语义「A→B = 学 B 前先完成 A」，表中不冗余存学科/章节/年级，读时联表 `t_knowledge_point→t_section→t_chapter` 取。逻辑删除行仍占唯一键，保存同一三元组必须先 `KnowledgeEdgeMapper.selectAny`（含软删）命中旧行再 `revive`（显式 `is_deleted=0`），否则插入撞唯一键；写边先校验端点/同科/禁自环，再对前置子图做 DFS 三色环检测，成环抛 `ValidationException` 由 `@Transactional` 回滚。编辑入口只在主站后台 `/knowledge/graph`（`pages/knowledge/KnowledgeGraphPage.jsx`，自绘分层 SVG DAG、宽度自适应，权限 `knowledge:graph:view/edit`）；学员端 `StudyPage` 选中小节时调 `GET /knowledge-graph/section-prerequisites?sectionId=` 渲染前置卡（掌握度 ≥60 判已掌握，只提示不拦截，接口失败静默降级）；教研平台只读，走开放契约 `GET /open/research/v1/knowledge/subjects` 与 `/knowledge/graph`（`assertToken`，前端经 `ResearchGraphClient` 代理，编辑仍在主站）。
-- H2 快照流程：停止后端 → `server/db-export.sh` → 提交 `server/db-snapshot/wisestar.sql`。H2 文件库为单进程独占，禁止启用 `AUTO_SERVER`。
+- H2 快照流程：主站停止后端 → `server/db-export.sh` → 提交 `server/db-snapshot/wisestar.sql`；教研平台停止后端 → `research-platform/server/db-export.sh` → 提交 `research-platform/server/db-snapshot/wisestar_research.sql`。MySQL 数据包分别用 `db-export-mysql.sh` 生成。H2 文件库为单进程独占，禁止启用 `AUTO_SERVER`。
 - 教研平台使用独立库，两份幂等脚本在 `research-platform/server/src/main/resources/db/init-h2.sql` 与 `init-mysql.sql`，同样必须同步修改；生产 `mysql < init-mysql.sql` 后用 `--spring.profiles.active=mysql` 启动。
 
 ## 代码约定（详见 docs/开发规范.md）
@@ -130,7 +130,7 @@ cd research-platform/client && npm install && npm run dev
 ## 会话收尾与交接
 
 - 每次会话结束前（或交接给下一次对话前），按 `docs/会话收尾与交接清单.md` 执行：核对文档最新 → 构建/lint/提交/push 使主线最新 → 停后端导出 H2 快照并提交 → 重启预览自检。
-- 数据库跨会话迁移依赖该清单第 3 步：`server/db-export.sh` 导出 `server/db-snapshot/wisestar.sql` 并提交，新环境由 `server/start-preview.sh` 自动恢复。
+- 数据库跨会话迁移依赖该清单第 3 步：主站 `server/db-export.sh` 导出 `server/db-snapshot/wisestar.sql`，教研平台 `research-platform/server/db-export.sh` 导出 `research-platform/server/db-snapshot/wisestar_research.sql`，两者都提交；新环境分别由两个 `start-preview.sh` 自动恢复。
 
 ## 文档
 

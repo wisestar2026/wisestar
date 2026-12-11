@@ -289,6 +289,18 @@
   - `public void delete(@RequestParam String id)`
     删除内容包。
 
+### `api/src/main/java/cn/wisestar/server/api/EnglishExplainApi.java`
+- 包: `cn.wisestar.server.api`
+- 类型: `class EnglishExplainApi`
+- 注解: @RestController, @RequestMapping, @RequiredArgsConstructor
+- **类说明**：
+  英语阅读/完形解析增强接口（类级路径 `${api.prefix}/english/ai`，权限复用 `english:word:ai`）。用于离线批量重写解析，正文、选项与答案保持不变。
+- 注入/字段:
+  - `EnglishExplainService explainService`
+- 方法:
+  - `public List<String> explain(@RequestBody EnglishExplainEnrichRequest request)`
+    按题目顺序返回与题目等长的详细中文解析；只更新解析字段，条数不符由服务层抛校验异常供脚本重试。
+
 ### `api/src/main/java/cn/wisestar/server/api/EnglishReadAloudApi.java`
 - 包: `cn.wisestar.server.api`
 - 类型: `class EnglishReadAloudApi`
@@ -739,6 +751,26 @@
     处理举手反馈（`handraise:handle`）。
   - `public Map<String, Long> pendingCount()`
     待处理数量（`handraise:list`；explain / error / total）。
+
+### `api/src/main/java/cn/wisestar/server/api/KnowledgeGraphApi.java`
+- 包: `cn.wisestar.server.api`
+- 类型: `class KnowledgeGraphApi`
+- 注解: @RestController, @RequestMapping, @RequiredArgsConstructor
+- **类说明**：
+  知识点关系图谱接口（类级路径 `${api.prefix}/knowledge-graph`）。管理端读取分层 DAG、保存/删除前置边并自检；学员端按小节取前置知识点与本人掌握度，只提示不拦截。
+- 注入/字段:
+  - `KnowledgeGraphService knowledgeGraphService`
+- 方法:
+  - `public KnowledgeGraphView graph(KnowledgeGraphQuery query)`
+    读取某学科（可选年级/学期）的节点与关系边（`knowledge:graph:view` 或 `knowledge:list`）。
+  - `public String saveEdge(@RequestBody KnowledgeEdgeRequest request)`
+    保存关系边（同 from/to/relation 幂等更新，成环直接拒绝，`knowledge:graph:edit`）。
+  - `public void deleteEdge(@RequestBody KnowledgeEdgeRequest request)`
+    逻辑删除关系边（`knowledge:graph:edit`）。
+  - `public KnowledgeGraphCheckView validate(KnowledgeGraphQuery query)`
+    图谱自检：自环、端点缺失、跨学科与前置环路。
+  - `public List<SectionPrerequisiteView> sectionPrerequisites(@RequestParam String sectionId)`
+    学员端小节前置知识点（含本人掌握度，仅登录）。
 
 ### `api/src/main/java/cn/wisestar/server/api/KnowledgePointApi.java`
 - 包: `cn.wisestar.server.api`
@@ -1492,6 +1524,30 @@
     **请求参数**：StudentOnlineChestClaimRequest（tier 档位分钟数 30/60/120；subjectId 可空）。
 
     **返回值结构**：StudentOnlineChestClaimView（本次到账学习币 + 最新宝箱状态）。
+
+### `api/src/main/java/cn/wisestar/server/api/StudentReviewApi.java`
+- 包: `cn.wisestar.server.api`
+- 类型: `class StudentReviewApi`
+- 注解: @RestController, @RequestMapping, @RequiredArgsConstructor
+- **类说明**：
+  记忆调度与薄弱攻克接口（类级路径 `${api.prefix}/student`，全部仅登录）。`userId` 由服务端从登录上下文取，接口不接收学员标识。
+- 注入/字段:
+  - `MemoryReviewService memoryReviewService`
+- 方法:
+  - `public ReviewPlanView plan(@RequestParam(required = false) String subjectId)`
+    今日复习计划。
+  - `public List<ReviewQueueItemView> queue(@RequestBody(required = false) ReviewQueueRequest request)`
+    复习队列。
+  - `public ReviewAnswerResult answer(@RequestBody ReviewAnswerCommand command)`
+    作答入账并更新 FSRS/SM-2 调度。
+  - `public ReviewForecastView forecast(@RequestParam(required = false) String subjectId, @RequestParam(defaultValue = "30") Integer days)`
+    未来到期预测。
+  - `public List<WeakBoardItemView> weakBoard(@RequestParam(required = false) String subjectId, @RequestParam(defaultValue = "50") Integer limit)`
+    薄弱看板。
+  - `public List<ReviewQueueItemView> weakSession(@RequestBody(required = false) WeakSessionRequest request)`
+    攻克训练组卷。
+  - `public int backfill()`
+    幂等回填既有学习记录到调度表，返回新增条数。
 
 ### `api/src/main/java/cn/wisestar/server/api/StudentStudyApi.java`
 - 包: `cn.wisestar.server.api`

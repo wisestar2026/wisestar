@@ -39,20 +39,20 @@ BATCH_ROWS = 200
 BATCH_CHARS = 512 * 1024
 
 CREATE_RE = re.compile(
-    r"CREATE TABLE IF NOT EXISTS\s+`([a-z0-9_]+)`\s*\((.*?)\n\)",
+    r"CREATE TABLE IF NOT EXISTS\s+`?([a-z0-9_]+)`?\s*\((.*?)\n\)",
     re.IGNORECASE | re.DOTALL,
 )
 ADD_COLUMN_RE = re.compile(
-    r"ALTER TABLE\s+`([a-z0-9_]+)`\s+ADD COLUMN(?:\s+IF NOT EXISTS)?\s+`([a-z0-9_]+)`",
+    r"ALTER TABLE\s+`?([a-z0-9_]+)`?\s+ADD COLUMN(?:\s+IF NOT EXISTS)?\s+`?([a-z0-9_]+)`?",
     re.IGNORECASE,
 )
 # 直接匹配全局的「反引号列名 + 类型」。索引声明里的 `` KEY `idx` (`col`) `` 因为
 # 类型词不在其后紧随，不会命中；`PRIMARY KEY (`id`)` 同理。这样即使同一行写了
 # 多个列定义（如 t_sys_info 的 setting/ai_setting）也不会漏读。
 COLUMN_RE = re.compile(
-    r"`([a-z0-9_]+)`\s+"
+    r"`?([a-z0-9_]+)`?\s+"
     r"(varchar|char|text|longtext|mediumtext|tinytext|int|bigint|smallint|"
-    r"tinyint|timestamp|datetime|date|time|decimal|double|float|json|blob|boolean|bit)",
+    r"tinyint|timestamp|datetime|date|time|decimal|double|float|json|blob|boolean|bit)\b",
     re.IGNORECASE,
 )
 

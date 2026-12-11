@@ -32,6 +32,22 @@ npm run build
 
 AI 自习室一侧的改动仍需按其根目录 `AGENTS.md` 构建：`cd server && mvn clean package -pl api -am -DskipTests`。
 
+### 数据快照与恢复
+
+```bash
+# 停止教研后端后导出（H2 全量 + MySQL data-only）
+cd research-platform/server
+./db-export.sh
+./db-export-mysql.sh
+
+# 新环境启动：data/wisestar_research.mv.db 缺失时自动从快照恢复
+./start-preview.sh
+```
+
+- H2 快照 `db-snapshot/wisestar_research.sql`、MySQL 数据包 `db-snapshot/wisestar-research-mysql.sql.gz` 均入库。
+- H2 运行库 `data/wisestar_research.mv.db` 被 gitignore；H2 单进程独占，导出前必须停后端，禁止 `AUTO_SERVER`。
+- 会话收尾时必须重导快照并提交，否则新环境只能拿到种子数据。
+
 ## 目录职责
 
 - `server/src/main/java/cn/wisestar/research/common`：统一响应 `R`、分页、异常、审计字段与自动填充、MyBatis-Plus 配置

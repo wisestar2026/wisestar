@@ -76,8 +76,7 @@ TABLES="$(java -cp "$H2_JAR" org.h2.tools.Shell \
 [ -n "$TABLES" ] || { echo "错误：未从 H2 读到任何业务表。" >&2; exit 1; }
 
 WORK_DIR="$(mktemp -d "${TMPDIR:-/tmp}/wisestar-mysql.XXXXXX")"
-cleanup() { rm -rf "$WORK_DIR"; }
-trap cleanup EXIT
+echo "==> 临时目录：$WORK_DIR（为遵守环境删除限制，导出后保留）"
 
 # CSVWRITE 对空串输出 `""`（带引号）、对 SQL NULL 输出空字段（不带引号），
 # 转换脚本据此区分 NULL 与空串，无需哨兵值。
