@@ -93,6 +93,8 @@ const AiSettingPage = lazy(() => import('./pages/system/AiSettingPage'));
 const WordManagePage = lazy(() => import('./pages/english/WordManagePage'));
 const WordAiManagePage = lazy(() => import('./pages/english/WordAiManagePage'));
 const ScenarioPackManagePage = lazy(() => import('./pages/english/ScenarioPackManagePage'));
+const ReadingClozeManagePage = lazy(() => import('./pages/english/ReadingClozeManagePage'));
+const ReadAloudManagePage = lazy(() => import('./pages/english/ReadAloudManagePage'));
 const UnitPaperManagePage = lazy(() => import('./pages/english/UnitPaperManagePage'));
 const SentencePackManagePage = lazy(() => import('./pages/english/SentencePackManagePage'));
 const StudentSupervisionPage = lazy(() => import('./pages/student/StudentSupervisionPage'));
@@ -517,6 +519,22 @@ export default function App() {
               element={
                 <AuthGuard required={['english:word:ai']}>
                   <ScenarioPackManagePage />
+                </AuthGuard>
+              }
+            />
+            <Route
+              path="/english/read-aloud"
+              element={
+                <AuthGuard required={['english:word:ai']}>
+                  <ReadAloudManagePage />
+                </AuthGuard>
+              }
+            />
+            <Route
+              path="/english/reading-cloze"
+              element={
+                <AuthGuard required={['english:word:ai']}>
+                  <ReadingClozeManagePage />
                 </AuthGuard>
               }
             />

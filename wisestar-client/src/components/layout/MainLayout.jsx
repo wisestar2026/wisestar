@@ -160,6 +160,7 @@ export default function MainLayout() {
             { key: '/english/word', label: '单词管理', required: ['english:word:list'] },
             { key: '/english/sentence', label: '句库管理', required: ['english:sentence:list'] },
             { key: '/english/grammar', label: '语法管理', required: ['english:grammar:list'] },
+            { key: '/english/read-aloud', label: '课文跟读', required: ['english:word:ai'] },
           ],
         },
         {
@@ -175,6 +176,7 @@ export default function MainLayout() {
             { key: '/english/word-ai', label: 'AI 内容生成', required: ['english:word:ai'] },
             { key: '/english/word-image', label: '单词配图', required: ['english:word:update'] },
             { key: '/english/scenario-pack', label: '情景练习固化', required: ['english:word:ai'] },
+            { key: '/english/reading-cloze', label: '阅读完形内容', required: ['english:word:ai'] },
             { key: '/english/sentence-pack', label: '句子练习固化', required: ['english:word:ai'] },
           ],
         },
@@ -252,7 +254,7 @@ export default function MainLayout() {
   // 顶层菜单项 key = 第一段路径（如 /projects、/practice）；
   // 子菜单项 key = 完整路径（如 /knowledge/chapters）。
   // 一级入口教研平台 key=/exercise/list，同样需要精确匹配到第一段路径规则之外
-  const SUB_PATH_KEYS = ['/student/hand-raise', '/exercise/list', '/mall/goods', '/students/activity', '/wrong-questions', '/math-paper', '/knowledge/chapters', '/knowledge/sections', '/knowledge/points', '/knowledge/strategy', '/admin/roles', '/system/users', '/system/depts', '/system/positions', '/system/dicts', '/system/dict-items', '/english/unit', '/english/section', '/english/word', '/english/word-image', '/english/sentence', '/english/grammar', '/english/questions', '/english/word-ai', '/english/scenario-pack', '/english/unit-paper', '/english/sentence-pack'];
+  const SUB_PATH_KEYS = ['/student/hand-raise', '/exercise/list', '/mall/goods', '/students/activity', '/wrong-questions', '/math-paper', '/knowledge/chapters', '/knowledge/sections', '/knowledge/points', '/knowledge/strategy', '/admin/roles', '/system/users', '/system/depts', '/system/positions', '/system/dicts', '/system/dict-items', '/english/unit', '/english/section', '/english/word', '/english/word-image', '/english/sentence', '/english/grammar', '/english/questions', '/english/word-ai', '/english/scenario-pack', '/english/read-aloud', '/english/reading-cloze', '/english/unit-paper', '/english/sentence-pack'];
   const selectedKey = location.pathname === '/'
     ? '/'
     : (SUB_PATH_KEYS.includes(location.pathname)

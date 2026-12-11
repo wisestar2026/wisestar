@@ -124,3 +124,63 @@ export async function uploadWordImage(wordId, file) {
   }
   throw new Error((response.data && response.data.message) || '图片上传失败');
 }
+
+/** 单元分页列表（后台单元管理） */
+export function listEnglishUnits(params) {
+  return request.get('/english/unit/list', { params });
+}
+
+/** 新增/更新单元 */
+export function saveEnglishUnit(data) {
+  return request.post('/english/unit/save', data);
+}
+
+/** 删除单元 */
+export function deleteEnglishUnit(id) {
+  return request.post('/english/unit/delete', null, { params: { id } });
+}
+
+/** 单词分页列表（后台单词管理） */
+export function listEnglishWords(params) {
+  return request.get('/english/word-manager/list', { params });
+}
+
+/** 新增单词 */
+export function createEnglishWord(data) {
+  return request.post('/english/word-manager/create', data);
+}
+
+/** 更新单词 */
+export function updateEnglishWord(data) {
+  return request.post('/english/word-manager/update', data);
+}
+
+/** 删除单词 */
+export function deleteEnglishWord(id) {
+  return request.post('/english/word-manager/delete', null, { params: { id } });
+}
+
+/** Excel 导入单词（multipart） */
+export function importEnglishWords(formData) {
+  return request.post('/english/word-manager/import', formData, { timeout: 120000 });
+}
+
+/** 句子分页列表（后台句库管理） */
+export function listEnglishSentences(params) {
+  return request.get('/english/sentence/list', { params });
+}
+
+/** 新增/更新句子 */
+export function saveEnglishSentence(data) {
+  return request.post('/english/sentence/save', data);
+}
+
+/** 删除句子 */
+export function deleteEnglishSentence(id) {
+  return request.post('/english/sentence/delete', null, { params: { id } });
+}
+
+/** Excel 导入句子（multipart） */
+export function importEnglishSentences(formData) {
+  return request.post('/english/sentence/import', formData, { timeout: 120000 });
+}

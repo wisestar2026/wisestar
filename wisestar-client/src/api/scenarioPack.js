@@ -43,3 +43,13 @@ export function deleteScenarioPack(id) {
 export function listScenarioPackUnits(params) {
   return request.get('/english/scenario-pack/units', { params });
 }
+
+/** 批量生成单元阅读理解（每篇 4 题），整体覆盖固化 */
+export function generateReading(params) {
+  return request.post('/english/scenario-pack/generate-reading', null, { params, timeout: 900000 });
+}
+
+/** 批量生成单元完形填空（每篇 15 空），整体覆盖固化 */
+export function generateCloze(params) {
+  return request.post('/english/scenario-pack/generate-cloze', null, { params, timeout: 900000 });
+}

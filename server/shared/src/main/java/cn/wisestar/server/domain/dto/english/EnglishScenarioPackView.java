@@ -42,8 +42,17 @@ public class EnglishScenarioPackView {
 	/** 句式情景情景总数 */
 	private Integer patternCount;
 
-	/** 阅读理解内容 JSON（{@code {"articles": [...]}}，保存时留空表示不改动） */
+	/** 阅读理解内容 JSON（{@code {"articles": [...]}}，保存时传 null 表示不改动） */
 	private String readingContent;
+
+	/** 阅读理解篇数（列表摘要） */
+	private Integer readingCount;
+
+	/** 完形填空内容 JSON（{@code {"articles": [...]}}，保存时传 null 表示不改动） */
+	private String clozeContent;
+
+	/** 完形填空篇数（列表摘要） */
+	private Integer clozeCount;
 
 	/** 创建时间 */
 	private Date createAt;

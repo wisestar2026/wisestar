@@ -17,7 +17,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Modal } from 'antd';
-import useStudentStore, { TITLES, PROFILE } from '../../stores/useStudentStore';
+import useStudentStore, { TITLES } from '../../stores/useStudentStore';
 import { getMyProfile, getMyPoints } from '../../api/student';
 import IconTile from '../../components/common/IconTile';
 import './ProfilePage.css';
@@ -34,9 +34,9 @@ export default function ProfilePage() {
     getMyPoints().then((res) => setPointsData(res?.data || null)).catch(() => setPointsData(null));
   }, []);
 
-  const name = profileData?.name || PROFILE.name;
-  const points = profileData?.points ?? PROFILE.points;
-  const titleName = profileData?.titleName || PROFILE.title;
+  const name = profileData?.name || '—';
+  const points = pointsData?.points ?? profileData?.points ?? 0;
+  const titleName = pointsData?.titleName || profileData?.titleName || '初探者';
   const nextTitleName = pointsData?.nextTitleName;
   const nextTitlePoints = pointsData?.nextTitlePoints ?? -1;
   const pointsToNext = pointsData?.pointsToNextTitle ?? 0;
@@ -48,18 +48,18 @@ export default function ProfilePage() {
   }));
   const unlockedCount = certs.filter((c) => c.unlocked).length;
 
-  // 成长数据（真实档案优先，缺失回退 mock 观感）
+  // 成长数据全部来自真实档案，缺失按 0 展示
   const growthStats = [
-    { label: '累计掌握知识点', value: profileData?.kps ?? 24, unit: '个', color: '#2196f3', pct: Math.min(100, (profileData?.kps ?? 24)) },
-    { label: '达标章节', value: profileData?.chapters ?? 8, unit: '章', color: '#4caf50', pct: Math.min(100, (profileData?.chapters ?? 8) * 10) },
-    { label: '薄弱板块', value: profileData?.weak ?? 3, unit: '处', color: '#ff7043', pct: Math.min(100, (profileData?.weak ?? 3) * 10) },
+    { label: '累计掌握知识点', value: profileData?.kps ?? 0, unit: '个', color: '#2196f3', pct: Math.min(100, (profileData?.kps ?? 0)) },
+    { label: '达标章节', value: profileData?.chapters ?? 0, unit: '章', color: '#4caf50', pct: Math.min(100, (profileData?.chapters ?? 0) * 10) },
+    { label: '薄弱板块', value: profileData?.weak ?? 0, unit: '处', color: '#ff7043', pct: Math.min(100, (profileData?.weak ?? 0) * 10) },
   ];
 
   return (
     <div className="sll-page-enter profile-page">
       {/* ---- 顶部: 个人信息大卡 ---- */}
       <div className="sll-card profile-info">
-        <IconTile emoji={PROFILE.emoji} tone="blue" size="2xl" round style={{ '--it-size': 'calc(88 * var(--page-u))' }} />
+        <IconTile emoji={profileData?.name ? '🐬' : '👤'} tone="blue" size="2xl" round style={{ '--it-size': 'calc(88 * var(--page-u))' }} />
         <div className="profile-info-main">
           <div className="profile-name">{name}</div>
           <div className="profile-title-chip"><IconTile emoji="🏆" tone="gold" size="xs" /> 最高头衔 · {titleName}</div>
@@ -68,10 +68,10 @@ export default function ProfilePage() {
               <IconTile emoji="⭐" tone="gold" size="xs" /> 学海积分 <b className="profile-num">{points}</b>
             </span>
             <span className="profile-meta-item">
-              <IconTile emoji="🏅" tone="orange" size="xs" /> 已解锁证书 <b className="profile-num">{unlockedCount}/{PROFILE.certTotal}</b>
+              <IconTile emoji="🏅" tone="orange" size="xs" /> 已解锁证书 <b className="profile-num">{unlockedCount}/{profileData?.certTotal ?? TITLES.length}</b>
             </span>
             <span className="profile-meta-item">
-              <IconTile emoji="📚" tone="blue" size="xs" /> 绑定学科 <b className="profile-num">{PROFILE.subjects}</b> 门
+              <IconTile emoji="📚" tone="blue" size="xs" /> 绑定学科 <b className="profile-num">{profileData?.subjectCount ?? 0}</b> 门
             </span>
           </div>
         </div>

@@ -18,13 +18,14 @@ import java.util.List;
 public interface StudentTaskService {
 
     /**
-     * 给学生分配任务（同一学生最多 3 个任务）
+     * 给学生分配任务（同一学生最多 3 个任务）。
      *
-     * @param schoolId 学校 ID
+     * <p>学校/校区与创建人由服务层按当前登录态和学员档案补全，调用方无需传入。</p>
+     *
      * @param request 任务请求
      * @return 是否成功
      */
-    boolean assignTasks(String schoolId, StudentTaskDTO request);
+    boolean assignTasks(StudentTaskDTO request);
 
     /**
      * 获取学员今日任务

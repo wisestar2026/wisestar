@@ -289,21 +289,39 @@
   - `public void delete(@RequestParam String id)`
     删除内容包。
 
+### `api/src/main/java/cn/wisestar/server/api/EnglishReadAloudApi.java`
+- 包: `cn.wisestar.server.api`
+- 类型: `class EnglishReadAloudApi`
+- 注解: @RestController, @RequestMapping, @RequiredArgsConstructor
+- **类说明**：
+  英语课文跟读后台维护接口（类级路径 `${api.prefix}/english/read-aloud`，权限复用 `english:word:ai`）；学员端读取仍走 `EnglishStudentApi#readAloud`，两者共用 `t_english_read_aloud`。
+- 方法:
+  - `public PaginationResponse<EnglishReadAloudAdminView> list(EnglishReadAloudQuery query)`
+    按版本/年级/册别/单元/标题关键字分页，列表含句数摘要、不含逐句 JSON。
+  - `public EnglishReadAloudAdminView detail(@RequestParam String id)`
+    单篇详情（含 `content` 逐句中英文 JSON）。
+  - `public EnglishReadAloudAdminView save(@RequestBody EnglishReadAloudSaveRequest request)`
+    新增/更新篇章；校验同单元标题唯一、逐句 JSON 合法且至少一句有效英文，`sort` 为空时追加到单元末尾。
+  - `public void delete(@RequestParam String id)`
+    逻辑删除篇章（Seeder 不再回填）。
+
 ### `api/src/main/java/cn/wisestar/server/api/EnglishScenarioPackApi.java`
 - 包: `cn.wisestar.server.api`
 - 类型: `class EnglishScenarioPackApi`
 - 注解: @RestController, @RequestMapping, @RequiredArgsConstructor
 - **类说明**：
-  英语单元「情景练习固化」内容包接口（后台管理端：分组调用 AI 预生成单词/句式情景并固化）。
+  英语单元「情景练习固化」内容包接口（后台管理端：分组调用 AI 预生成单词/句式情景并固化，阅读/完形可单独生成或人工编辑）。
 - 方法:
   - `public EnglishScenarioPackView generate(@RequestParam String version, @RequestParam String grade, @RequestParam String term, @RequestParam String unit)`
     按单元分组调用 AI 生成情景内容包预览（不落库）。
   - `public EnglishScenarioPackView save(@RequestBody EnglishScenarioPackView pack)`
-    保存情景内容包（同 版本+年级+册别+单元 覆盖更新）。
+    保存情景内容包（同 版本+年级+册别+单元 覆盖更新）；四列内容传 `null` 表示不改动、传空串表示清空，阅读/完形清空后保留空串避免 Seeder 回填。
   - `public List<EnglishReadingView> generateReading(@RequestParam String version, @RequestParam String grade, @RequestParam String term, @RequestParam String unit, @RequestParam(defaultValue = "5") int count)`
     批量生成该单元阅读理解（每篇 4 题），整体覆盖固化到单元内容包；用于初中阅读按「5 篇 × 4 题」口径批量补齐。
+  - `public List<EnglishClozeView> generateCloze(@RequestParam String version, @RequestParam String grade, @RequestParam String term, @RequestParam String unit, @RequestParam(defaultValue = "2") int count)`
+    批量生成该单元完形填空（每篇 15 空），整体覆盖固化到单元内容包。
   - `public PaginationResponse<EnglishScenarioPackView> list(EnglishScenarioPackQuery query)`
-    情景内容包分页列表（不含正文）。
+    情景内容包分页列表（不含正文，`contentType=reading|cloze` 可只列有对应内容的包，下发各内容篇数摘要）。
   - `public EnglishScenarioPackView detail(@RequestParam String id)`
     情景内容包详情（含正文）。
   - `public void delete(@RequestParam String id)`

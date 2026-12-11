@@ -21,13 +21,15 @@ import { useEffect, useState, useRef } from 'react';
 import { Table, Space, Button, Input, Select, Modal, Form, message, Upload, AutoComplete, Checkbox, Image, Tag } from 'antd';
 import { PlusOutlined, EditOutlined, DeleteOutlined, ImportOutlined, DownloadOutlined, ReadOutlined, SoundOutlined } from '@ant-design/icons';
 import { usePermission } from '../../utils/usePermission';
-import { getSections, fillDictionary } from '../../api/englishAdmin';
+import {
+  getSections, fillDictionary, listEnglishWords, createEnglishWord, updateEnglishWord,
+  deleteEnglishWord, importEnglishWords,
+} from '../../api/englishAdmin';
 import { speakEnglish } from '../../utils/english';
 import {
   gradeOptionsOfVersion, versionOptionsOfGrade, gradeAfterVersion, versionAfterGrade,
 } from '../../utils/englishOptions';
 
-const API_BASE = '/api/english/word-manager';
 
 export default function WordManagePage() {
   const { can } = usePermission();
@@ -81,7 +83,7 @@ export default function WordManagePage() {
   // 加载列表
   const loadList = () => {
     setLoading(true);
-    const params = new URLSearchParams({
+    listEnglishWords({
       current,
       pageSize,
       ...(version && { version }),
@@ -92,17 +94,12 @@ export default function WordManagePage() {
       ...(level && { level }),
       ...(spell && { spell }),
       ...(onlyMissing && { hasImage: 'false' }),
-    });
-
-    fetch(`${API_BASE}/list?${params}`)
-      .then((res) => res.json())
+    })
       .then((res) => {
-        if (res.code === 200) {
-          setList(res.data?.list || []);
-          setTotal(res.data?.total || 0);
-        }
+        setList(res.data?.list || []);
+        setTotal(res.data?.total || 0);
       })
-      .catch(() => message.error('加载失败'))
+      .catch(() => {})
       .finally(() => setLoading(false));
   };
 
@@ -161,36 +158,25 @@ export default function WordManagePage() {
   const handleSave = () => {
     form.validateFields().then((values) => {
       const payload = { ...values, id: editing?.id };
-      const api = editing ? '/update' : '/create';
-
-      fetch(`${API_BASE}${api}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      })
-        .then((res) => res.json())
-        .then((res) => {
-          if (res.code === 200) {
-            message.success(editing ? '编辑成功' : '新增成功');
-            setModalOpen(false);
-            loadList();
-          }
+      const request = editing ? updateEnglishWord : createEnglishWord;
+      request(payload)
+        .then(() => {
+          message.success(editing ? '编辑成功' : '新增成功');
+          setModalOpen(false);
+          loadList();
         })
-        .catch(() => message.error(editing ? '编辑失败' : '新增失败'));
+        .catch(() => {});
     });
   };
 
   // 删除单词
   const handleDelete = (id) => {
-    fetch(`${API_BASE}/delete?id=${id}`, { method: 'POST' })
-      .then((res) => res.json())
-      .then((res) => {
-        if (res.code === 200) {
-          message.success('删除成功');
-          loadList();
-        }
+    deleteEnglishWord(id)
+      .then(() => {
+        message.success('删除成功');
+        loadList();
       })
-      .catch(() => message.error('删除失败'));
+      .catch(() => {});
   };
 
   // Excel 导入
@@ -201,21 +187,13 @@ export default function WordManagePage() {
     const formData = new FormData();
     formData.append('file', file);
 
-    fetch(`${API_BASE}/import`, {
-      method: 'POST',
-      body: formData,
-    })
-      .then((res) => res.json())
+    importEnglishWords(formData)
       .then((res) => {
-        if (res.code === 200) {
-          setImportResult(res.data);
-          message.success(`导入完成：成功 ${res.data.success} 个，失败 ${res.data.failed} 个`);
-          loadList();
-        } else {
-          message.error('导入失败');
-        }
+        setImportResult(res.data);
+        message.success(`导入完成：成功 ${res.data.success} 个，失败 ${res.data.failed} 个`);
+        loadList();
       })
-      .catch(() => message.error('导入失败'))
+      .catch(() => {})
       .finally(() => {
         setImporting(false);
         setTimeout(() => setImportResult(null), 5000);

@@ -181,8 +181,9 @@ public class EnglishScenarioPackServiceImpl implements EnglishScenarioPackServic
 		requireNotBlank(pack.getGrade(), "年级");
 		requireNotBlank(pack.getTerm(), "册别");
 		requireNotBlank(pack.getUnit(), "单元");
-		if (isBlank(pack.getWordContent()) && isBlank(pack.getPatternContent())) {
-			throw new ValidationException("请先生成内容再保存");
+		if (pack.getWordContent() == null && pack.getPatternContent() == null
+				&& pack.getReadingContent() == null && pack.getClozeContent() == null) {
+			throw new ValidationException("请先生成或填写内容再保存");
 		}
 
 		EnglishScenarioPack entity = packMapper.selectOne(Wrappers.<EnglishScenarioPack>lambdaQuery()
@@ -199,13 +200,21 @@ public class EnglishScenarioPackServiceImpl implements EnglishScenarioPackServic
 		entity.setGrade(pack.getGrade());
 		entity.setTerm(pack.getTerm());
 		entity.setUnit(pack.getUnit());
-		entity.setWordContent(pack.getWordContent());
-		entity.setWordCount(countScenarios(pack.getWordContent()));
-		entity.setPatternContent(pack.getPatternContent());
-		entity.setPatternCount(countScenarios(pack.getPatternContent()));
-		// 阅读理解允许人工/AI 双通道写入：只在显式传入时覆盖，留空保持原内容
-		if (!isBlank(pack.getReadingContent())) {
+		// 传 null 表示本次不改动该列；传空串表示清空（便于后台只改阅读/完形而不动单词/句式）
+		if (pack.getWordContent() != null) {
+			entity.setWordContent(isBlank(pack.getWordContent()) ? null : pack.getWordContent());
+			entity.setWordCount(countScenarios(pack.getWordContent()));
+		}
+		if (pack.getPatternContent() != null) {
+			entity.setPatternContent(isBlank(pack.getPatternContent()) ? null : pack.getPatternContent());
+			entity.setPatternCount(countScenarios(pack.getPatternContent()));
+		}
+		// 阅读/完形用空串表示「后台已清空」，Seeder 见非 null 即跳过，避免重启后又被静态资源填回
+		if (pack.getReadingContent() != null) {
 			entity.setReadingContent(pack.getReadingContent());
+		}
+		if (pack.getClozeContent() != null) {
+			entity.setClozeContent(pack.getClozeContent());
 		}
 
 		if (update) {
@@ -224,15 +233,25 @@ public class EnglishScenarioPackServiceImpl implements EnglishScenarioPackServic
 				.eq(notBlank(query.getTerm()), EnglishScenarioPack::getTerm, query.getTerm())
 				.eq(notBlank(query.getUnit()), EnglishScenarioPack::getUnit, query.getUnit())
 				.orderByDesc(EnglishScenarioPack::getCreateAt);
+		if ("reading".equals(query.getContentType())) {
+			wrapper.isNotNull(EnglishScenarioPack::getReadingContent)
+					.ne(EnglishScenarioPack::getReadingContent, "");
+		}
+		else if ("cloze".equals(query.getContentType())) {
+			wrapper.isNotNull(EnglishScenarioPack::getClozeContent)
+					.ne(EnglishScenarioPack::getClozeContent, "");
+		}
 
 		Page<EnglishScenarioPack> page = new Page<>(query.getCurrent(), query.getPageSize());
 		Page<EnglishScenarioPack> result = packMapper.selectPage(page, wrapper);
 
 		List<EnglishScenarioPackView> views = result.getRecords().stream().map(pack -> {
 			EnglishScenarioPackView view = toView(pack);
-			// 列表不下发正文，控制传输体积
+			// 列表只保留数量摘要，不下发正文，控制传输体积
 			view.setWordContent(null);
 			view.setPatternContent(null);
+			view.setReadingContent(null);
+			view.setClozeContent(null);
 			return view;
 		}).collect(Collectors.toList());
 
@@ -606,8 +625,25 @@ public class EnglishScenarioPackServiceImpl implements EnglishScenarioPackServic
 		view.setPatternContent(pack.getPatternContent());
 		view.setPatternCount(pack.getPatternCount());
 		view.setReadingContent(pack.getReadingContent());
+		view.setReadingCount(countArticles(pack.getReadingContent()));
+		view.setClozeContent(pack.getClozeContent());
+		view.setClozeCount(countArticles(pack.getClozeContent()));
 		view.setCreateAt(pack.getCreateAt());
 		return view;
+	}
+
+	private static int countArticles(String json) {
+		if (isBlank(json)) {
+			return 0;
+		}
+		try {
+			JsonNode root = new ObjectMapper().readTree(json);
+			JsonNode articles = root.path("articles");
+			return articles.isArray() ? articles.size() : 0;
+		}
+		catch (Exception e) {
+			return 0;
+		}
 	}
 
 	private static boolean isBlank(String s) {

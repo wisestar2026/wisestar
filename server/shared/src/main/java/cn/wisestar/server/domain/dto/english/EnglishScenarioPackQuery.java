@@ -26,4 +26,7 @@ public class EnglishScenarioPackQuery extends PageQuery {
 	/** 单元 */
 	private String unit;
 
+	/** 内容类型：reading=只列有阅读的包，cloze=只列有完形的包，空=全部 */
+	private String contentType;
+
 }

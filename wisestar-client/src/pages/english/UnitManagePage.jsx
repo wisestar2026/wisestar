@@ -21,11 +21,11 @@ import { useEffect, useState } from 'react';
 import { Table, Space, Button, Input, Select, Modal, Form, message, Typography } from 'antd';
 import { PlusOutlined, EditOutlined, DeleteOutlined } from '@ant-design/icons';
 import { usePermission } from '../../utils/usePermission';
+import { listEnglishUnits, saveEnglishUnit, deleteEnglishUnit } from '../../api/englishAdmin';
 import {
   gradeOptionsOfVersion, versionOptionsOfGrade, gradeAfterVersion, versionAfterGrade,
 } from '../../utils/englishOptions';
 
-const API_BASE = '/api/english/unit';
 const { Title } = Typography;
 
 const TERM_OPTIONS = ['上册', '下册'].map((t) => ({ value: t, label: t }));
@@ -51,23 +51,19 @@ export default function UnitManagePage() {
 
   const loadList = () => {
     setLoading(true);
-    const params = new URLSearchParams({
+    listEnglishUnits({
       current,
       pageSize,
       ...(version && { version }),
       ...(grade && { grade }),
       ...(term && { term }),
       ...(unit && { unit }),
-    });
-    fetch(`${API_BASE}/list?${params}`)
-      .then((res) => res.json())
+    })
       .then((res) => {
-        if (res.code === 200) {
-          setList(res.data?.list || []);
-          setTotal(res.data?.total || 0);
-        }
+        setList(res.data?.list || []);
+        setTotal(res.data?.total || 0);
       })
-      .catch(() => message.error('加载失败'))
+      .catch(() => {})
       .finally(() => setLoading(false));
   };
 
@@ -98,37 +94,23 @@ export default function UnitManagePage() {
   const handleSave = () => {
     form.validateFields().then((values) => {
       const payload = { ...values, id: editing?.id };
-      fetch(`${API_BASE}/save`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      })
-        .then((res) => res.json())
-        .then((res) => {
-          if (res.code === 200) {
-            message.success(editing?.id ? '编辑成功' : '保存成功');
-            setModalOpen(false);
-            loadList();
-          } else {
-            message.error(res.message || '保存失败');
-          }
+      saveEnglishUnit(payload)
+        .then(() => {
+          message.success(editing?.id ? '编辑成功' : '保存成功');
+          setModalOpen(false);
+          loadList();
         })
-        .catch(() => message.error('保存失败'));
+        .catch(() => {});
     });
   };
 
   const handleDelete = (id) => {
-    fetch(`${API_BASE}/delete?id=${id}`, { method: 'POST' })
-      .then((res) => res.json())
-      .then((res) => {
-        if (res.code === 200) {
-          message.success('删除成功');
-          loadList();
-        } else {
-          message.error(res.message || '删除失败');
-        }
+    deleteEnglishUnit(id)
+      .then(() => {
+        message.success('删除成功');
+        loadList();
       })
-      .catch(() => message.error('删除失败'));
+      .catch(() => {});
   };
 
   const columns = [

@@ -27,7 +27,7 @@ import java.util.Map;
  *
  * <p>启动时把 {@code english/reading-articles.json} 按单元写入情景内容包的
  * {@code reading_content}，格式为 {@code {"articles":[...]}}；同单元多篇文章按 articleNo 排序。
- * 已与资源一致时跳过，避免每次启动重复写库。</p>
+ * 后台已编辑或已有内容时跳过，避免每次启动覆盖人工维护的数据。</p>
  *
  * @author wisestar
  * @date 2026/10/19
@@ -84,7 +84,8 @@ public class EnglishReadingSeeder implements ApplicationRunner {
 					packMapper.insert(pack);
 					updated++;
 				}
-				else if (!json.equals(pack.getReadingContent())) {
+				// 只补齐从未初始化的单元；空串代表后台已清空，也不再回填
+				else if (pack.getReadingContent() == null) {
 					pack.setReadingContent(json);
 					packMapper.updateById(pack);
 					updated++;

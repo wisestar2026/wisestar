@@ -33,8 +33,11 @@ public class StudentProfileView {
 	/** 已解锁证书数（证书体系另行实现，暂 0） */
 	private int certCount;
 
-	/** 证书总数（证书体系另行实现，暂 0） */
+	/** 证书总数（与头衔档位一致） */
 	private int certTotal;
+
+	/** 本学期已绑定学科数 */
+	private int subjectCount;
 
 	/** 累计知识点数 */
 	private int kps;

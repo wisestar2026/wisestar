@@ -63,7 +63,7 @@ public class StudentTaskServiceImpl implements StudentTaskService {
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public boolean assignTasks(String schoolId, StudentTaskDTO request) {
+    public boolean assignTasks(StudentTaskDTO request) {
         // 检查任务数量（最多 3 个）
         if (request.getTaskContents() == null || request.getTaskContents().length > 3) {
             return false;
@@ -84,6 +84,8 @@ public class StudentTaskServiceImpl implements StudentTaskService {
 
         // 批量插入任务
         String today = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
+        String schoolId = resolveSchoolId(request.getStudentId());
+        String creatorId = SecurityContextUtils.getUserId();
         List<StudentTask> tasks = new ArrayList<>();
 
         for (int i = 0; i < request.getTaskContents().length; i++) {
@@ -97,7 +99,7 @@ public class StudentTaskServiceImpl implements StudentTaskService {
             task.setTaskTarget(request.getTaskTargets() != null && i < request.getTaskTargets().length 
                 ? request.getTaskTargets()[i] : null);
             task.setStatus("pending");
-            task.setCreateBy(""); // TODO: 从登录用户获取
+            task.setCreateBy(creatorId);
             task.setCreateTime(java.sql.Timestamp.valueOf(today));
             tasks.add(task);
         }
@@ -107,6 +109,23 @@ public class StudentTaskServiceImpl implements StudentTaskService {
         }
 
         return true;
+    }
+
+    /**
+     * 取学员档案里的学校/校区作为任务归属；没有档案时留空，避免写入无意义的空串覆盖业务查询。
+     */
+    private String resolveSchoolId(String studentId) {
+        if (!StringUtils.hasText(studentId)) {
+            return null;
+        }
+        Student student = studentMapper.selectById(studentId);
+        if (student == null) {
+            return null;
+        }
+        if (StringUtils.hasText(student.getSchool())) {
+            return student.getSchool();
+        }
+        return StringUtils.hasText(student.getCampus()) ? student.getCampus() : null;
     }
 
     @Override

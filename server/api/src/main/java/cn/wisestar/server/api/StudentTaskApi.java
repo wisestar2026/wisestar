@@ -35,8 +35,7 @@ public class StudentTaskApi {
     @PostMapping("/assign")
     @PreAuthorize("hasAuthority('task:create')")
     public boolean assignTasks(@RequestBody StudentTaskDTO request) {
-        String schoolId = ""; // TODO: 从登录用户获取学校 ID
-        return taskService.assignTasks(schoolId, request);
+        return taskService.assignTasks(request);
     }
 
     /**

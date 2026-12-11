@@ -20,7 +20,7 @@ import java.util.Map;
  * 英语课文跟读内容初始化器。
  *
  * <p>启动时把 {@code english/read-aloud.json} 按「版本+年级+册别+单元+标题」增量写入
- * {@code t_english_read_aloud}；已有篇章按内容比对更新，避免重复插入。</p>
+ * {@code t_english_read_aloud}；已有篇章不再覆盖，避免冲掉后台人工编辑。</p>
  *
  * @author wisestar
  * @date 2026/10/19
@@ -43,6 +43,10 @@ public class EnglishReadAloudSeeder implements ApplicationRunner {
 				root = objectMapper.readTree(in);
 			}
 			if (root == null || !root.isArray() || root.size() == 0) {
+				return;
+			}
+			// 只在首次初始化时导入；表内已有数据时完全交给后台维护，避免删除/改名后被种子重新插回
+			if (readAloudMapper.selectCount(null) > 0) {
 				return;
 			}
 			Map<String, EnglishReadAloud> existing = new HashMap<>();
@@ -78,7 +82,8 @@ public class EnglishReadAloudSeeder implements ApplicationRunner {
 					readAloudMapper.insert(passage);
 					inserted++;
 				}
-				else if (!content.equals(passage.getContent()) || !Integer.valueOf(lineCount).equals(passage.getLineCount())) {
+				// 空内容视为未初始化，仅首次导入时补齐
+				else if (passage.getContent() == null || passage.getContent().trim().isEmpty()) {
 					passage.setSource(node.path("source").asText(""));
 					passage.setSort(sort);
 					passage.setContent(content);

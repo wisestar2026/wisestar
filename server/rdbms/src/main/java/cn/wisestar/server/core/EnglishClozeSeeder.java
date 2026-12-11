@@ -85,7 +85,8 @@ public class EnglishClozeSeeder implements ApplicationRunner {
 					packMapper.insert(pack);
 					updated++;
 				}
-				else if (!json.equals(pack.getClozeContent())) {
+				// 只补齐从未初始化的单元；空串代表后台已清空，也不再回填
+				else if (pack.getClozeContent() == null) {
 					pack.setClozeContent(json);
 					packMapper.updateById(pack);
 					updated++;

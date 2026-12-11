@@ -24,12 +24,13 @@ import {
 } from '@ant-design/icons';
 import { usePermission } from '../../utils/usePermission';
 import { speakEnglish } from '../../utils/english';
-import { getSections } from '../../api/englishAdmin';
+import {
+  getSections, listEnglishSentences, saveEnglishSentence, deleteEnglishSentence, importEnglishSentences,
+} from '../../api/englishAdmin';
 import {
   gradeOptionsOfVersion, versionOptionsOfGrade, gradeAfterVersion, versionAfterGrade,
 } from '../../utils/englishOptions';
 
-const API_BASE = '/api/english/sentence';
 const { Title } = Typography;
 
 const TERM_OPTIONS = ['上册', '下册'].map((t) => ({ value: t, label: t }));
@@ -75,7 +76,7 @@ export default function SentenceManagePage() {
 
   const loadList = () => {
     setLoading(true);
-    const params = new URLSearchParams({
+    listEnglishSentences({
       current,
       pageSize,
       ...(version && { version }),
@@ -84,16 +85,12 @@ export default function SentenceManagePage() {
       ...(unit && { unit }),
       ...(section && { section }),
       ...(keyword && { keyword }),
-    });
-    fetch(`${API_BASE}/list?${params}`)
-      .then((res) => res.json())
+    })
       .then((res) => {
-        if (res.code === 200) {
-          setList(res.data?.list || []);
-          setTotal(res.data?.total || 0);
-        }
+        setList(res.data?.list || []);
+        setTotal(res.data?.total || 0);
       })
-      .catch(() => message.error('加载失败'))
+      .catch(() => {})
       .finally(() => setLoading(false));
   };
 
@@ -126,37 +123,23 @@ export default function SentenceManagePage() {
   const handleSave = () => {
     form.validateFields().then((values) => {
       const payload = { ...values, id: editing?.id };
-      fetch(`${API_BASE}/save`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      })
-        .then((res) => res.json())
-        .then((res) => {
-          if (res.code === 200) {
-            message.success(editing?.id ? '编辑成功' : '新增成功');
-            setModalOpen(false);
-            loadList();
-          } else {
-            message.error(res.message || '保存失败');
-          }
+      saveEnglishSentence(payload)
+        .then(() => {
+          message.success(editing?.id ? '编辑成功' : '新增成功');
+          setModalOpen(false);
+          loadList();
         })
-        .catch(() => message.error('保存失败'));
+        .catch(() => {});
     });
   };
 
   const handleDelete = (id) => {
-    fetch(`${API_BASE}/delete?id=${id}`, { method: 'POST' })
-      .then((res) => res.json())
-      .then((res) => {
-        if (res.code === 200) {
-          message.success('删除成功');
-          loadList();
-        } else {
-          message.error(res.message || '删除失败');
-        }
+    deleteEnglishSentence(id)
+      .then(() => {
+        message.success('删除成功');
+        loadList();
       })
-      .catch(() => message.error('删除失败'));
+      .catch(() => {});
   };
 
   const handleImport = (file) => {
@@ -164,18 +147,13 @@ export default function SentenceManagePage() {
     setImportResult(null);
     const formData = new FormData();
     formData.append('file', file);
-    fetch(`${API_BASE}/import`, { method: 'POST', body: formData })
-      .then((res) => res.json())
+    importEnglishSentences(formData)
       .then((res) => {
-        if (res.code === 200) {
-          setImportResult(res.data);
-          message.success(`导入完成：成功 ${res.data.success} 条，失败 ${res.data.failed} 条`);
-          loadList();
-        } else {
-          message.error(res.message || '导入失败');
-        }
+        setImportResult(res.data);
+        message.success(`导入完成：成功 ${res.data.success} 条，失败 ${res.data.failed} 条`);
+        loadList();
       })
-      .catch(() => message.error('导入失败'))
+      .catch(() => {})
       .finally(() => {
         setImporting(false);
         setTimeout(() => setImportResult(null), 5000);

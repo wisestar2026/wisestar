@@ -131,6 +131,7 @@ import java.util.stream.Collectors;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.ThreadLocalRandom;
 
 /**
@@ -2154,13 +2155,19 @@ public class StudentServiceImpl extends BaseService<StudentMapper, Student> impl
 		view.setName(student.getName());
 		view.setStudentNo(student.getStudentNo());
 		UserPoints up = findPoints(userId);
+		int titleLevel = up == null || up.getTitleLevel() == null ? 1 : up.getTitleLevel();
 		if (up != null) {
-			int level = up.getTitleLevel() == null ? 1 : up.getTitleLevel();
 			view.setPoints(up.getPoints() == null ? 0 : up.getPoints());
-			view.setTitleLevel(level);
 			view.setTitleName(up.getTitleName() == null
-					? StudentRewardConstants.titleName(level) : up.getTitleName());
+					? StudentRewardConstants.titleName(titleLevel) : up.getTitleName());
 		}
+		view.setTitleLevel(titleLevel);
+		view.setCertCount(titleLevel);
+		view.setCertTotal(5);
+		view.setSubjectCount((int) subjectSemesterMapper.selectList(Wrappers.<SubjectSemester>lambdaQuery()
+				.eq(SubjectSemester::getUserId, userId)
+				.eq(SubjectSemester::getSemester, StudentRewardConstants.currentSemester()))
+				.stream().map(SubjectSemester::getSubjectId).filter(Objects::nonNull).distinct().count());
 		List<UserKnowledgeProgress> progresses = progressMapper.selectList(
 				Wrappers.<UserKnowledgeProgress>lambdaQuery().eq(UserKnowledgeProgress::getUserId, userId));
 		view.setKps(progresses.size());
