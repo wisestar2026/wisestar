@@ -23,7 +23,72 @@ body {
 }
 
 .app-shell {
-  min-height: 100%;
+  min-height: 100vh;
+  background: #f2f5f9;
+}
+
+.app-sider {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: auto;
+  background: #fff;
+  border-right: 1px solid #e6ebf2;
+  box-shadow: 2px 0 8px rgba(22, 62, 122, 0.04);
+  z-index: 20;
+}
+
+.app-sider .ant-layout-sider-children {
+  display: flex;
+  flex-direction: column;
+}
+
+.app-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 18px 16px;
+  border-bottom: 1px solid #eef2f7;
+}
+
+.app-logo {
+  font-size: 26px;
+  color: #1668dc;
+}
+
+.app-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.app-brand-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1f2733;
+  white-space: nowrap;
+}
+
+.app-brand-sub {
+  font-size: 11px;
+  color: #8c9aab;
+  white-space: nowrap;
+}
+
+.app-menu-vertical {
+  flex: 1;
+  border-inline-end: none !important;
+  padding: 8px 6px;
+}
+
+.app-menu-vertical .ant-menu-item {
+  border-radius: 8px;
+  margin-inline: 6px;
+  width: calc(100% - 12px);
+}
+
+.app-main {
+  min-height: 100vh;
   background: #f2f5f9;
 }
 
@@ -34,22 +99,19 @@ body {
   padding: 0 24px;
   background: #fff;
   border-bottom: 1px solid #e6ebf2;
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
 
-.app-logo {
-  font-size: 22px;
-  color: #1668dc;
+.app-header-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1f2733;
 }
 
-.app-title {
-  margin: 0 !important;
-  white-space: nowrap;
-}
-
-.app-menu {
+.app-header .spacer {
   flex: 1;
-  min-width: 200px;
-  border-bottom: none !important;
 }
 
 .app-content {
@@ -398,5 +460,179 @@ body {
 
   .paper-print-area {
     padding: 0 !important;
+  }
+}
+
+/* 教学仪表盘 */
+.dash-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dash-hero {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.dash-hero-title {
+  margin: 0 0 4px !important;
+}
+
+.dash-stats .ant-card {
+  height: 100%;
+}
+
+.dash-subjects {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dash-subject-title {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.dash-course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.dash-course {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  background: #fff;
+  border: 1px solid #e6ebf2;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.dash-course:hover {
+  border-color: #91caff;
+  box-shadow: 0 8px 20px rgba(22, 104, 220, 0.12);
+  transform: translateY(-1px);
+}
+
+.dash-course-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dash-course-title {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.dash-course-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 12px;
+  color: #8c9aab;
+}
+
+.dash-course-meta span {
+  padding: 1px 8px;
+  background: #f4f7fb;
+  border-radius: 6px;
+}
+
+.dash-course-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 2px;
+  font-size: 12px;
+  color: #595959;
+}
+
+.dash-course-hours {
+  color: #8c9aab;
+}
+
+.dash-course-arrow {
+  margin-left: auto;
+  color: #1668dc;
+}
+
+.dash-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.dash-detail-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dash-detail-text {
+  margin: 0 !important;
+  padding: 10px 12px;
+  line-height: 1.75;
+  color: #445;
+  white-space: pre-wrap;
+  background: #f7f9fc;
+  border-radius: 10px;
+}
+
+.dash-lessons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dash-lesson {
+  padding: 12px 14px;
+  background: #fff;
+  border: 1px solid #eef2f7;
+  border-radius: 10px;
+}
+
+.dash-lesson-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.dash-lesson-seq {
+  flex: none;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1668dc;
+  background: #e8f1ff;
+  border-radius: 6px;
+}
+
+.dash-lesson-title {
+  flex: 1;
+  min-width: 120px;
+}
+
+.dash-lesson-summary {
+  margin: 0 !important;
+}
+
+.dash-lesson-ref {
+  font-size: 12px;
+}
+
+@media (max-width: 760px) {
+  .dash-course-grid {
+    grid-template-columns: 1fr;
   }
 }

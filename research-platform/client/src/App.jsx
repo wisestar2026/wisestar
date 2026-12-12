@@ -4,6 +4,7 @@ import { Spin } from 'antd'
 
 const LoginPage = lazy(() => import('./pages/LoginPage'))
 const MainLayout = lazy(() => import('./layouts/MainLayout'))
+const DashboardPage = lazy(() => import('./pages/DashboardPage'))
 const PlanListPage = lazy(() => import('./pages/PlanListPage'))
 const KnowledgeGraphPage = lazy(() => import('./pages/KnowledgeGraphPage'))
 const LessonListPage = lazy(() => import('./pages/LessonListPage'))
@@ -32,7 +33,8 @@ export default function App() {
         <Routes>
           <Route path="/login" element={<LoginPage />} />
           <Route path="/" element={<MainLayout />}>
-            <Route index element={<Navigate to="/plans" replace />} />
+            <Route index element={<Navigate to="/dashboard" replace />} />
+            <Route path="dashboard" element={<DashboardPage />} />
             <Route path="plans" element={<PlanListPage />} />
             <Route path="lessons" element={<LessonListPage />} />
             <Route path="lessons/:id" element={<LessonEditPage />} />
@@ -47,7 +49,7 @@ export default function App() {
             <Route path="export" element={<ExportPage />} />
             <Route path="graph" element={<KnowledgeGraphPage />} />
           </Route>
-          <Route path="*" element={<Navigate to="/plans" replace />} />
+          <Route path="*" element={<Navigate to="/dashboard" replace />} />
         </Routes>
       </Suspense>
     </BrowserRouter>

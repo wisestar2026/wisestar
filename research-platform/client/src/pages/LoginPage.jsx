@@ -12,7 +12,7 @@ export default function LoginPage() {
   const [error, setError] = useState('')
 
   if (localStorage.getItem('research-token')) {
-    return <Navigate to="/plans" replace />
+    return <Navigate to="/dashboard" replace />
   }
 
   const onFinish = async (values) => {
@@ -20,7 +20,7 @@ export default function LoginPage() {
     try {
       await login(values)
       message.success('登录成功')
-      navigate('/plans', { replace: true })
+      navigate('/dashboard', { replace: true })
     } catch (e) {
       setError(e.message)
     }

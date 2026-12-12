@@ -61,6 +61,7 @@ cd research-platform/server
 - `remote`：AI 自习室只读客户端（教材树 + 远端题库检索），统一超时、服务令牌、短缓存与 503 降级，服务、接口、DTO
 - `resource`：外部资源导航（名称/链接/学科/年级/分类/简介/知识点引用）与课次资源关联，服务、接口、DTO
 - `export`：按方案与课次生成教师版/家长版 HTML 文档、导出记录与下载，服务、接口、DTO
+- `dashboard`：教学仪表盘只读聚合（`GET /dashboard/overview`，学科 → 课程/班课方案 → 课次），数据范围跟随方案的创建人权限
 - `flow`：流程日志（创建/修改/提交/审核/撤回/删除）
 - `system`：健康检查
 - `server/src/main/resources/db`：H2 与 MySQL 两份幂等脚本，必须同步修改
@@ -85,6 +86,7 @@ cd research-platform/server
 - 同一 `semester + subject + grade + classType` 只允许一个已发布方案：发布时写 `published_key='1'`，其余为 NULL，靠唯一索引兜底
 - 学员账号不能登录教研平台；远端服务不可用时仅本地管理员可登录
 - 审核通过/驳回必须写 `t_research_flow_log`，不要绕过 `FlowLogService`
+- 前端主布局为左侧菜单栏（`MainLayout` 的 `Sider`），默认首页是 `/dashboard`；仪表盘一次请求 `GET /dashboard/overview` 返回学科/课程/课次计数与课次 `totalGoal`/`boardOutline` 概览，点击课程用抽屉展示课次安排，只读、不写任何表
 - 审计列统一 `create_at/create_by/update_at/update_by/is_deleted`，实体继承 `BaseEntity`，不手写时间与操作人
 
 ## 部署
