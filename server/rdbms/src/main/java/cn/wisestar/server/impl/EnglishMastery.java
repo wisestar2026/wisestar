@@ -3,6 +3,8 @@ package cn.wisestar.server.impl;
 import cn.wisestar.server.domain.model.EnglishSentenceBook;
 import cn.wisestar.server.domain.model.EnglishWordBook;
 
+import java.util.List;
+
 /**
  * 英语单词 / 句子掌握度派生规则。
  *
@@ -197,6 +199,39 @@ public final class EnglishMastery {
 			return 0;
 		}
 		return (int) Math.round(intValue(book.getCorrectCount()) * 100.0 / total);
+	}
+
+	/**
+	 * 是否完全掌握：该知识点必做角度全部答对过。
+	 *
+	 * @param module word / sentence / grammar
+	 * @param correctAngles 已答对角度
+	 * @return true 表示完全掌握
+	 */
+	public static boolean fullyMastered(String module, List<String> correctAngles) {
+		return EnglishExamAngle.fullyMastered(module, correctAngles);
+	}
+
+	/**
+	 * 按题型难度加权的熟悉度（0~100）。
+	 *
+	 * @param module 模块
+	 * @param correctAngles 已答对角度
+	 * @return 0~100
+	 */
+	public static int coverageRate(String module, List<String> correctAngles) {
+		return EnglishExamAngle.coverageRate(module, correctAngles);
+	}
+
+	/**
+	 * 尚未答对过的必做角度。
+	 *
+	 * @param module 模块
+	 * @param correctAngles 已答对角度
+	 * @return 剩余角度列表
+	 */
+	public static List<String> remainingAngles(String module, List<String> correctAngles) {
+		return EnglishExamAngle.remainingAngles(module, correctAngles);
 	}
 
 	/**

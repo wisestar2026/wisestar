@@ -440,9 +440,10 @@ public class EnglishLearningRuleServiceImpl implements EnglishLearningRuleServic
 	}
 
 	/**
-	 * 句式掌握数：句子本记忆熟练度 >= 3 且累计正确率 >= 80% 的句子数。
+	 * 句式完全掌握数：句子必做题型（固定角度池）全部答对过的句子数。
 	 *
-	 * <p>与单词掌握同一套「双证据」口径；句式按单元整体判定，不再细分小节。</p>
+	 * <p>与单词同一口径：学完所有衍生题才算完全掌握，只有 familiarity 或正确率达标
+	 * 而题型没走全的句子仍算未完成。</p>
 	 */
 	private int countSentenceMastered(String userId, String version, String grade, String term, String unit) {
 		List<EnglishSentence> sentences = sentenceMapper.selectList(Wrappers.<EnglishSentence>lambdaQuery()
@@ -457,11 +458,10 @@ public class EnglishLearningRuleServiceImpl implements EnglishLearningRuleServic
 		for (EnglishSentence sentence : sentences) {
 			ids.add(sentence.getId());
 		}
+		Map<String, List<String>> correctAngles = angleCorrect(userId, MODULE_SENTENCE, ids);
 		int mastered = 0;
-		for (EnglishSentenceBook book : sentenceBookMapper.selectList(Wrappers.<EnglishSentenceBook>lambdaQuery()
-				.eq(EnglishSentenceBook::getUserId, userId)
-				.in(EnglishSentenceBook::getSentenceId, ids))) {
-			if (EnglishMastery.sentenceLevel(book) == EnglishMastery.LEVEL_MASTERED) {
+		for (String id : ids) {
+			if (EnglishMastery.fullyMastered(MODULE_SENTENCE, correctAngles.get(id))) {
 				mastered++;
 			}
 		}

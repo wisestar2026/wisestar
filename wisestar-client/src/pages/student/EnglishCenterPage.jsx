@@ -346,13 +346,13 @@ export default function EnglishCenterPage() {
                     onClick={() => go('/student/english/word', active.unit)}
                   >
                     <span className="eng-mod-icon"><BookOutlined /></span>
-                    <span className="eng-mod-title">单词通关<em>{percent(active.wordFinished, active.wordCount)}%</em></span>
+                    <span className="eng-mod-title">单词通关<em>{active.wordCoverage ?? percent(active.wordFinished, active.wordCount)}%</em></span>
                     <span className="eng-mod-sub">
-                      {active.wordMastered != null
-                        ? `掌握 ${active.wordMastered}/${active.wordCount || 0}${active.wordPass ? ' · 已通关' : ''}`
+                      {active.wordFullyMastered != null || active.wordMastered != null
+                        ? `完全掌握 ${active.wordFullyMastered ?? active.wordMastered}/${active.wordCount || 0}${active.wordCount > 0 && active.wordFullyMastered >= active.wordCount ? ' · 已通关' : ''}`
                         : '拼写 · 音标 · 释义'}
                     </span>
-                    <span className="eng-mod-track"><i style={{ width: `${percent(active.wordFinished, active.wordCount)}%` }} /></span>
+                    <span className="eng-mod-track"><i style={{ width: `${active.wordCoverage ?? percent(active.wordFinished, active.wordCount)}%` }} /></span>
                   </button>
                   <button
                     type="button"
@@ -360,13 +360,13 @@ export default function EnglishCenterPage() {
                     onClick={() => go('/student/english/sentence', active.unit)}
                   >
                     <span className="eng-mod-icon"><MessageOutlined /></span>
-                    <span className="eng-mod-title">句式通关<em>{percent(active.sentenceFinished, active.sentenceCount)}%</em></span>
+                    <span className="eng-mod-title">句式通关<em>{active.sentenceCoverage ?? percent(active.sentenceFinished, active.sentenceCount)}%</em></span>
                     <span className="eng-mod-sub">
-                      {active.sentenceMastered != null
-                        ? `掌握 ${active.sentenceMastered}/${active.sentenceCount || 0}`
+                      {active.sentenceFullyMastered != null || active.sentenceMastered != null
+                        ? `完全掌握 ${active.sentenceFullyMastered ?? active.sentenceMastered}/${active.sentenceCount || 0}`
                         : '连词成句 · 情景'}
                     </span>
-                    <span className="eng-mod-track"><i style={{ width: `${percent(active.sentenceFinished, active.sentenceCount)}%` }} /></span>
+                    <span className="eng-mod-track"><i style={{ width: `${active.sentenceCoverage ?? percent(active.sentenceFinished, active.sentenceCount)}%` }} /></span>
                   </button>
                   <button
                     type="button"

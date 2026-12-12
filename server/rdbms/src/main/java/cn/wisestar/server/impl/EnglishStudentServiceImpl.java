@@ -141,6 +141,12 @@ public class EnglishStudentServiceImpl implements EnglishStudentService {
 		List<EnglishSentenceBook> sentenceBooks = loadSentenceBooks(userId, new ArrayList<>(sentenceUnitById.keySet()));
 		List<EnglishGrammarBook> grammarBooks = loadGrammarBooks(userId, new ArrayList<>(grammarUnitById.keySet()));
 
+		// 完全掌握口径：同一知识点的必做题（固定角度池）全部答对过；加权熟悉度按题型难度累计
+		Map<String, List<String>> wordCorrectAngles = englishLearningRuleService.angleCorrect(userId,
+				EnglishExamAngle.MODULE_WORD, new ArrayList<>(wordUnitById.keySet()));
+		Map<String, List<String>> sentenceCorrectAngles = englishLearningRuleService.angleCorrect(userId,
+				EnglishExamAngle.MODULE_SENTENCE, new ArrayList<>(sentenceUnitById.keySet()));
+
 		// 单词通关口径与小节三阶一致，统一由规则服务计算，避免列表页与详情页数字打架
 		Map<String, EnglishUnitProgressView> wordPassSummary = englishLearningRuleService.wordPassSummary(userId,
 				version, grade, term);
@@ -156,7 +162,21 @@ public class EnglishStudentServiceImpl implements EnglishStudentService {
 			int wordFinished = 0;
 			int wordMastered = 0;
 			int wordWeak = 0;
+			int wordFullyMastered = 0;
+			int wordCoverageSum = 0;
+			int unitWordTotal = 0;
 			int familiaritySum = 0;
+			for (EnglishWord word : words) {
+				if (!unit.getUnit().equals(word.getUnit())) {
+					continue;
+				}
+				unitWordTotal++;
+				List<String> correct = wordCorrectAngles.get(word.getId());
+				wordCoverageSum += EnglishMastery.coverageRate(EnglishExamAngle.MODULE_WORD, correct);
+				if (EnglishMastery.fullyMastered(EnglishExamAngle.MODULE_WORD, correct)) {
+					wordFullyMastered++;
+				}
+			}
 			for (EnglishWordBook book : wordBooks) {
 				if (!unit.getUnit().equals(wordUnitById.get(book.getWordId()))) {
 					continue;
@@ -177,6 +197,20 @@ public class EnglishStudentServiceImpl implements EnglishStudentService {
 
 			int sentenceFinished = 0;
 			int sentenceMastered = 0;
+			int sentenceFullyMastered = 0;
+			int sentenceCoverageSum = 0;
+			int sentenceTotal = 0;
+			for (EnglishSentence sentence : sentences) {
+				if (!unit.getUnit().equals(sentence.getUnit())) {
+					continue;
+				}
+				sentenceTotal++;
+				List<String> correct = sentenceCorrectAngles.get(sentence.getId());
+				sentenceCoverageSum += EnglishMastery.coverageRate(EnglishExamAngle.MODULE_SENTENCE, correct);
+				if (EnglishMastery.fullyMastered(EnglishExamAngle.MODULE_SENTENCE, correct)) {
+					sentenceFullyMastered++;
+				}
+			}
 			for (EnglishSentenceBook book : sentenceBooks) {
 				if (!unit.getUnit().equals(sentenceUnitById.get(book.getSentenceId()))) {
 					continue;
@@ -231,6 +265,9 @@ public class EnglishStudentServiceImpl implements EnglishStudentService {
 			view.setWordFinished(wordFinished);
 			view.setWordMastered(wordMastered);
 			view.setWordWeak(wordWeak);
+			view.setWordFullyMastered(wordFullyMastered);
+			view.setWordCoverage(unitWordTotal == 0 ? 0
+					: (int) Math.round(wordCoverageSum * 1.0 / unitWordTotal));
 			view.setWordPass(wordPass);
 			if (wordSummary != null) {
 				view.setWordPassRate(wordSummary.getWordPassRate());
@@ -240,9 +277,12 @@ public class EnglishStudentServiceImpl implements EnglishStudentService {
 			}
 			view.setSentenceFinished(sentenceFinished);
 			view.setSentenceMastered(sentenceMastered);
+			view.setSentenceFullyMastered(sentenceFullyMastered);
+			view.setSentenceCoverage(sentenceTotal == 0 ? 0
+					: (int) Math.round(sentenceCoverageSum * 1.0 / sentenceTotal));
 			int sentenceCount = unit.getSentenceCount() == null ? 0 : unit.getSentenceCount();
 			view.setSentencePassRate(sentenceCount == 0 ? 0
-					: (int) Math.round(sentenceMastered * 100.0 / sentenceCount));
+					: (int) Math.round(sentenceFullyMastered * 100.0 / sentenceCount));
 			view.setGrammarFinished(grammarFinished);
 			view.setMastery(mastery);
 			view.setReviewDue(candidates.size());
@@ -767,6 +807,9 @@ public class EnglishStudentServiceImpl implements EnglishStudentService {
 			view.setQuestionType(wrong.getQuestionType());
 			view.setChapter(StringUtils.hasText(wrong.getChapter()) ? wrong.getChapter() : wrong.getUnit());
 			view.setKnowledgePoint(wrong.getKnowledgePoint());
+			view.setModule(normalizeWrongModule(wrong.getModule(), wrong.getQuestionId(), wrong.getKnowledgePoint()));
+			view.setUnit(StringUtils.hasText(wrong.getUnit()) ? wrong.getUnit() : wrong.getChapter());
+			view.setSourceId(sourceIdOfQuestionId(wrong.getQuestionId()));
 			view.setQuestion(stripAnswer(fromJson(wrong.getQuestionJson(),
 					new TypeReference<StudentQuestionView>() {
 					})));
@@ -774,6 +817,22 @@ public class EnglishStudentServiceImpl implements EnglishStudentService {
 			view.setLastWrongTime(wrong.getLastWrongTime());
 			byQuestion.put(wrong.getQuestionId(), view);
 		}
+		// 检测记录聚合出来的错题没有模块字段，按题目内容键回推
+		for (EnglishWrongQuestionView view : byQuestion.values()) {
+			if (!StringUtils.hasText(view.getModule())) {
+				view.setModule(normalizeWrongModule(null, view.getQuestionId(), view.getKnowledgePoint()));
+			}
+			if (!StringUtils.hasText(view.getUnit())) {
+				view.setUnit(view.getChapter());
+			}
+			if (!StringUtils.hasText(view.getSourceId())) {
+				view.setSourceId(sourceIdOfQuestionId(view.getQuestionId()));
+			}
+		}
+		// 按「必做题型是否都答对」标注该单词 / 句式的覆盖度，供错题本按单元展示进度
+		fillWrongCoverage(userId, byQuestion.values());
+		// 必做题全部答对的知识点视为已消灭：即使旧错题记录还在，也不再出现在错题本
+		byQuestion.values().removeIf(view -> Boolean.TRUE.equals(view.getFullyMastered()));
 		List<EnglishWrongQuestionView> list = new ArrayList<>(byQuestion.values());
 		if (limit != null && limit > 0 && list.size() > limit) {
 			return new ArrayList<>(list.subList(0, limit));
@@ -856,6 +915,117 @@ public class EnglishStudentServiceImpl implements EnglishStudentService {
 		}
 		view.setRemoved(true);
 		return view;
+	}
+
+	/**
+	 * 错题本模块归一：优先用落库模块，其次按融合题目内容键，最后按知识点名称兜底。
+	 *
+	 * @param storedModule 落库模块（阅读 / 完形 / 语法等，可空）
+	 * @param questionId 题目内容键
+	 * @param knowledgePoint 知识点名称
+	 * @return word / sentence / grammar / other
+	 */
+	private String normalizeWrongModule(String storedModule, String questionId, String knowledgePoint) {
+		String parsed = moduleOfQuestionId(questionId);
+		if (parsed != null) {
+			return parsed;
+		}
+		if (StringUtils.hasText(storedModule)) {
+			String value = storedModule.trim().toLowerCase();
+			if (value.contains("word")) {
+				return EnglishExamAngle.MODULE_WORD;
+			}
+			if (value.contains("sentence") || value.contains("pattern")) {
+				return EnglishExamAngle.MODULE_SENTENCE;
+			}
+			if (value.contains("grammar")) {
+				return EnglishExamAngle.MODULE_GRAMMAR;
+			}
+		}
+		if (StringUtils.hasText(knowledgePoint)) {
+			String kp = knowledgePoint.trim();
+			if (kp.contains("单词") || kp.contains("词汇") || kp.contains("词义") || kp.contains("拼写")) {
+				return EnglishExamAngle.MODULE_WORD;
+			}
+			if (kp.contains("句式") || kp.contains("句子") || kp.contains("句型")) {
+				return EnglishExamAngle.MODULE_SENTENCE;
+			}
+		}
+		return "other";
+	}
+
+	/**
+	 * 按融合题目内容键（fusion:type:version:grade:term:unit:sourceId:hash）回推模块。
+	 */
+	private String moduleOfQuestionId(String questionId) {
+		if (!StringUtils.hasText(questionId) || !questionId.startsWith("fusion:")) {
+			return null;
+		}
+		if (questionId.startsWith("fusion:word:")) {
+			return EnglishExamAngle.MODULE_WORD;
+		}
+		if (questionId.startsWith("fusion:pattern")) {
+			return EnglishExamAngle.MODULE_SENTENCE;
+		}
+		if (questionId.startsWith("fusion:grammar")) {
+			return EnglishExamAngle.MODULE_GRAMMAR;
+		}
+		return null;
+	}
+
+	/**
+	 * 从融合题目内容键中取来源知识点 ID（单词 / 句式 ID），非融合题返回 null。
+	 */
+	private String sourceIdOfQuestionId(String questionId) {
+		if (!StringUtils.hasText(questionId) || !questionId.startsWith("fusion:")) {
+			return null;
+		}
+		String[] parts = questionId.split(":");
+		// fusion:type:version:grade:term:unit:sourceId:hash
+		return parts.length >= 8 ? parts[6] : null;
+	}
+
+	/**
+	 * 为错题回填所属单词 / 句式的必做题覆盖度，错题本据此展示「还差哪几种题型」。
+	 */
+	private void fillWrongCoverage(String userId, java.util.Collection<EnglishWrongQuestionView> views) {
+		if (views == null || views.isEmpty()) {
+			return;
+		}
+		List<String> wordIds = new ArrayList<>();
+		List<String> sentenceIds = new ArrayList<>();
+		for (EnglishWrongQuestionView view : views) {
+			if (!StringUtils.hasText(view.getSourceId())) {
+				continue;
+			}
+			if (EnglishExamAngle.MODULE_WORD.equals(view.getModule()) && !wordIds.contains(view.getSourceId())) {
+				wordIds.add(view.getSourceId());
+			} else if (EnglishExamAngle.MODULE_SENTENCE.equals(view.getModule())
+					&& !sentenceIds.contains(view.getSourceId())) {
+				sentenceIds.add(view.getSourceId());
+			}
+		}
+		Map<String, List<String>> wordCorrect = wordIds.isEmpty() ? new HashMap<>()
+				: englishLearningRuleService.angleCorrect(userId, EnglishExamAngle.MODULE_WORD, wordIds);
+		Map<String, List<String>> sentenceCorrect = sentenceIds.isEmpty() ? new HashMap<>()
+				: englishLearningRuleService.angleCorrect(userId, EnglishExamAngle.MODULE_SENTENCE, sentenceIds);
+		for (EnglishWrongQuestionView view : views) {
+			String module = view.getModule();
+			if (!EnglishExamAngle.MODULE_WORD.equals(module) && !EnglishExamAngle.MODULE_SENTENCE.equals(module)) {
+				continue;
+			}
+			if (!StringUtils.hasText(view.getSourceId())) {
+				continue;
+			}
+			List<String> correct = EnglishExamAngle.MODULE_WORD.equals(module)
+					? wordCorrect.get(view.getSourceId())
+					: sentenceCorrect.get(view.getSourceId());
+			view.setCoverageRate(EnglishMastery.coverageRate(module, correct));
+			view.setFullyMastered(EnglishMastery.fullyMastered(module, correct));
+			List<String> remaining = EnglishMastery.remainingAngles(module, correct);
+			view.setRemainingAngles(remaining);
+			view.setRemainingCount(remaining.size());
+		}
 	}
 
 	/**
@@ -1123,6 +1293,10 @@ public class EnglishStudentServiceImpl implements EnglishStudentService {
 			v.setAngleUsed(used == null ? java.util.Collections.emptyList() : used);
 			List<String> correct = correctAngles.get(v.getId());
 			v.setAngleCorrect(correct == null ? java.util.Collections.emptyList() : correct);
+			List<String> required = EnglishExamAngle.requiredAnglesOf(EnglishExamAngle.MODULE_SENTENCE);
+			v.setRequiredAngles(required);
+			v.setCoverageRate(EnglishMastery.coverageRate(EnglishExamAngle.MODULE_SENTENCE, v.getAngleCorrect()));
+			v.setFullyMastered(EnglishMastery.fullyMastered(EnglishExamAngle.MODULE_SENTENCE, v.getAngleCorrect()));
 		});
 	}
 

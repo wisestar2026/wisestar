@@ -191,6 +191,10 @@ public class EnglishWordServiceImpl implements EnglishWordService {
 		java.util.Map<String, java.util.List<String>> usedAngles = englishLearningRuleService.angleUsed(userId,
 				cn.wisestar.server.impl.EnglishExamAngle.MODULE_WORD,
 				views.stream().map(EnglishWordView::getId).collect(Collectors.toList()));
+		// 完全掌握按「必做题型全部答对」判定，答错只写 angleUsed，不计入覆盖度
+		java.util.Map<String, java.util.List<String>> correctAngles = englishLearningRuleService.angleCorrect(userId,
+				cn.wisestar.server.impl.EnglishExamAngle.MODULE_WORD,
+				views.stream().map(EnglishWordView::getId).collect(Collectors.toList()));
 		views.forEach(v -> {
 			cn.wisestar.server.domain.dto.english.EnglishLearningStateView state = states.get(
 					cn.wisestar.server.impl.EnglishExamAngle.MODULE_WORD + "|" + v.getId());
@@ -201,6 +205,15 @@ public class EnglishWordServiceImpl implements EnglishWordService {
 			v.setMasteryStateLabel(EnglishMastery.stateLabel(stateValue));
 			java.util.List<String> used = usedAngles.get(v.getId());
 			v.setAngleUsed(used == null ? java.util.Collections.emptyList() : used);
+			java.util.List<String> correct = correctAngles.get(v.getId());
+			java.util.List<String> correctList = correct == null ? java.util.Collections.emptyList() : correct;
+			v.setAngleCorrect(correctList);
+			v.setRequiredAngles(cn.wisestar.server.impl.EnglishExamAngle.requiredAnglesOf(
+					cn.wisestar.server.impl.EnglishExamAngle.MODULE_WORD));
+			v.setCoverageRate(EnglishMastery.coverageRate(
+					cn.wisestar.server.impl.EnglishExamAngle.MODULE_WORD, correctList));
+			v.setFullyMastered(EnglishMastery.fullyMastered(
+					cn.wisestar.server.impl.EnglishExamAngle.MODULE_WORD, correctList));
 		});
 	}
 

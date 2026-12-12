@@ -706,6 +706,19 @@ input.eng-dictation-field:focus {
 .eng-wrong-unit { font-size: calc(21 * var(--page-u)); font-weight: 800; color: #14506e; }
 .eng-wrong-times { margin-left: auto; font-size: calc(18 * var(--page-u)); font-weight: 700; color: #e07856; }
 
+/* 错题本两大板块：单词 / 句式（板块内再按单元分组） */
+.eng-wrong-board { margin-top: calc(22 * var(--page-u)); display: flex; flex-direction: column; gap: calc(16 * var(--page-u)); }
+.eng-wrong-board-head { display: flex; align-items: baseline; gap: calc(12 * var(--page-u)); flex-wrap: wrap; border-left: calc(6 * var(--page-u)) solid #4bb7e8; padding-left: calc(12 * var(--page-u)); }
+.eng-wrong-board-title { font-size: calc(25 * var(--page-u)); font-weight: 900; color: #14506e; }
+.eng-wrong-board-count { font-size: calc(18 * var(--page-u)); font-weight: 800; color: #e07856; }
+.eng-wrong-board-tip { font-size: calc(15 * var(--page-u)); color: #6f93a6; }
+.eng-wrong-knowledge { display: flex; flex-direction: column; gap: calc(10 * var(--page-u)); padding: calc(12 * var(--page-u)); border-radius: calc(16 * var(--page-u)); background: rgba(75, 183, 232, 0.06); }
+.eng-wrong-knowledge-head { display: flex; align-items: center; gap: calc(10 * var(--page-u)); flex-wrap: wrap; }
+.eng-wrong-coverage { font-size: calc(16 * var(--page-u)); font-weight: 800; color: #2b7fa6; }
+.eng-wrong-remaining { font-size: calc(15 * var(--page-u)); font-weight: 700; color: #e07856; }
+.eng-wrong-remaining-list { font-size: calc(15 * var(--page-u)); color: #4a7186; }
+.eng-wrong-type { font-size: calc(16 * var(--page-u)); font-weight: 700; color: #2b7fa6; }
+
 /* ============================================================
  * 主从布局：左侧单元导航 + 右侧单元详情/模块入口
  * 对应「单元学习主界面 / 单词通关 / 句式通关」三张界面图

@@ -70,4 +70,13 @@ public class EnglishSentenceView {
 	/** 掌握等级中文标签：未掌握 / 待巩固 / 熟悉 / 掌握 */
 	private String masteryLabel;
 
+	/** 完全掌握必做角度（固定集合） */
+	private java.util.List<String> requiredAngles;
+
+	/** 加权熟悉度（0~100，难题型权重更高） */
+	private Integer coverageRate;
+
+	/** 是否完全掌握：必做角度全部答对过 */
+	private Boolean fullyMastered;
+
 }

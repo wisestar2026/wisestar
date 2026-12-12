@@ -43,6 +43,18 @@ public class EnglishUnitProgressView {
 	/** 已掌握单词数（首答正确率 >= 80% 且熟练度 >= 3） */
 	private Integer wordMastered;
 
+	/** 完全掌握单词数（必做题型全部答对过） */
+	private Integer wordFullyMastered;
+
+	/** 单词加权熟悉度（按题型难度权重折算的单元均值，0~100） */
+	private Integer wordCoverage;
+
+	/** 完全掌握句子数（必做题型全部答对过） */
+	private Integer sentenceFullyMastered;
+
+	/** 句式加权熟悉度（按题型难度权重折算的单元均值，0~100） */
+	private Integer sentenceCoverage;
+
 	/** 待巩固单词数（有练习记录但未达熟悉门槛） */
 	private Integer wordWeak;
 

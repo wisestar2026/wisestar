@@ -91,6 +91,8 @@ public final class EnglishExamAngle {
 
 	private static final Map<String, List<String>> POOLS;
 	private static final Map<String, String> LABELS;
+	private static final Map<String, List<String>> REQUIRED;
+	private static final Map<String, Integer> WEIGHTS;
 
 	static {
 		Map<String, List<String>> pools = new LinkedHashMap<>();
@@ -102,6 +104,41 @@ public final class EnglishExamAngle {
 		pools.put(MODULE_GRAMMAR, Collections.unmodifiableList(Arrays.asList(
 				GRAMMAR_RULE_ID, GRAMMAR_CHOICE, GRAMMAR_JUDGE, GRAMMAR_TRANSFORM, GRAMMAR_REWRITE)));
 		POOLS = Collections.unmodifiableMap(pools);
+
+		// 完全掌握口径：该知识点在「必做角度」里每个角度都答对过。单词的看图识词依赖图片，
+		// 内容包多数单元没有配图，不计入必做，避免永远无法通关。
+		Map<String, List<String>> required = new LinkedHashMap<>();
+		required.put(MODULE_WORD, Collections.unmodifiableList(Arrays.asList(
+				WORD_MEANING, MEANING_WORD, WORD_LISTEN, WORD_COLLOCATION, WORD_DICTATION)));
+		required.put(MODULE_SENTENCE, Collections.unmodifiableList(Arrays.asList(
+				SENTENCE_LISTEN_BUILD, SENTENCE_BUILD, SENTENCE_FILL, SENTENCE_ZH_EN,
+				SENTENCE_EN_ZH, SENTENCE_LISTEN_MEANING, SENTENCE_SCENARIO, SENTENCE_DICTATION)));
+		required.put(MODULE_GRAMMAR, Collections.unmodifiableList(Arrays.asList(
+				GRAMMAR_CHOICE, GRAMMAR_TRANSFORM, GRAMMAR_REWRITE)));
+		REQUIRED = Collections.unmodifiableMap(required);
+
+		// 题型难度权重（由易到难）。用于熟悉度加权：难题型答对覆盖的权重更高。
+		Map<String, Integer> weights = new LinkedHashMap<>();
+		weights.put(WORD_MEANING, 1);
+		weights.put(MEANING_WORD, 2);
+		weights.put(IMAGE_WORD, 2);
+		weights.put(WORD_LISTEN, 2);
+		weights.put(WORD_COLLOCATION, 3);
+		weights.put(WORD_DICTATION, 4);
+		weights.put(SENTENCE_LISTEN_BUILD, 2);
+		weights.put(SENTENCE_BUILD, 2);
+		weights.put(SENTENCE_FILL, 2);
+		weights.put(SENTENCE_ZH_EN, 3);
+		weights.put(SENTENCE_EN_ZH, 3);
+		weights.put(SENTENCE_LISTEN_MEANING, 3);
+		weights.put(SENTENCE_SCENARIO, 4);
+		weights.put(SENTENCE_DICTATION, 5);
+		weights.put(GRAMMAR_RULE_ID, 1);
+		weights.put(GRAMMAR_CHOICE, 1);
+		weights.put(GRAMMAR_JUDGE, 2);
+		weights.put(GRAMMAR_TRANSFORM, 3);
+		weights.put(GRAMMAR_REWRITE, 4);
+		WEIGHTS = Collections.unmodifiableMap(weights);
 
 		Map<String, String> labels = new LinkedHashMap<>();
 		labels.put(WORD_MEANING, "看词选义");
@@ -135,6 +172,112 @@ public final class EnglishExamAngle {
 	public static List<String> anglesOf(String module) {
 		List<String> pool = POOLS.get(module);
 		return pool == null ? Collections.emptyList() : pool;
+	}
+
+	/**
+	 * 完全掌握需要覆盖的角度（固定集合）。
+	 *
+	 * @param module word / sentence / grammar
+	 * @return 必做角度列表，未知模块返回空列表
+	 */
+	public static List<String> requiredAnglesOf(String module) {
+		List<String> list = REQUIRED.get(module);
+		return list == null ? Collections.emptyList() : list;
+	}
+
+	/**
+	 * 某角度的难度权重（由易到难 1~5）。
+	 *
+	 * @param angle 角度编码
+	 * @return 权重，未知角度返回 1
+	 */
+	public static int weightOf(String angle) {
+		return WEIGHTS.getOrDefault(angle, 1);
+	}
+
+	/**
+	 * 必做角度的权重总和。
+	 *
+	 * @param module 模块
+	 * @return 权重和；模块未知返回 0
+	 */
+	public static int totalRequiredWeight(String module) {
+		int total = 0;
+		for (String angle : requiredAnglesOf(module)) {
+			total += weightOf(angle);
+		}
+		return total;
+	}
+
+	/**
+	 * 已答对角度覆盖的权重和（只统计必做角度，避免看图识词等可选题型虚增）。
+	 *
+	 * @param module 模块
+	 * @param correctAngles 已答对角度
+	 * @return 覆盖权重和
+	 */
+	public static int coveredRequiredWeight(String module, List<String> correctAngles) {
+		if (correctAngles == null || correctAngles.isEmpty()) {
+			return 0;
+		}
+		int covered = 0;
+		for (String angle : requiredAnglesOf(module)) {
+			if (correctAngles.contains(angle)) {
+				covered += weightOf(angle);
+			}
+		}
+		return covered;
+	}
+
+	/**
+	 * 某一模块是否已完全掌握（必做角度全部答对过）。
+	 *
+	 * @param module 模块
+	 * @param correctAngles 已答对角度
+	 * @return true 表示完全掌握
+	 */
+	public static boolean fullyMastered(String module, List<String> correctAngles) {
+		List<String> required = requiredAnglesOf(module);
+		if (required.isEmpty() || correctAngles == null) {
+			return false;
+		}
+		return correctAngles.containsAll(required);
+	}
+
+	/**
+	 * 某模块尚未答对过的必做角度。
+	 *
+	 * @param module 模块
+	 * @param correctAngles 已答对角度
+	 * @return 剩余角度列表（按必做顺序）
+	 */
+	public static List<String> remainingAngles(String module, List<String> correctAngles) {
+		List<String> result = new ArrayList<>();
+		List<String> used = correctAngles == null ? Collections.emptyList() : correctAngles;
+		for (String angle : requiredAnglesOf(module)) {
+			if (!used.contains(angle)) {
+				result.add(angle);
+			}
+		}
+		return result;
+	}
+
+	/**
+	 * 某模块的加权熟悉度（0~100）：已答对角度权重 / 必做角度总权重。
+	 *
+	 * <p>权重体现题型难度，难题型答对一次对应的熟悉度更高；遗忘曲线由单词/句子本
+	 * 的 familiarity 与复习调度单独维护，两者合并呈现。</p>
+	 *
+	 * @param module 模块
+	 * @param correctAngles 已答对角度
+	 * @return 0~100
+	 */
+	public static int coverageRate(String module, List<String> correctAngles) {
+		int total = totalRequiredWeight(module);
+		if (total <= 0) {
+			return 0;
+		}
+		return (int) Math.round(coveredRequiredWeight(module, correctAngles) * 100.0 / total);
 	}
 
 	/**

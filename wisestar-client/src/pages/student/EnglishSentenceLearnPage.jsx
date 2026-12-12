@@ -37,11 +37,6 @@ import EnglishSentenceExercise from './EnglishSentenceExercise';
 import './EnglishCenterPage.css';
 import './EnglishSentenceLearnPage.css';
 
-function percent(finished, total) {
-  if (!total) return 0;
-  return Math.min(100, Math.round((finished / total) * 100));
-}
-
 /** 解析语法例句列表（JSON 字符串），容错为空数组 */
 function parseExamples(raw) {
   if (!raw) return [];
@@ -166,8 +161,11 @@ export default function EnglishSentenceLearnPage() {
   }, [loadSentences]);
 
   const activeUnit = units.find((u) => u.unit === unit);
-  // 进度按答对统计：答错的句子不进分子，避免做完一轮就显示 100%
-  const finishedCount = sentences.filter((s) => (s.correctCount || 0) > 0).length;
+  // 句式通关完成度 = 全部句子按题型难度加权的熟悉度均值；完全掌握看必做题型是否全部答对
+  const fullyMasteredCount = sentences.filter((s) => s.fullyMastered).length;
+  const unitProgress = sentences.length
+    ? Math.round(sentences.reduce((sum, s) => sum + (s.coverageRate || 0), 0) / sentences.length)
+    : 0;
   // 与语法例句重合的句子数量：大于 0 时在句式页提示「同时属于语法点练习」
   const sharedCount = sentences.filter((s) => grammarSentenceKeys.has(normalizeSentence(s.en))).length;
 
@@ -233,9 +231,9 @@ export default function EnglishSentenceLearnPage() {
                 <div className="eng-word-progress">
                   <span className="eng-word-progress-label">句式</span>
                   <span className="eng-word-progress-track">
-                    <span className="eng-word-progress-fill" style={{ width: `${percent(finishedCount, sentences.length)}%` }} />
+                    <span className="eng-word-progress-fill" style={{ width: `${unitProgress}%` }} />
                   </span>
-                  <span className="eng-word-progress-count">{finishedCount}/{sentences.length}</span>
+                  <span className="eng-word-progress-count">{fullyMasteredCount}/{sentences.length} 完全掌握</span>
                 </div>
                 {activeUnit?.reviewDue > 0 && (
                   <button
@@ -307,7 +305,7 @@ export default function EnglishSentenceLearnPage() {
 
                   {unitPass?.sentencePassRate != null && (
                     <div className="eng-stage-hint">
-                      句子掌握率 {unitPass.sentencePassRate}%（记忆熟练度 ≥ 3 且累计正确率 ≥ 80%），
+                      句子完全掌握率 {unitPass.sentencePassRate}%（学完该句全部必考题型才算掌握），
                       四个阶段全部达标后本单元句式通关
                     </div>
                   )}

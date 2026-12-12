@@ -94,4 +94,16 @@ public class EnglishWordView {
 	/** 已使用的考察角度（推荐下一个角度时排除） */
 	private java.util.List<String> angleUsed;
 
+	/** 已答对过的考察角度（掌握判定按答对统计） */
+	private java.util.List<String> angleCorrect;
+
+	/** 完全掌握必做角度（固定集合） */
+	private java.util.List<String> requiredAngles;
+
+	/** 加权熟悉度（0~100，难题型权重更高） */
+	private Integer coverageRate;
+
+	/** 是否完全掌握：必做角度全部答对过 */
+	private Boolean fullyMastered;
+
 }

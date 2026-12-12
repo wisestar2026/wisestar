@@ -90,7 +90,7 @@ function WordStageFlow({ group, section, onLearn, onPractice, onUse, onScenario 
   const useActive = (section?.useDone || 0) > 0;
   const angleWords = (angles) => {
     const set = new Set(angles);
-    return items.filter((w) => (w.angleUsed || []).some((a) => set.has(a))).length;
+    return items.filter((w) => (w.angleCorrect ?? w.angleUsed ?? []).some((a) => set.has(a))).length;
   };
   const practiceDone = (angle) => (practiceActive ? angleWords([angle]) : 0);
   const scenarioDone = useActive ? Math.round(((section?.useRate || 0) / 100) * total) : 0;
@@ -207,11 +207,6 @@ const WEAK_UNKNOWN_TIMES = 2;
 /** 后端以 familiarity>=1 视为「已学」，完成度按此口径统计。 */
 const FINISHED_FAMILIARITY = 1;
 
-function percent(finished, total) {
-  if (!total) return 0;
-  return Math.min(100, Math.round((finished / total) * 100));
-}
-
 export default function EnglishWordLearnPage() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -287,8 +282,11 @@ export default function EnglishWordLearnPage() {
   }, [loadWords]);
 
   const activeUnit = units.find((u) => u.unit === unit);
-  const finishedCount = words.filter((w) => (w.familiarity || 0) >= FINISHED_FAMILIARITY).length;
-  const unitProgress = percent(finishedCount, words.length);
+  // 单词通关完成度 = 全部单词按题型难度加权的熟悉度均值；完全掌握看必做题型是否全部答对
+  const fullyMasteredCount = words.filter((w) => w.fullyMastered).length;
+  const unitProgress = words.length
+    ? Math.round(words.reduce((sum, w) => sum + (w.coverageRate || 0), 0) / words.length)
+    : 0;
   const activeGroup = groups.find((g) => g.section === activeSection) || groups[0] || null;
 
 
@@ -422,7 +420,7 @@ export default function EnglishWordLearnPage() {
                   <span className="eng-word-progress-track">
                     <span className="eng-word-progress-fill" style={{ width: `${unitProgress}%` }} />
                   </span>
-                  <span className="eng-word-progress-count">{finishedCount}/{words.length}</span>
+                  <span className="eng-word-progress-count">{fullyMasteredCount}/{words.length} 完全掌握</span>
                 </div>
                 {activeUnit?.reviewDue > 0 && (
                   <button
