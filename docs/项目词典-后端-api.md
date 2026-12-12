@@ -2206,6 +2206,19 @@
     **权限**：@PreAuthorize("hasAuthority('template:list')")。
 
     **调用的下层 Service**：TemplateService#listTemplate(TemplateQuery)。
+  - `public TemplateFilterOptionsView listFilterOptions(TemplateQuery query)`
+    获取题目筛选下拉选项。
+    **HTTP 方法 + 完整路径**：GET ${api.prefix}/template/filter-options（如 /api/template/filter-options）。
+
+    **功能**：返回题库与知识结构中已有的学科、年级、上册/下册、章节、小节、知识点选项，按 subject/grade/term/chapter/section 逐级联动；年级与册别通过题目章节名关联章节结构元数据判定。
+
+    **请求参数**：TemplateQuery（GET 查询参数，取 subject/grade/term/chapter/section）。
+
+    **返回值结构**：TemplateFilterOptionsView（六组去重选项）。
+
+    **权限**：@PreAuthorize("hasAuthority('template:list')")。
+
+    **调用的下层 Service**：TemplateService#listFilterOptions(TemplateQuery)。
   - `public TemplateView getTemplate(TemplateQuery query)`
     获取模板详情。
     **HTTP 方法 + 完整路径**：GET ${api.prefix}/template/get（如 /api/template/get?id=xxx）。
@@ -2256,6 +2269,19 @@
     **权限**：@PreAuthorize("hasAuthority('template:update')")。
 
     **调用的下层 Service**：TemplateService#updateTemplate(TemplateRequest)。
+  - `public TemplateDifficultyBatchView batchUpdateDifficulty(@RequestBody TemplateDifficultyBatchRequest request)`
+    批量调整题目难度。
+    **HTTP 方法 + 完整路径**：POST ${api.prefix}/template/batch-update-difficulty（如 /api/template/batch-update-difficulty）。
+
+    **功能**：勾选多题后统一改成简单/中等/困难，同时更新题目顶层 difficulty 与 template.attribute 快照；空选或非法难度返回 400。
+
+    **请求参数**：TemplateDifficultyBatchRequest（ids + difficulty）。
+
+    **返回值结构**：TemplateDifficultyBatchView（updated / failed）。
+
+    **权限**：@PreAuthorize("hasAuthority('template:update')")。
+
+    **调用的下层 Service**：TemplateService#batchUpdateDifficulty(TemplateDifficultyBatchRequest)。
   - `public void deleteTemplate(@RequestBody TemplateRequest request)`
     删除模板。
     **HTTP 方法 + 完整路径**：POST ${api.prefix}/template/delete（如 /api/template/delete）。
