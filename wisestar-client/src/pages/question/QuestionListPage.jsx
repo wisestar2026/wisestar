@@ -7,7 +7,8 @@
  *   3. Excel 批量导入题目
  *   4. Excel 批量导出题目
  *   5. 批量删除题目
- *   6. 表格中展示题目信息：标题、图片、题型、所属练习、分值、正确答案、标签
+ *   6. 批量调整题目难度（勾选多题后统一设为简单/中等/困难）
+ *   7. 表格中展示题目信息：标题、图片、题型、所属练习、分值、正确答案、标签
  *
  * URL: /questions（理科·数学，lockedSubject="数学"）；/english/questions（英语板块，lockedSubject="英语"）
  * 被谁引用: App.jsx 路由表；MainLayout 侧边栏「题目管理」「英语题目」菜单进入
@@ -39,7 +40,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {
-  Table, Space, Button, Input, Select, Typography, Tag, Popconfirm,
+  Table, Space, Button, Input, Select, Typography, Tag, Popconfirm, Modal,
   message, Image, Tooltip,
 } from 'antd';
 import {
@@ -49,7 +50,7 @@ import {
 } from '@ant-design/icons';
 import {
   listTemplate, getTemplate, createTemplate, updateTemplate, deleteTemplate, listTemplateTag,
-  recalibrateEnglishDifficulty,
+  recalibrateEnglishDifficulty, batchUpdateDifficulty, listTemplateFilterOptions,
 } from '../../api/template';
 import { listRepo, exportTemplate } from '../../api/repo';
 import QuestionEditModal from '../../components/question/QuestionEditModal';
@@ -76,12 +77,17 @@ export default function QuestionListPage({ lockedSubject }) {
   const [filterRepoId, setFilterRepoId] = useState(undefined);
   // 知识点属性筛选: 学科 / 章节 / 小节 / 年级 / 难度 / 知识点
   // lockedSubject 非空时学科固定（习题管理=数学、英语板块=英语），不再展示可编辑学科输入
-  const [filterSubject, setFilterSubject] = useState(lockedSubject || '');
-  const [filterGrade, setFilterGrade] = useState('');
-  const [filterChapter, setFilterChapter] = useState('');
-  const [filterSection, setFilterSection] = useState('');
+  const [filterSubject, setFilterSubject] = useState(lockedSubject || undefined);
+  const [filterGrade, setFilterGrade] = useState(undefined);
+  const [filterTerm, setFilterTerm] = useState(undefined);       // 上册/下册
+  const [filterChapter, setFilterChapter] = useState(undefined);
+  const [filterSection, setFilterSection] = useState(undefined);
   const [filterDifficulty, setFilterDifficulty] = useState(undefined);
-  const [filterKnowledgePoint, setFilterKnowledgePoint] = useState('');
+  const [filterKnowledgePoint, setFilterKnowledgePoint] = useState(undefined);
+  // 筛选下拉选项（均来自知识结构已有内容，按上级条件联动）
+  const [filterOptions, setFilterOptions] = useState({
+    subjects: [], grades: [], terms: [], chapters: [], sections: [], knowledgePoints: [],
+  });
   const [filterTag, setFilterTag] = useState(undefined);  // 标签筛选（如「含图片」）
   const [filterHasImage, setFilterHasImage] = useState(undefined); // 图片筛选：true 只看带图 / false 只看无图 / undefined 不限
   const [tagOptions, setTagOptions] = useState([]);       // 全部题目标签（供筛选下拉）
@@ -117,6 +123,10 @@ export default function QuestionListPage({ lockedSubject }) {
   }, []);
   const [importOpen, setImportOpen] = useState(false); // Excel 导入弹窗
   const [recalibrating, setRecalibrating] = useState(false);
+  // ---- 批量调整难度弹窗 ----
+  const [difficultyOpen, setDifficultyOpen] = useState(false);
+  const [batchDifficulty, setBatchDifficulty] = useState(undefined);
+  const [batchUpdating, setBatchUpdating] = useState(false);
 
   // ---- 加载练习列表（全量，供筛选下拉 + 编辑弹窗练习选择） ----
   // pageSize=200 一次性拉取，业务上练习数量级不大，够用
@@ -140,6 +150,58 @@ export default function QuestionListPage({ lockedSubject }) {
       } catch { /* silent */ }
     })();
   }, []);
+
+  // ---- 加载筛选下拉选项（全部来自知识结构已有内容，随上级条件联动） ----
+  useEffect(() => {
+    let alive = true;
+    listTemplateFilterOptions({
+      subject: (lockedSubject || filterSubject) || undefined,
+      grade: filterGrade || undefined,
+      term: filterTerm || undefined,
+      chapter: filterChapter || undefined,
+      section: filterSection || undefined,
+    }).then((res) => {
+      if (alive) setFilterOptions(res.data || {});
+    }).catch(() => { /* 选项加载失败时保留空下拉，筛选仍可重置 */ });
+    return () => { alive = false; };
+  }, [lockedSubject, filterSubject, filterGrade, filterTerm, filterChapter, filterSection]);
+
+  // 级联筛选：改上级条件时清空下级，避免出现上级已变、下级仍保留旧值的无效组合
+  const handleSubjectChange = (value) => {
+    setFilterSubject(value);
+    setFilterGrade(undefined);
+    setFilterTerm(undefined);
+    setFilterChapter(undefined);
+    setFilterSection(undefined);
+    setFilterKnowledgePoint(undefined);
+    setPage(1);
+  };
+  const handleGradeChange = (value) => {
+    setFilterGrade(value);
+    setFilterTerm(undefined);
+    setFilterChapter(undefined);
+    setFilterSection(undefined);
+    setFilterKnowledgePoint(undefined);
+    setPage(1);
+  };
+  const handleTermChange = (value) => {
+    setFilterTerm(value);
+    setFilterChapter(undefined);
+    setFilterSection(undefined);
+    setFilterKnowledgePoint(undefined);
+    setPage(1);
+  };
+  const handleChapterChange = (value) => {
+    setFilterChapter(value);
+    setFilterSection(undefined);
+    setFilterKnowledgePoint(undefined);
+    setPage(1);
+  };
+  const handleSectionChange = (value) => {
+    setFilterSection(value);
+    setFilterKnowledgePoint(undefined);
+    setPage(1);
+  };
 
   // ---- 加载题目列表 ----
   // 核心查询函数: 把各筛选条件组装进 params 后调用 GET /api/template/list
@@ -166,12 +228,13 @@ export default function QuestionListPage({ lockedSubject }) {
       if (kw) params.name = kw;                                            // 名称模糊搜索
       if (filterType) params.questionType = filterType;                    // 题型过滤
       if (filterRepoId) params.repoId = filterRepoId;                      // 练习过滤
-      params.subject = (lockedSubject || filterSubject.trim()) || undefined; // 学科过滤（锁定学科优先）
-      if (filterGrade.trim()) params.grade = filterGrade.trim();           // 年级过滤
-      if (filterChapter.trim()) params.chapter = filterChapter.trim();     // 章节过滤
-      if (filterSection.trim()) params.section = filterSection.trim();     // 小节过滤
+      params.subject = (lockedSubject || filterSubject) || undefined;       // 学科过滤（锁定学科优先）
+      if (filterGrade) params.grade = filterGrade;                         // 年级过滤
+      if (filterTerm) params.term = filterTerm;                            // 册别过滤（上册/下册）
+      if (filterChapter) params.chapter = filterChapter;                   // 章节过滤
+      if (filterSection) params.section = filterSection;                   // 小节过滤
       if (filterDifficulty) params.difficulty = filterDifficulty;          // 难度过滤（easy/medium/hard）
-      if (filterKnowledgePoint.trim()) params.knowledgePoint = filterKnowledgePoint.trim(); // 知识点过滤
+      if (filterKnowledgePoint) params.knowledgePoint = filterKnowledgePoint; // 知识点过滤
       if (filterTag) params.tag = filterTag;                               // 标签过滤（如 含图片）
       if (filterHasImage !== undefined) params.hasImage = filterHasImage;  // 图片过滤：true 带图 / false 无图
       const res = await listTemplate(params);
@@ -182,10 +245,10 @@ export default function QuestionListPage({ lockedSubject }) {
     } finally {
       setLoading(false);
     }
-  }, [page, keyword, filterType, filterRepoId, filterSubject, filterGrade, filterChapter, filterSection, filterDifficulty, filterKnowledgePoint, filterTag, filterHasImage, lockedSubject]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [page, keyword, filterType, filterRepoId, filterSubject, filterGrade, filterTerm, filterChapter, filterSection, filterDifficulty, filterKnowledgePoint, filterTag, filterHasImage, lockedSubject]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // 任一筛选条件 / 页码变化时自动重新拉取（输入框 onChange 同时 setPage(1) 保证从首页开始）
-  useEffect(() => { fetchData(page); }, [page, keyword, filterType, filterRepoId, filterSubject, filterGrade, filterChapter, filterSection, filterDifficulty, filterKnowledgePoint, filterTag, filterHasImage, fetchData]);
+  useEffect(() => { fetchData(page); }, [page, keyword, filterType, filterRepoId, filterSubject, filterGrade, filterTerm, filterChapter, filterSection, filterDifficulty, filterKnowledgePoint, filterTag, filterHasImage, fetchData]);
 
   // ---- 按年级重算难度（仅英语板块） ----
   const handleRecalibrate = async () => {
@@ -199,6 +262,26 @@ export default function QuestionListPage({ lockedSubject }) {
       // 拦截器已统一提示
     } finally {
       setRecalibrating(false);
+    }
+  };
+
+  // ---- 批量调整难度 ----
+  // 勾选若干题目后统一设置难度，服务端同步顶层字段与 template.attribute 快照
+  const handleBatchDifficulty = async () => {
+    if (!batchDifficulty) { message.warning('请选择目标难度'); return; }
+    setBatchUpdating(true);
+    try {
+      const res = await batchUpdateDifficulty({ ids: selectedRowKeys, difficulty: batchDifficulty });
+      const r = res?.data || {};
+      message.success(`已调整 ${r.updated || 0} 道题目难度${r.failed ? `，失败 ${r.failed} 道` : ''}`);
+      setDifficultyOpen(false);
+      setBatchDifficulty(undefined);
+      setSelectedRowKeys([]);
+      fetchData(page);
+    } catch {
+      // 拦截器已统一提示
+    } finally {
+      setBatchUpdating(false);
     }
   };
 
@@ -271,12 +354,12 @@ export default function QuestionListPage({ lockedSubject }) {
       repoId: filterRepoId,
       name: keyword.trim() || undefined,
       questionType: filterType,
-      subject: (lockedSubject || filterSubject.trim()) || undefined,
-      grade: filterGrade.trim() || undefined,
-      chapter: filterChapter.trim() || undefined,
-      section: filterSection.trim() || undefined,
+      subject: (lockedSubject || filterSubject) || undefined,
+      grade: filterGrade || undefined,
+      chapter: filterChapter || undefined,
+      section: filterSection || undefined,
       difficulty: filterDifficulty,
-      knowledgePoint: filterKnowledgePoint.trim() || undefined,
+      knowledgePoint: filterKnowledgePoint || undefined,
       tag: filterTag,
     });
     message.info('正在导出...');
@@ -481,41 +564,58 @@ export default function QuestionListPage({ lockedSubject }) {
         {lockedSubject ? (
           <Tag color="cyan" style={{ margin: 0, padding: '4px 10px' }}>学科：{lockedSubject}</Tag>
         ) : (
-          <Input
-            prefix={<SearchOutlined />}
-            placeholder="学科"
+          <Select
             value={filterSubject}
-            onChange={(e) => { setFilterSubject(e.target.value); setPage(1); }}
-            style={{ width: 120 }}
+            onChange={handleSubjectChange}
+            placeholder="学科"
             allowClear
+            showSearch
+            optionFilterProp="label"
+            style={{ width: 120 }}
+            options={filterOptions.subjects.map((v) => ({ label: v, value: v }))}
           />
         )}
-        {/* 年级筛选（六维筛选之一） */}
-        <Input
-          prefix={<SearchOutlined />}
-          placeholder="年级"
+        {/* 年级筛选（六维筛选之一，选项来自章节结构） */}
+        <Select
           value={filterGrade}
-          onChange={(e) => { setFilterGrade(e.target.value); setPage(1); }}
-          style={{ width: 120 }}
+          onChange={handleGradeChange}
+          placeholder="年级"
           allowClear
+          showSearch
+          optionFilterProp="label"
+          style={{ width: 120 }}
+          options={filterOptions.grades.map((v) => ({ label: v, value: v }))}
         />
-        {/* 章节筛选（六维筛选之一） */}
-        <Input
-          prefix={<SearchOutlined />}
-          placeholder="章节"
+        {/* 册别筛选（上册/下册，经章节结构 term 判定） */}
+        <Select
+          value={filterTerm}
+          onChange={handleTermChange}
+          placeholder="册别"
+          allowClear
+          style={{ width: 110 }}
+          options={filterOptions.terms.map((v) => ({ label: v, value: v }))}
+        />
+        {/* 章节筛选（六维筛选之一，随学科/年级/册别联动） */}
+        <Select
           value={filterChapter}
-          onChange={(e) => { setFilterChapter(e.target.value); setPage(1); }}
-          style={{ width: 120 }}
+          onChange={handleChapterChange}
+          placeholder="章节"
           allowClear
+          showSearch
+          optionFilterProp="label"
+          style={{ width: 180 }}
+          options={filterOptions.chapters.map((v) => ({ label: v, value: v }))}
         />
-        {/* 小节筛选（六维筛选之一） */}
-        <Input
-          prefix={<SearchOutlined />}
-          placeholder="小节"
+        {/* 小节筛选（六维筛选之一，随章节联动） */}
+        <Select
           value={filterSection}
-          onChange={(e) => { setFilterSection(e.target.value); setPage(1); }}
-          style={{ width: 120 }}
+          onChange={handleSectionChange}
+          placeholder="小节"
           allowClear
+          showSearch
+          optionFilterProp="label"
+          style={{ width: 180 }}
+          options={filterOptions.sections.map((v) => ({ label: v, value: v }))}
         />
         {/* 难度筛选（六维筛选之一） */}
         <Select
@@ -530,14 +630,16 @@ export default function QuestionListPage({ lockedSubject }) {
             { label: '困难', value: 'hard' },
           ]}
         />
-        {/* 知识点筛选（六维筛选之一，模糊匹配） */}
-        <Input
-          prefix={<SearchOutlined />}
-          placeholder="知识点"
+        {/* 知识点筛选（六维筛选之一，随小节联动） */}
+        <Select
           value={filterKnowledgePoint}
-          onChange={(e) => { setFilterKnowledgePoint(e.target.value); setPage(1); }}
-          style={{ width: 140 }}
+          onChange={(value) => { setFilterKnowledgePoint(value); setPage(1); }}
+          placeholder="知识点"
           allowClear
+          showSearch
+          optionFilterProp="label"
+          style={{ width: 220 }}
+          options={filterOptions.knowledgePoints.map((v) => ({ label: v, value: v }))}
         />
         {/* 标签筛选（如「含图片」），选项来自全部题目标签 */}
         <Select
@@ -565,8 +667,9 @@ export default function QuestionListPage({ lockedSubject }) {
         {/* 重置: 清空全部筛选条件并回到第 1 页 */}
         <Button icon={<ReloadOutlined />} onClick={() => {
           setKeyword(''); setFilterType(undefined); setFilterRepoId(undefined);
-          setFilterSubject(lockedSubject || ''); setFilterGrade(''); setFilterChapter(''); setFilterSection('');
-          setFilterDifficulty(undefined); setFilterKnowledgePoint(''); setFilterTag(undefined);
+          setFilterSubject(lockedSubject || undefined); setFilterGrade(undefined); setFilterTerm(undefined);
+          setFilterChapter(undefined); setFilterSection(undefined);
+          setFilterDifficulty(undefined); setFilterKnowledgePoint(undefined); setFilterTag(undefined);
           setFilterHasImage(undefined);
           setPage(1);
         }}>
@@ -574,6 +677,14 @@ export default function QuestionListPage({ lockedSubject }) {
         </Button>
 
         {/* 批量操作 */}
+          {selectedRowKeys.length > 0 && can('template:update') && (
+            <Button
+              icon={<EditOutlined />}
+              onClick={() => { setBatchDifficulty(undefined); setDifficultyOpen(true); }}
+            >
+              批量调整难度 ({selectedRowKeys.length})
+            </Button>
+          )}
           {selectedRowKeys.length > 0 && can('template:delete') && (
             <Popconfirm
               title={`确定删除选中的 ${selectedRowKeys.length} 道题目？`}
@@ -618,6 +729,32 @@ export default function QuestionListPage({ lockedSubject }) {
         repos={allReposCache}
         defaultSubject={lockedSubject}
       />
+
+      {/* ---- 批量调整难度弹窗 ---- */}
+      <Modal
+        open={difficultyOpen}
+        title="批量调整题目难度"
+        okText="应用"
+        cancelText="取消"
+        confirmLoading={batchUpdating}
+        onOk={handleBatchDifficulty}
+        onCancel={() => { setDifficultyOpen(false); setBatchDifficulty(undefined); }}
+      >
+        <Space direction="vertical" size={12} style={{ width: '100%' }}>
+          <span>将选中的 {selectedRowKeys.length} 道题目难度统一设置为：</span>
+          <Select
+            value={batchDifficulty}
+            onChange={setBatchDifficulty}
+            placeholder="选择难度"
+            style={{ width: '100%' }}
+            options={[
+              { label: '简单', value: 'easy' },
+              { label: '中等', value: 'medium' },
+              { label: '困难', value: 'hard' },
+            ]}
+          />
+        </Space>
+      </Modal>
 
       {/* ---- 导入弹窗 ---- */}
       <ImportModal

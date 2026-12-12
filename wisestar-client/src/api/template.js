@@ -3,12 +3,14 @@
  *
  * 接口:
  *   GET  /api/template/list        分页查询题目列表
+ *   GET  /api/template/filter-options 题目筛选下拉选项（学科/年级/册别/章节/小节/知识点）
  *   GET  /api/template/get         获取单个题目
  *   POST /api/template/create      创建题目
  *   POST /api/template/update      更新题目
  *   POST /api/template/delete      删除题目（支持批量，传 ids 数组）
  *   POST /api/template/batchCreate 批量创建题目
  *   POST /api/template/recalibrate-english-difficulty 重算英语题目难度（返回 {updated, skipped, failed}）
+ *   POST /api/template/batch-update-difficulty 批量调整题目难度（勾选多题统一设置 easy/medium/hard）
  *
  * 调用方一览:
  *   - listTemplate        : QuestionListPage（题目管理列表）、RepoDetailPage（题库内题目列表）、
@@ -46,6 +48,17 @@ import request from './request';
  */
 export async function listTemplate(params) {
   return request.get('/template/list', { params });
+}
+
+/**
+ * 查询题目筛选下拉选项（学科/年级/学期/章节/小节/知识点）。
+ *
+ * @param {Object} params - { subject?, grade?, term?, chapter?, section? } 逐级联动条件
+ * @returns {Object} data: { subjects, grades, terms, chapters, sections, knowledgePoints }
+ * 调用方: QuestionListPage（筛选栏全部改为下拉）
+ */
+export async function listTemplateFilterOptions(params) {
+  return request.get('/template/filter-options', { params });
 }
 
 /**
@@ -120,4 +133,15 @@ export async function batchCreateTemplate(data) {
  */
 export function recalibrateEnglishDifficulty() {
   return request.post('/template/recalibrate-english-difficulty', null, { timeout: 600000 });
+}
+
+/**
+ * 批量调整题目难度（题目管理页勾选多题后统一设置）。
+ *
+ * @param {Object} data - { ids: string[], difficulty: 'easy'|'medium'|'hard' }
+ * @returns {Promise} 调整结果 {updated, failed}
+ * 调用方: QuestionListPage.handleBatchDifficulty
+ */
+export function batchUpdateDifficulty(data) {
+  return request.post('/template/batch-update-difficulty', data);
 }

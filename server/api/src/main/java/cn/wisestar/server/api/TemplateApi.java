@@ -66,6 +66,26 @@ public class TemplateApi {
 	}
 
 	/**
+	 * 获取题目筛选下拉选项（学科/年级/学期/章节/小节/知识点）。
+	 *
+	 * <p><b>HTTP 方法 + 完整路径</b>：GET ${api.prefix}/template/filter-options
+	 * （如 /api/template/filter-options）。</p>
+	 *
+	 * <p><b>功能</b>：返回知识结构中已有的学科、年级、上册/下册、章节、小节、
+	 * 知识点选项，支持按 subject/grade/term/chapter/section 逐级联动。</p>
+	 *
+	 * <p><b>权限</b>：@PreAuthorize("hasAuthority('template:list')")。</p>
+	 *
+	 * @param query 联动条件（均可为空）
+	 * @return 各维度下拉选项
+	 */
+	@GetMapping("/filter-options")
+	@PreAuthorize("hasAuthority('template:list')")
+	public TemplateFilterOptionsView listFilterOptions(TemplateQuery query) {
+		return templateService.listFilterOptions(query);
+	}
+
+	/**
 	 * 获取模板详情。
 	 *
 	 * <p><b>HTTP 方法 + 完整路径</b>：GET ${api.prefix}/template/get（如 /api/template/get?id=xxx）。</p>
@@ -174,6 +194,26 @@ public class TemplateApi {
 	@PreAuthorize("hasAuthority('template:update')")
 	public EnglishRecalibrateResultView recalibrateEnglishDifficulty() {
 		return templateService.recalibrateEnglishDifficulty();
+	}
+
+	/**
+	 * 批量调整题目难度。
+	 *
+	 * <p><b>HTTP 方法 + 完整路径</b>：POST ${api.prefix}/template/batch-update-difficulty。</p>
+	 *
+	 * <p><b>请求体</b>：{@link TemplateDifficultyBatchRequest}（ids + difficulty= easy / medium / hard）。</p>
+	 *
+	 * <p><b>返回值结构</b>：{@link TemplateDifficultyBatchView}（updated / failed）。</p>
+	 *
+	 * <p><b>权限</b>：@PreAuthorize("hasAuthority('template:update')")。</p>
+	 *
+	 * @param request 题目 id 列表与目标难度
+	 * @return 调整结果（更新 / 失败数量）
+	 */
+	@PostMapping("/batch-update-difficulty")
+	@PreAuthorize("hasAuthority('template:update')")
+	public TemplateDifficultyBatchView batchUpdateDifficulty(@RequestBody TemplateDifficultyBatchRequest request) {
+		return templateService.batchUpdateDifficulty(request);
 	}
 
 	/**

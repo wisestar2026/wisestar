@@ -34,6 +34,17 @@ public interface TemplateService {
 	PaginationResponse<TemplateView> listTemplate(TemplateQuery query);
 
 	/**
+	 * 查询题目筛选下拉选项（学科/年级/学期/章节/小节/知识点）。
+	 *
+	 * <p>选项取自知识结构，按已选条件向上联动；供题目管理页筛选栏使用，
+	 * 保证下拉可选值都是库中已有内容。</p>
+	 *
+	 * @param query 联动条件（subject/grade/term/chapter/section，均可为空）
+	 * @return 各维度去重后的选项列表
+	 */
+	TemplateFilterOptionsView listFilterOptions(TemplateQuery query);
+
+	/**
 	 * 新增模板。
 	 *
 	 * @param template 模板创建请求（见 {@link TemplateRequest}）
@@ -110,6 +121,17 @@ public interface TemplateService {
 	 * @return 重算结果（更新 / 跳过 / 失败数量）
 	 */
 	cn.wisestar.server.domain.dto.english.EnglishRecalibrateResultView recalibrateEnglishDifficulty();
+
+	/**
+	 * 批量调整题目难度（题目管理页勾选多题后统一设置）。
+	 *
+	 * <p>逐条更新顶层 {@code difficulty} 与 {@code template.attribute.difficulty} 快照，
+	 * 保证列表筛选与入卷快照口径一致；不存在的题目计入失败。</p>
+	 *
+	 * @param request 题目 id 列表与目标难度（easy / medium / hard）
+	 * @return 调整结果（更新 / 失败数量）
+	 */
+	TemplateDifficultyBatchView batchUpdateDifficulty(TemplateDifficultyBatchRequest request);
 
 	/**
 	 * 获取模板详情。

@@ -63,6 +63,14 @@ public class TemplateQuery extends PageQuery {
 	private String grade;
 
 	/**
+	 * 学期/册别筛选（上册/下册）。
+	 *
+	 * <p>题目表本身没有学期列，筛选时按题目章节名称关联知识结构章节表
+	 * （t_chapter.term）判定，口径与知识管理的章节一致。</p>
+	 */
+	private String term;
+
+	/**
 	 * 知识点筛选（按名称匹配）
 	 */
 	private String knowledgePoint;
