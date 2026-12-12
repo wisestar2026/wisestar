@@ -1,5 +1,5 @@
 /**
- * StudentLoginPage.jsx - 学员端登录页（海洋智学）
+ * StudentLoginPage.jsx - 学员端登录页（小鲸智学）
  *
  * 功能:
  *   1. 学员账号（学号）+ 密码登录，登录成功后直接进入学员端（/student）
@@ -61,7 +61,7 @@ export default function StudentLoginPage() {
       <div className="sl-card">
         <div className="sl-brand">
           <div className="sl-brand-logo">🌊</div>
-          <Title level={2} className="sl-title">海洋智学</Title>
+          <Title level={2} className="sl-title">小鲸智学</Title>
         </div>
 
         <Form name="student-login" onFinish={onFinish} size="large">

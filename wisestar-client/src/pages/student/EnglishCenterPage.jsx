@@ -245,7 +245,7 @@ export default function EnglishCenterPage() {
     <div className="eng-page eng-page--aside eng-center">
         <div className="eng-hero">
           <div>
-            <div className="eng-hero-eyebrow">海洋智学 · 英语学习航线</div>
+            <div className="eng-hero-eyebrow">小鲸智学 · 英语学习航线</div>
             <div className="eng-hero-title">英语学习中心</div>
             <div className="eng-hero-sub">
               {version} · {grade} · 单词 + 句子 + 语法，学练一体，智能复习帮你记得更牢

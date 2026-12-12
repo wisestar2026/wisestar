@@ -34,7 +34,7 @@ graph TD
         S5["GET questions"]
     end
 
-    subgraph StudentClient["学员端（海洋智学）"]
+    subgraph StudentClient["学员端（小鲸智学）"]
         C1["学科胶囊/版本"]
         C2["研习页：章节→小节"]
         C3["知识点详情：预习"]

@@ -5,7 +5,7 @@ Updated: 2026-08-20
 
 ## Introduction
 
-学员端（海洋智学）当前学习内容为纯前端 mock（学科/章节/知识点/题目均在 `useStudentStore` 内置）。本特性打通**后台管理端配置**与**学员端呈现**的闭环：后台录入/配置的学科、章节、小节、知识点、题库、题目，经学员端接口按订单权限过滤后真实呈现，替代 mock；练习判分与错题沿用既有真实落库链路（`/api/practice/submit`、`/api/practice/wrong-list`）。
+学员端（小鲸智学）当前学习内容为纯前端 mock（学科/章节/知识点/题目均在 `useStudentStore` 内置）。本特性打通**后台管理端配置**与**学员端呈现**的闭环：后台录入/配置的学科、章节、小节、知识点、题库、题目，经学员端接口按订单权限过滤后真实呈现，替代 mock；练习判分与错题沿用既有真实落库链路（`/api/practice/submit`、`/api/practice/wrong-list`）。
 
 ## Glossary
 

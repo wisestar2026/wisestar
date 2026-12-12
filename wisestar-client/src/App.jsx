@@ -159,7 +159,7 @@ export default function App() {
           <Route path="/register" element={<Navigate to="/login" replace />} />
 
 
-          {/* 学生端（海洋智学 · 学海智习系统 V2.0 纯前端原型，独立全屏路由） */}
+          {/* 学生端（小鲸智学 · 学海智习系统 V2.0 纯前端原型，独立全屏路由） */}
           {/* 公共布局 StudentLayout 提供海洋背景 + 顶部通栏（学科 Tab/版本/纯净模式） */}
           <Route
             path="/student"

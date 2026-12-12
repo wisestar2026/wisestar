@@ -78,7 +78,7 @@ export default function LoginPage() {
       <Card style={{ width: 400, boxShadow: '0 8px 24px rgba(0,0,0,0.15)' }}>
         {/* ---- 标题区 ---- */}
         <div style={{ textAlign: 'center', marginBottom: 32 }}>
-          <Title level={2} style={{ marginBottom: 8 }}>海洋智学后台管理端</Title>
+          <Title level={2} style={{ marginBottom: 8 }}>小鲸智学后台管理端</Title>
         </div>
 
         {/* ---- 登录表单 ---- */}
@@ -108,7 +108,7 @@ export default function LoginPage() {
 
           {/* 学员端 / 教研平台登录入口 */}
           <div style={{ textAlign: 'center', marginTop: 12, display: 'flex', flexDirection: 'column', gap: 8 }}>
-            <Link to="/student-login">🌊 学员端登录入口（海洋智学）</Link>
+            <Link to="/student-login">🌊 学员端登录入口（小鲸智学）</Link>
             <a href="/research/login">教研平台登录入口 ›</a>
           </div>
         </Form>
