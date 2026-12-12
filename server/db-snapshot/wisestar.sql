@@ -1,7 +1,7 @@
 -- H2 2.1.214; 
 SET DB_CLOSE_DELAY -1;         
 ;              
-CREATE USER IF NOT EXISTS "SA" SALT 'f454a381655d51cc' HASH 'd5e63231cb256698e98410b0e90cf0216b8924966af053b98a689423ca1a4acf' ADMIN;          
+CREATE USER IF NOT EXISTS "SA" SALT '34bd37c1155b3d91' HASH 'b548cc08bd9226fb81a23bf4038fc8a687cf1b4d76d8a9c180da277ff23d3320' ADMIN;          
 DROP TABLE IF EXISTS "public"."t_account" CASCADE;             
 DROP TABLE IF EXISTS "public"."t_answer" CASCADE;              
 DROP TABLE IF EXISTS "public"."t_answer_detail" CASCADE;       
@@ -24991,15 +24991,15 @@ INSERT INTO "public"."t_english_section" VALUES
 ('engsecjn0043', U&'\5916\7814\7248', U&'\4e5d\5e74\7ea7', U&'\4e0b\518c', 'Module 7 English for you and me', 'Unit 1-3', 1, TIMESTAMP '2026-11-11 01:06:04.148135', NULL, NULL, NULL, 0),
 ('engsecjn0044', U&'\5916\7814\7248', U&'\4e5d\5e74\7ea7', U&'\4e0b\518c', 'Module 8 My future life', 'Unit 1-3', 1, TIMESTAMP '2026-11-11 01:06:04.14824', NULL, NULL, NULL, 0);               
 CREATE CACHED TABLE "public"."t_knowledge_point_question"(
-    "id" CHARACTER VARYING(64) COMMENT U&'\7ed1\5b9aID' NOT NULL,
-    "knowledge_point_id" CHARACTER VARYING(64) DEFAULT NULL COMMENT U&'\77e5\8bc6\70b9ID(t_knowledge_point.id)',
-    "question_id" CHARACTER VARYING(64) DEFAULT NULL COMMENT U&'\9898\76eeID(t_template.id\ff0c\4ec5\80fd\4ece\9898\76ee\5e93\9009\62e9)',
-    "is_deleted" TINYINT DEFAULT '0' COMMENT U&'\662f\5426\5220\9664' NOT NULL,
-    "create_at" TIMESTAMP DEFAULT CURRENT_TIMESTAMP COMMENT U&'\521b\5efa\65f6\95f4' NOT NULL,
-    "create_by" CHARACTER VARYING(256) DEFAULT NULL,
-    "update_at" TIMESTAMP DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP COMMENT U&'\66f4\65b0\65f6\95f4',
-    "update_by" CHARACTER VARYING(256) DEFAULT NULL
-);       
+    "id" CHARACTER VARYING(64) SELECTIVITY 100 COMMENT U&'\7ed1\5b9aID' NOT NULL,
+    "knowledge_point_id" CHARACTER VARYING(64) DEFAULT NULL SELECTIVITY 27 COMMENT U&'\77e5\8bc6\70b9ID(t_knowledge_point.id)',
+    "question_id" CHARACTER VARYING(64) DEFAULT NULL SELECTIVITY 100 COMMENT U&'\9898\76eeID(t_template.id\ff0c\4ec5\80fd\4ece\9898\76ee\5e93\9009\62e9)',
+    "is_deleted" TINYINT DEFAULT '0' SELECTIVITY 1 COMMENT U&'\662f\5426\5220\9664' NOT NULL,
+    "create_at" TIMESTAMP DEFAULT CURRENT_TIMESTAMP SELECTIVITY 100 COMMENT U&'\521b\5efa\65f6\95f4' NOT NULL,
+    "create_by" CHARACTER VARYING(256) DEFAULT NULL SELECTIVITY 1,
+    "update_at" TIMESTAMP DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP SELECTIVITY 17 COMMENT U&'\66f4\65b0\65f6\95f4',
+    "update_by" CHARACTER VARYING(256) DEFAULT NULL SELECTIVITY 1
+);               
 ALTER TABLE "public"."t_knowledge_point_question" ADD CONSTRAINT "public"."CONSTRAINT_89" PRIMARY KEY("id");   
 -- 2259 +/- SELECT COUNT(*) FROM public.t_knowledge_point_question;            
 INSERT INTO "public"."t_knowledge_point_question" VALUES
@@ -27650,7 +27650,7 @@ CREATE CACHED TABLE "public"."t_student_activity"(
 ALTER TABLE "public"."t_student_activity" ADD CONSTRAINT "public"."CONSTRAINT_C9" PRIMARY KEY("id");           
 -- 3 +/- SELECT COUNT(*) FROM public.t_student_activity;       
 INSERT INTO "public"."t_student_activity" VALUES
-('2099843994744848385', '2099463081942908930', '/student/profile', '2103747531228893192', '2103711644805812227', TIMESTAMP '2026-09-15 12:53:16.221', '2099463081942908930', TIMESTAMP '2026-12-11 01:16:12.616', '2099463081942908930', 0),
+('2099843994744848385', '2099463081942908930', '/student/english', '2103747531228893192', '2103711644805812227', TIMESTAMP '2026-09-15 12:53:16.221', '2099463081942908930', TIMESTAMP '2026-12-12 00:42:47.205', '2099463081942908930', 0),
 ('2113911459418255362', '2113911050356174849', '/student/knowledge?tab=practice', '2107826914654720057', '2107752767794741249', TIMESTAMP '2026-10-24 08:32:21.158', '2113911050356174849', TIMESTAMP '2026-10-25 02:36:55.844', '2113911050356174849', 0),
 ('2123963670781300738', '2123963276084711425', '/student', NULL, NULL, TIMESTAMP '2026-11-21 02:16:15.109', '2123963276084711425', TIMESTAMP '2026-11-21 02:33:06.905', '2123963276084711425', 0);   
 CREATE CACHED TABLE "public"."t_mall_goods"(
@@ -28177,7 +28177,7 @@ CREATE CACHED TABLE "public"."t_english_word_book"(
     "quiz_first_correct" INTEGER DEFAULT 0
 );           
 ALTER TABLE "public"."t_english_word_book" ADD CONSTRAINT "public"."CONSTRAINT_F" PRIMARY KEY("id");           
--- 184 +/- SELECT COUNT(*) FROM public.t_english_word_book;    
+-- 185 +/- SELECT COUNT(*) FROM public.t_english_word_book;    
 INSERT INTO "public"."t_english_word_book" VALUES
 ('2104186943301550081', '2099463081942908930', 'ewwy0755', 4, TIMESTAMP '2026-10-27 02:03:18.656', TIMESTAMP '2026-09-27 12:30:35.846451', TIMESTAMP '2026-09-27 12:30:35.845', '2099463081942908930', TIMESTAMP '2026-10-06 03:10:41.137', '2099463081942908930', 0, 7, 1, 3, 3),
 ('2105873529240076289', '2099463081942908930', 'ewwy0671', 3, TIMESTAMP '2026-11-28 22:58:40.327', TIMESTAMP '2026-10-02 04:12:29.269444', TIMESTAMP '2026-10-02 04:12:29.268', '2099463081942908930', TIMESTAMP '2026-10-06 03:10:34.183', '2099463081942908930', 0, 16, 20, 22, 10),
@@ -28374,7 +28374,8 @@ INSERT INTO "public"."t_english_word_book" VALUES
 ('2123964272168996865', '2123963276084711425', '026ed1ce56aa4d28a6165285235bf413', 1, TIMESTAMP '2026-11-22 02:20:30.536', TIMESTAMP '2026-11-21 02:18:38.491634', TIMESTAMP '2026-11-21 02:18:38.491', '2123963276084711425', TIMESTAMP '2026-11-21 02:19:01.899', '2123963276084711425', 0, 2, 1, 1, 1),
 ('2123964284537999362', '2123963276084711425', 'e2c9ef843dfc4e31975183281a1367d3', 1, TIMESTAMP '2026-11-22 02:20:28.356', TIMESTAMP '2026-11-21 02:18:41.440556', TIMESTAMP '2026-11-21 02:18:41.44', '2123963276084711425', TIMESTAMP '2026-11-21 02:19:03.442', '2123963276084711425', 0, 2, 1, 1, 1),
 ('2123964294080040961', '2123963276084711425', 'e38c0913340443be89ff0c20790f744c', 1, TIMESTAMP '2026-11-21 02:48:43.716', TIMESTAMP '2026-11-21 02:18:43.71688', TIMESTAMP '2026-11-21 02:18:43.716', '2123963276084711425', NULL, NULL, 0, 1, 0, 0, 0),
-('2123964310911782914', '2123963276084711425', 'f5469d6b026e4591a30af0c4212353ae', 1, TIMESTAMP '2026-11-21 02:48:47.728', TIMESTAMP '2026-11-21 02:18:47.728903', TIMESTAMP '2026-11-21 02:18:47.728', '2123963276084711425', NULL, NULL, 0, 1, 0, 0, 0);     
+('2123964310911782914', '2123963276084711425', 'f5469d6b026e4591a30af0c4212353ae', 1, TIMESTAMP '2026-11-21 02:48:47.728', TIMESTAMP '2026-11-21 02:18:47.728903', TIMESTAMP '2026-11-21 02:18:47.728', '2123963276084711425', NULL, NULL, 0, 1, 0, 0, 0),
+('2131547657791959042', '2099463081942908930', 'erjwp0003', 4, TIMESTAMP '2026-12-31 13:08:35.427', TIMESTAMP '2026-12-12 00:32:18.519573', TIMESTAMP '2026-12-12 00:32:18.518', '2099463081942908930', TIMESTAMP '2026-12-12 00:32:18.559', '2099463081942908930', 0, 5, 0, 5, 5); 
 CREATE INDEX "public"."idx_word_book_review" ON "public"."t_english_word_book"("user_id" NULLS FIRST, "next_review_time" NULLS FIRST);         
 CREATE CACHED TABLE "public"."t_student_record"(
     "id" CHARACTER VARYING(64) NOT NULL,
@@ -28420,11 +28421,11 @@ CREATE CACHED TABLE "public"."t_role"(
 ALTER TABLE "public"."t_role" ADD CONSTRAINT "public"."CONSTRAINT_CB62" PRIMARY KEY("id");     
 -- 5 +/- SELECT COUNT(*) FROM public.t_role;   
 INSERT INTO "public"."t_role" VALUES
-('1457995481928998914', U&'\7ba1\7406\5458', 'admin', U&'\7cfb\7edf\521d\59cb\5316\89d2\8272\ff08\8d85\7ba1\ff09', 'home,exercise:list,repo:list,repo:detail,repo:create,repo:update,repo:delete,repo:export,repo:book,template:list,template:create,template:update,template:delete,knowledge:list,knowledge:create,knowledge:update,knowledge:delete,knowledge:strategy,knowledge:graph:view,knowledge:graph:edit,student:list,student:create,student:update,student:delete,student:supervision,order:list,order:create,order:update,order:delete,mall:list,mall:create,mall:update,mall:delete,task:list,task:create,task:update,task:delete,system:user:list,system:user:create,system:user:update,system:user:updatePosition,system:user:delete,system:role:list,system:role:create,system:role:update,system:role:delete,system:dept:list,system:dept:create,system:dept:update,system:dept:delete,system:position:list,system:position:create,system:position:update,system:position:delete,system:dict:list,system:dict:create,system:dict:update,system:dict:delete,system:dictItem:list,system:dictItem:create,system:dictItem:update,system:dictItem:delete,system:dictItem:import,user:update,english:word:list,english:word:create,english:word:update,english:word:delete,english:word:import,english:word:ai,english:unit:list,english:unit:create,english:unit:update,english:unit:delete,english:sentence:list,english:sentence:create,english:sentence:update,english:sentence:delete,english:sentence:import,english:section:list,english:section:create,english:section:update,english:section:delete,english:grammar:list,english:grammar:create,english:grammar:update,english:grammar:delete,campus:list,campus:create,campus:update,campus:delete,system:ai,student:archive,student:archive:edit,handraise:list,handraise:handle', 1, 0, 1, TIMESTAMP '2021-11-09 16:56:26', NULL, TIMESTAMP '2026-12-11 05:28:10.990289', '1457995481966747649', 'ALL'),
-('2608130000000000001', U&'\6821\957f', 'principal', U&'\5185\7f6e\89d2\8272\ff08\4e0d\53ef\5220\9664\ff09', 'home,exercise:list,repo:list,repo:detail,template:list,knowledge:list,student:list,student:create,student:update,student:delete,order:list,order:create,order:update,order:delete,mall:list,mall:create,mall:update,mall:delete,task:list,task:create,task:update,task:delete,system:user:list,system:role:list,system:dept:list,system:position:list,system:dict:list,system:dictItem:list,campus:list,student:archive,handraise:list', 1, 0, 1, TIMESTAMP '2026-08-13 10:00:00', '1457995481966747649', TIMESTAMP '2026-12-11 05:28:10.990077', NULL, 'CAMPUS'),
-('2608130000000000002', U&'\6559\5e08', 'teacher', U&'\5185\7f6e\89d2\8272\ff08\4e0d\53ef\5220\9664\ff09', 'home,exercise:list,repo:list,repo:detail,repo:create,repo:update,repo:delete,template:list,template:create,template:update,template:delete,knowledge:list,knowledge:create,knowledge:update,knowledge:delete,knowledge:strategy,knowledge:graph:view,knowledge:graph:edit,student:list,order:list,mall:list,mall:create,mall:update,mall:delete,task:list,task:create,task:update,task:delete,student:supervision,student:archive,student:archive:edit,handraise:list,handraise:handle', 1, 0, 1, TIMESTAMP '2026-08-13 10:00:00', '1457995481966747649', TIMESTAMP '2026-12-11 05:28:10.990289', NULL, 'ALL'),
-('2608130000000000003', U&'\5b66\7ba1\5e08', 'consultant', U&'\5185\7f6e\89d2\8272\ff08\4e0d\53ef\5220\9664\ff09', 'home,exercise:list,student:list,student:create,student:update,student:delete,order:list,order:create,order:update,order:delete,mall:list,task:list,knowledge:list,repo:list,repo:detail,student:supervision,campus:list,student:archive,student:archive:edit,handraise:list,handraise:handle', 1, 0, 1, TIMESTAMP '2026-08-13 10:00:00', '1457995481966747649', TIMESTAMP '2026-12-11 05:28:10.990289', '1457995481966747649', 'CAMPUS'),
-('2608130000000000004', U&'\6559\52a1', 'academic', U&'\5185\7f6e\89d2\8272\ff08\4e0d\53ef\5220\9664\ff09', 'home,exercise:list,repo:list,repo:detail,repo:create,repo:update,repo:delete,template:list,template:create,template:update,template:delete,knowledge:list,knowledge:create,knowledge:update,knowledge:delete,knowledge:strategy,knowledge:graph:view,knowledge:graph:edit,student:list,order:list,mall:list,mall:create,mall:update,mall:delete,task:list,task:create,task:update,task:delete,system:dict:list,system:dictItem:list,campus:list,student:archive,handraise:list,handraise:handle', 1, 0, 1, TIMESTAMP '2026-08-13 10:00:00', '1457995481966747649', TIMESTAMP '2026-12-11 05:28:10.990289', NULL, 'CAMPUS');     
+('1457995481928998914', U&'\7ba1\7406\5458', 'admin', U&'\7cfb\7edf\521d\59cb\5316\89d2\8272\ff08\8d85\7ba1\ff09', 'home,exercise:list,repo:list,repo:detail,repo:create,repo:update,repo:delete,repo:export,repo:book,template:list,template:create,template:update,template:delete,knowledge:list,knowledge:create,knowledge:update,knowledge:delete,knowledge:strategy,knowledge:graph:view,knowledge:graph:edit,student:list,student:create,student:update,student:delete,student:supervision,order:list,order:create,order:update,order:delete,mall:list,mall:create,mall:update,mall:delete,task:list,task:create,task:update,task:delete,system:user:list,system:user:create,system:user:update,system:user:updatePosition,system:user:delete,system:role:list,system:role:create,system:role:update,system:role:delete,system:dept:list,system:dept:create,system:dept:update,system:dept:delete,system:position:list,system:position:create,system:position:update,system:position:delete,system:dict:list,system:dict:create,system:dict:update,system:dict:delete,system:dictItem:list,system:dictItem:create,system:dictItem:update,system:dictItem:delete,system:dictItem:import,user:update,english:word:list,english:word:create,english:word:update,english:word:delete,english:word:import,english:word:ai,english:unit:list,english:unit:create,english:unit:update,english:unit:delete,english:sentence:list,english:sentence:create,english:sentence:update,english:sentence:delete,english:sentence:import,english:section:list,english:section:create,english:section:update,english:section:delete,english:grammar:list,english:grammar:create,english:grammar:update,english:grammar:delete,campus:list,campus:create,campus:update,campus:delete,system:ai,student:archive,student:archive:edit,handraise:list,handraise:handle', 1, 0, 1, TIMESTAMP '2021-11-09 16:56:26', NULL, TIMESTAMP '2026-12-12 00:44:46.726641', '1457995481966747649', 'ALL'),
+('2608130000000000001', U&'\6821\957f', 'principal', U&'\5185\7f6e\89d2\8272\ff08\4e0d\53ef\5220\9664\ff09', 'home,exercise:list,repo:list,repo:detail,template:list,knowledge:list,student:list,student:create,student:update,student:delete,order:list,order:create,order:update,order:delete,mall:list,mall:create,mall:update,mall:delete,task:list,task:create,task:update,task:delete,system:user:list,system:role:list,system:dept:list,system:position:list,system:dict:list,system:dictItem:list,campus:list,student:archive,handraise:list', 1, 0, 1, TIMESTAMP '2026-08-13 10:00:00', '1457995481966747649', TIMESTAMP '2026-12-12 00:44:46.726256', NULL, 'CAMPUS'),
+('2608130000000000002', U&'\6559\5e08', 'teacher', U&'\5185\7f6e\89d2\8272\ff08\4e0d\53ef\5220\9664\ff09', 'home,exercise:list,repo:list,repo:detail,repo:create,repo:update,repo:delete,template:list,template:create,template:update,template:delete,knowledge:list,knowledge:create,knowledge:update,knowledge:delete,knowledge:strategy,knowledge:graph:view,knowledge:graph:edit,student:list,order:list,mall:list,mall:create,mall:update,mall:delete,task:list,task:create,task:update,task:delete,student:supervision,student:archive,student:archive:edit,handraise:list,handraise:handle', 1, 0, 1, TIMESTAMP '2026-08-13 10:00:00', '1457995481966747649', TIMESTAMP '2026-12-12 00:44:46.726641', NULL, 'ALL'),
+('2608130000000000003', U&'\5b66\7ba1\5e08', 'consultant', U&'\5185\7f6e\89d2\8272\ff08\4e0d\53ef\5220\9664\ff09', 'home,exercise:list,student:list,student:create,student:update,student:delete,order:list,order:create,order:update,order:delete,mall:list,task:list,knowledge:list,repo:list,repo:detail,student:supervision,campus:list,student:archive,student:archive:edit,handraise:list,handraise:handle', 1, 0, 1, TIMESTAMP '2026-08-13 10:00:00', '1457995481966747649', TIMESTAMP '2026-12-12 00:44:46.726641', '1457995481966747649', 'CAMPUS'),
+('2608130000000000004', U&'\6559\52a1', 'academic', U&'\5185\7f6e\89d2\8272\ff08\4e0d\53ef\5220\9664\ff09', 'home,exercise:list,repo:list,repo:detail,repo:create,repo:update,repo:delete,template:list,template:create,template:update,template:delete,knowledge:list,knowledge:create,knowledge:update,knowledge:delete,knowledge:strategy,knowledge:graph:view,knowledge:graph:edit,student:list,order:list,mall:list,mall:create,mall:update,mall:delete,task:list,task:create,task:update,task:delete,system:dict:list,system:dictItem:list,campus:list,student:archive,handraise:list,handraise:handle', 1, 0, 1, TIMESTAMP '2026-08-13 10:00:00', '1457995481966747649', TIMESTAMP '2026-12-12 00:44:46.726641', NULL, 'CAMPUS');     
 CREATE CACHED TABLE "public"."t_subject_semester"(
     "id" CHARACTER VARYING(64) NOT NULL,
     "user_id" CHARACTER VARYING(64) COMMENT U&'\5b66\5458ID' NOT NULL,
@@ -28642,7 +28643,7 @@ CREATE CACHED TABLE "public"."t_study_session"(
     "is_deleted" TINYINT DEFAULT 0 SELECTIVITY 1
 );       
 ALTER TABLE "public"."t_study_session" ADD CONSTRAINT "public"."CONSTRAINT_BA8" PRIMARY KEY("id");             
--- 295 +/- SELECT COUNT(*) FROM public.t_study_session;        
+-- 296 +/- SELECT COUNT(*) FROM public.t_study_session;        
 INSERT INTO "public"."t_study_session" VALUES
 ('2099117458790072322', '1457995481966747649', NULL, '2026-09-13', TIMESTAMP '2026-09-13 12:46:16.534', TIMESTAMP '2026-09-13 12:56:48.361', NULL, 631827, 'active', TIMESTAMP '2026-09-13 12:46:16.559', '1457995481966747649', TIMESTAMP '2026-09-13 12:46:17.125', '1457995481966747649', 0),
 ('2099462788203216898', '1457995481966747649', NULL, '2026-09-14', TIMESTAMP '2026-09-14 11:38:29.491', TIMESTAMP '2026-09-14 11:38:29.741', NULL, 250, 'active', TIMESTAMP '2026-09-14 11:38:29.503', '1457995481966747649', TIMESTAMP '2026-09-14 11:38:29.677', '1457995481966747649', 0),
@@ -28957,7 +28958,8 @@ INSERT INTO "public"."t_study_session" VALUES
 ('2129930162547015681', '2099463081942908930', NULL, '2026-12-07', TIMESTAMP '2026-12-07 13:24:57.581', TIMESTAMP '2026-12-07 13:24:57.581', NULL, 0, 'active', TIMESTAMP '2026-12-07 13:24:57.604', '2099463081942908930', NULL, NULL, 0),
 ('2131194652940832770', '2099463081942908930', '1003', '2026-12-11', TIMESTAMP '2026-12-11 01:09:35.523', TIMESTAMP '2026-12-11 04:41:17.995', NULL, 12702472, 'active', TIMESTAMP '2026-12-11 01:09:35.714', '2099463081942908930', TIMESTAMP '2026-12-11 01:09:37.16', '2099463081942908930', 0),
 ('2131194653444149249', '2099463081942908930', NULL, '2026-12-11', TIMESTAMP '2026-12-11 01:09:35.523', TIMESTAMP '2026-12-11 01:09:35.523', NULL, 0, 'active', TIMESTAMP '2026-12-11 01:09:35.72', '2099463081942908930', NULL, NULL, 0),
-('2131260504566419458', '2099463081942908930', '1003', '2026-12-11', TIMESTAMP '2026-12-11 05:31:15.644', TIMESTAMP '2026-12-11 06:16:13.055', NULL, 2697411, 'active', TIMESTAMP '2026-12-11 05:31:16.057', '2099463081942908930', TIMESTAMP '2026-12-11 05:36:36.95', '2099463081942908930', 0);
+('2131260504566419458', '2099463081942908930', '1003', '2026-12-11', TIMESTAMP '2026-12-11 05:31:15.644', TIMESTAMP '2026-12-11 06:16:13.055', NULL, 2697411, 'active', TIMESTAMP '2026-12-11 05:31:16.057', '2099463081942908930', TIMESTAMP '2026-12-11 05:36:36.95', '2099463081942908930', 0),
+('2131542907973275649', '2099463081942908930', '1003', '2026-12-12', TIMESTAMP '2026-12-12 00:13:26.022', TIMESTAMP '2026-12-12 00:44:04.164', NULL, 1838142, 'active', TIMESTAMP '2026-12-12 00:13:26.072', '2099463081942908930', TIMESTAMP '2026-12-12 00:13:26.213', '2099463081942908930', 0);            
 CREATE INDEX "public"."idx_study_session_student_date" ON "public"."t_study_session"("student_id" NULLS FIRST, "session_date" NULLS FIRST);    
 CREATE CACHED TABLE "public"."t_user_weak_knowledge"(
     "id" CHARACTER VARYING(64) NOT NULL,
@@ -46803,7 +46805,7 @@ CREATE CACHED TABLE "public"."t_english_learning_state"(
     "is_deleted" TINYINT DEFAULT 0
 );       
 ALTER TABLE "public"."t_english_learning_state" ADD CONSTRAINT "public"."CONSTRAINT_FA" PRIMARY KEY("id");     
--- 119 +/- SELECT COUNT(*) FROM public.t_english_learning_state;               
+-- 120 +/- SELECT COUNT(*) FROM public.t_english_learning_state;               
 INSERT INTO "public"."t_english_learning_state" VALUES
 ('2119345622426435586', '2099463081942908930', 'word', 'ewwy1237', 'ordinary', 3, 0, 1, 'word-dictation', 0, 0, 2, 2, 2, 1, 0, 'output_error', TIMESTAMP '2026-11-08 08:25:46.584', '2099463081942908930', TIMESTAMP '2026-11-08 08:25:53.962', '2099463081942908930', 0),
 ('2119409884603654146', '2099463081942908930', 'word', '3871e6f99140407ebd4ab524cd904d06', 'familiar', 1, 0, 0, 'meaning-word', 0, 0, 1, 1, 0, 0, 0, NULL, TIMESTAMP '2026-11-08 12:41:07.879', '2099463081942908930', NULL, NULL, 0),
@@ -46930,7 +46932,8 @@ INSERT INTO "public"."t_english_learning_state" VALUES
 ('2125486059184758786', '2099463081942908930', 'sentence', 'enxr9a0107', 'familiar', 1, 0, 0, 'sentence-zh-en', 0, 0, 1, 1, 0, 0, 0, NULL, TIMESTAMP '2026-11-25 07:05:40.788', '2099463081942908930', TIMESTAMP '2026-11-25 07:05:40.792', '2099463081942908930', 0),
 ('2125486077295763457', '2099463081942908930', 'sentence', 'enxr9a0126', 'familiar', 1, 0, 0, 'sentence-zh-en', 0, 0, 1, 1, 0, 0, 0, NULL, TIMESTAMP '2026-11-25 07:05:45.106', '2099463081942908930', TIMESTAMP '2026-11-25 07:05:45.11', '2099463081942908930', 0),
 ('2125486101752750081', '2099463081942908930', 'sentence', 'enxr9a0128', 'familiar', 1, 0, 0, 'sentence-zh-en', 0, 0, 1, 1, 0, 0, 0, NULL, TIMESTAMP '2026-11-25 07:05:50.938', '2099463081942908930', TIMESTAMP '2026-11-25 07:05:50.941', '2099463081942908930', 0),
-('2125486114109169665', '2099463081942908930', 'sentence', 'enxr9a0116', 'unfamiliar', 0, 1, 0, 'sentence-zh-en', 0, 0, 1, 0, 0, 0, 0, NULL, TIMESTAMP '2026-11-25 07:05:53.883', '2099463081942908930', TIMESTAMP '2026-11-25 07:05:53.886', '2099463081942908930', 0);  
+('2125486114109169665', '2099463081942908930', 'sentence', 'enxr9a0116', 'unfamiliar', 0, 1, 0, 'sentence-zh-en', 0, 0, 1, 0, 0, 0, 0, NULL, TIMESTAMP '2026-11-25 07:05:53.883', '2099463081942908930', TIMESTAMP '2026-11-25 07:05:53.886', '2099463081942908930', 0),
+('2131547657838096386', '2099463081942908930', 'word', 'erjwp0003', 'familiar', 5, 0, 2, 'word-dictation', 0, 0, 5, 5, 0, 0, 0, NULL, TIMESTAMP '2026-12-12 00:32:18.528', '2099463081942908930', TIMESTAMP '2026-12-12 00:32:18.571', '2099463081942908930', 0);
 CREATE INDEX "public"."idx_english_learning_state_weak" ON "public"."t_english_learning_state"("user_id" NULLS FIRST, "module" NULLS FIRST, "weak_flag" NULLS FIRST);          
 CREATE CACHED TABLE "public"."t_english_exam_angle_use"(
     "id" CHARACTER VARYING(64) NOT NULL,
@@ -46947,7 +46950,7 @@ CREATE CACHED TABLE "public"."t_english_exam_angle_use"(
     "is_deleted" TINYINT DEFAULT 0
 );       
 ALTER TABLE "public"."t_english_exam_angle_use" ADD CONSTRAINT "public"."CONSTRAINT_BB9" PRIMARY KEY("id");    
--- 194 +/- SELECT COUNT(*) FROM public.t_english_exam_angle_use;               
+-- 199 +/- SELECT COUNT(*) FROM public.t_english_exam_angle_use;               
 INSERT INTO "public"."t_english_exam_angle_use" VALUES
 ('2119345622472572930', '2099463081942908930', 'word', 'ewwy1237', 'word-collocation', 1, TIMESTAMP '2026-11-08 08:25:46.591', TIMESTAMP '2026-11-08 08:25:46.592', '2099463081942908930', NULL, NULL, 0),
 ('2119345653397176321', '2099463081942908930', 'word', 'ewwy1237', 'word-meaning', 1, TIMESTAMP '2026-11-08 08:25:53.965', TIMESTAMP '2026-11-08 08:25:53.965', '2099463081942908930', NULL, NULL, 0),
@@ -47153,7 +47156,12 @@ INSERT INTO "public"."t_english_exam_angle_use" VALUES
 ('2125833470398705666', '2099463081942908930', 'word', 'ewwy0792', 'meaning-word', 1, TIMESTAMP '2026-11-26 06:06:10.074', TIMESTAMP '2026-11-26 06:06:10.076', '2099463081942908930', NULL, NULL, 0),
 ('2125833485565308930', '2099463081942908930', 'word', 'ewwy0779', 'meaning-word', 1, TIMESTAMP '2026-11-26 06:06:13.692', TIMESTAMP '2026-11-26 06:06:13.692', '2099463081942908930', NULL, NULL, 0),
 ('2125833535100039170', '2099463081942908930', 'word', 'ewwy0785', 'meaning-word', 1, TIMESTAMP '2026-11-26 06:06:25.502', TIMESTAMP '2026-11-26 06:06:25.502', '2099463081942908930', NULL, NULL, 0),
-('2125833544193290242', '2099463081942908930', 'word', 'ewwy0784', 'meaning-word', 1, TIMESTAMP '2026-11-26 06:06:27.67', TIMESTAMP '2026-11-26 06:06:27.67', '2099463081942908930', NULL, NULL, 0); 
+('2125833544193290242', '2099463081942908930', 'word', 'ewwy0784', 'meaning-word', 1, TIMESTAMP '2026-11-26 06:06:27.67', TIMESTAMP '2026-11-26 06:06:27.67', '2099463081942908930', NULL, NULL, 0),
+('2131547657854873601', '2099463081942908930', 'word', 'erjwp0003', 'word-meaning', 1, TIMESTAMP '2026-12-12 00:32:18.53', TIMESTAMP '2026-12-12 00:32:18.531', '2099463081942908930', NULL, NULL, 0),
+('2131547659553566721', '2099463081942908930', 'word', 'erjwp0003', 'meaning-word', 1, TIMESTAMP '2026-12-12 00:32:18.936', TIMESTAMP '2026-12-12 00:32:18.936', '2099463081942908930', NULL, NULL, 0),
+('2131547661474557954', '2099463081942908930', 'word', 'erjwp0003', 'word-listen', 1, TIMESTAMP '2026-12-12 00:32:19.394', TIMESTAMP '2026-12-12 00:32:19.394', '2099463081942908930', NULL, NULL, 0),
+('2131547662833512449', '2099463081942908930', 'word', 'erjwp0003', 'word-collocation', 1, TIMESTAMP '2026-12-12 00:32:19.715', TIMESTAMP '2026-12-12 00:32:19.717', '2099463081942908930', NULL, NULL, 0),
+('2131547664188272641', '2099463081942908930', 'word', 'erjwp0003', 'word-dictation', 1, TIMESTAMP '2026-12-12 00:32:20.041', TIMESTAMP '2026-12-12 00:32:20.041', '2099463081942908930', NULL, NULL, 0);     
 CREATE CACHED TABLE "public"."t_memory_schedule"(
     "id" CHARACTER VARYING(64) NOT NULL,
     "user_id" CHARACTER VARYING(64) NOT NULL,
@@ -47189,7 +47197,7 @@ CREATE CACHED TABLE "public"."t_memory_schedule"(
     "is_deleted" TINYINT DEFAULT 0
 );            
 ALTER TABLE "public"."t_memory_schedule" ADD CONSTRAINT "public"."CONSTRAINT_25" PRIMARY KEY("id");            
--- 360 +/- SELECT COUNT(*) FROM public.t_memory_schedule;      
+-- 361 +/- SELECT COUNT(*) FROM public.t_memory_schedule;      
 INSERT INTO "public"."t_memory_schedule" VALUES
 ('2122255931310907393', '2099463081942908930', 'word', NULL, '0016e68d39b0428696c82ce6807c9c9c', 'review', 4.983702984168585, 17.71573640301261, 3, 0, 0, 3, 3, 2.5, 3, 'meaning-word', 'recognition', TIMESTAMP '2026-11-28 01:29:21.028', TIMESTAMP '2026-12-15 18:40:00.653', 17.715736403012606, 4.690122546296296, 0, 0, NULL, NULL, NULL, 0, TIMESTAMP '2026-11-16 09:10:18.291', '2099463081942908930', TIMESTAMP '2026-11-23 08:55:34.442', '2099463081942908930', 0),
 ('2122255931327684609', '2099463081942908930', 'word', NULL, '0027831ea93e43ac97b110bd6492e454', 'review', 5.0, 16.0, 5, 0, 0, 5, 5, 2.5, 0, NULL, NULL, TIMESTAMP '2026-10-11 14:24:45.139', TIMESTAMP '2026-10-27 14:24:45.139', 16.0, 0.0, 0, 0, NULL, NULL, NULL, 0, TIMESTAMP '2026-11-16 09:10:18.295', '2099463081942908930', NULL, NULL, 0),
@@ -47580,7 +47588,8 @@ INSERT INTO "public"."t_memory_schedule" VALUES
 ('2125486059193147394', '2099463081942908930', 'sentence', NULL, 'enxr9a0107', 'learning', 5.282434422319005, 1.0, 1, 0, 0, 1, 1, 2.5, 3, 'sentence-zh-en', 'recognition', TIMESTAMP '2026-11-25 07:05:40.79', TIMESTAMP '2026-11-26 07:05:40.79', 1.0, 0.0, 0, 0, NULL, NULL, NULL, 0, TIMESTAMP '2026-11-25 07:05:40.791', '2099463081942908930', NULL, NULL, 0),
 ('2125486077295763459', '2099463081942908930', 'sentence', NULL, 'enxr9a0126', 'learning', 5.282434422319005, 1.0, 1, 0, 0, 1, 1, 2.5, 3, 'sentence-zh-en', 'recognition', TIMESTAMP '2026-11-25 07:05:45.107', TIMESTAMP '2026-11-26 07:05:45.107', 1.0, 0.0, 0, 0, NULL, NULL, NULL, 0, TIMESTAMP '2026-11-25 07:05:45.108', '2099463081942908930', NULL, NULL, 0),
 ('2125486101752750083', '2099463081942908930', 'sentence', NULL, 'enxr9a0128', 'learning', 5.282434422319005, 1.0, 1, 0, 0, 1, 1, 2.5, 3, 'sentence-zh-en', 'recognition', TIMESTAMP '2026-11-25 07:05:50.939', TIMESTAMP '2026-11-26 07:05:50.939', 1.0, 0.0, 0, 0, NULL, NULL, NULL, 0, TIMESTAMP '2026-11-25 07:05:50.94', '2099463081942908930', NULL, NULL, 0),
-('2125486114113363970', '2099463081942908930', 'sentence', NULL, 'enxr9a0116', 'learning', 7.1949, 0.591925, 1, 1, 1, 1, 0, 2.3, 1, 'sentence-zh-en', 'recognition', TIMESTAMP '2026-11-25 07:05:53.884', TIMESTAMP '2026-11-26 07:05:53.884', 1.0, 0.0, 0, 0, NULL, NULL, NULL, 0, TIMESTAMP '2026-11-25 07:05:53.884', '2099463081942908930', NULL, NULL, 0);  
+('2125486114113363970', '2099463081942908930', 'sentence', NULL, 'enxr9a0116', 'learning', 7.1949, 0.591925, 1, 1, 1, 1, 0, 2.3, 1, 'sentence-zh-en', 'recognition', TIMESTAMP '2026-11-25 07:05:53.884', TIMESTAMP '2026-11-26 07:05:53.884', 1.0, 0.0, 0, 0, NULL, NULL, NULL, 0, TIMESTAMP '2026-11-25 07:05:53.884', '2099463081942908930', NULL, NULL, 0),
+('2131547657921982466', '2099463081942908930', 'word', NULL, 'erjwp0003', 'review', 5.244828933022869, 19.525178083935455, 5, 0, 0, 5, 5, 2.5, 3, 'word-dictation', 'full', TIMESTAMP '2026-12-12 00:32:20.041', TIMESTAMP '2026-12-31 13:08:35.427', 19.52517808393545, 3.7037037037037037E-6, 0, 0, NULL, NULL, NULL, 0, TIMESTAMP '2026-12-12 00:32:18.547', '2099463081942908930', TIMESTAMP '2026-12-12 00:32:18.941', '2099463081942908930', 0);           
 CREATE INDEX "public"."idx_memory_due" ON "public"."t_memory_schedule"("user_id" NULLS FIRST, "due_at" NULLS FIRST);           
 CREATE INDEX "public"."idx_memory_weak" ON "public"."t_memory_schedule"("user_id" NULLS FIRST, "weak_flag" NULLS FIRST, "due_at" NULLS FIRST); 
 CREATE CACHED TABLE "public"."t_memory_review_log"(
@@ -47611,7 +47620,7 @@ CREATE CACHED TABLE "public"."t_memory_review_log"(
     "is_deleted" TINYINT DEFAULT 0
 );     
 ALTER TABLE "public"."t_memory_review_log" ADD CONSTRAINT "public"."CONSTRAINT_54" PRIMARY KEY("id");          
--- 166 +/- SELECT COUNT(*) FROM public.t_memory_review_log;    
+-- 171 +/- SELECT COUNT(*) FROM public.t_memory_review_log;    
 INSERT INTO "public"."t_memory_review_log" VALUES
 ('2122257690804658177', '2099463081942908930', 'word', NULL, '74ace659c32d49cbaee404dd4599fec7', 1, 0, 6000, 'word-meaning', 'recognition', 0.4, 0.4, 5.0, 7.899197027311108, 0.4639305069656306, 6.217661863425926, 1.0, 0.9, NULL, TIMESTAMP '2026-11-16 09:17:17.773', TIMESTAMP '2026-11-16 09:17:17.787', '2099463081942908930', NULL, NULL, 0),
 ('2122257690896932865', '2099463081942908930', 'word', NULL, '74ace659c32d49cbaee404dd4599fec7', 1, 0, 6000, 'word-meaning', 'recognition', 0.4, 0.1618378915325226, 7.899197027311108, 10.0, 0.9999998914037671, 3.7037037037037036E-7, 1.0, 0.9, NULL, TIMESTAMP '2026-11-16 09:17:17.805', TIMESTAMP '2026-11-16 09:17:17.808', '2099463081942908930', NULL, NULL, 0),
@@ -47791,7 +47800,13 @@ INSERT INTO "public"."t_memory_review_log" VALUES
 ('2126857711378259970', '2099463081942908930', 'word', NULL, '1718e0d84db640579e1c9da04b020577', 3, 1, NULL, 'meaning-word', 'recognition', 6.0, 20.013459584345934, 4.991832707311108, 4.983702984168585, 0.9041842097979942, 5.708406296296296, 20.01345958434593, 0.9, NULL, TIMESTAMP '2026-11-29 01:56:08.154', TIMESTAMP '2026-11-29 01:56:08.156', '2099463081942908930', NULL, NULL, 0),
 ('2126857738351828994', '2099463081942908930', 'word', NULL, '204fbfbd1f274b62b3857a22ea621246', 3, 1, NULL, 'meaning-word', 'recognition', 6.0, 20.013575680247452, 4.991832707311108, 4.983702984168585, 0.9041834535323665, 5.70845863425926, 20.01357568024745, 0.9, NULL, TIMESTAMP '2026-11-29 01:56:14.591', TIMESTAMP '2026-11-29 01:56:14.592', '2099463081942908930', NULL, NULL, 0),
 ('2126857761462444033', '2099463081942908930', 'word', NULL, '16e89a1180c7423199577480f6dcc15f', 1, 0, NULL, 'meaning-word', 'recognition', 6.0, 1.5249009663331015, 4.991832707311108, 7.891067304168585, 0.9180450946895593, 4.770769189814815, 1.524900966333101, 0.9, NULL, TIMESTAMP '2026-11-29 01:56:20.095', TIMESTAMP '2026-11-29 01:56:20.097', '2099463081942908930', NULL, NULL, 0),
-('2129026752972943361', '2099463081942908930', 'word', NULL, '16e89a1180c7423199577480f6dcc15f', 3, 1, NULL, 'meaning-word', 'recognition', 1.5249009663331015, 8.465837452426051, 7.891067304168585, 7.869601101880518, 0.7215591035222041, 5.985276215277778, 8.46583745242605, 0.9, NULL, TIMESTAMP '2026-12-05 01:35:07.96', TIMESTAMP '2026-12-05 01:35:07.971', '2099463081942908930', NULL, NULL, 0);               
+('2129026752972943361', '2099463081942908930', 'word', NULL, '16e89a1180c7423199577480f6dcc15f', 3, 1, NULL, 'meaning-word', 'recognition', 1.5249009663331015, 8.465837452426051, 7.891067304168585, 7.869601101880518, 0.7215591035222041, 5.985276215277778, 8.46583745242605, 0.9, NULL, TIMESTAMP '2026-12-05 01:35:07.96', TIMESTAMP '2026-12-05 01:35:07.971', '2099463081942908930', NULL, NULL, 0),
+('2131547657938759681', '2099463081942908930', 'word', NULL, 'erjwp0003', 3, 1, NULL, 'word-meaning', 'recognition', 0.0, 1.0, 0.0, 5.282434422319005, 0.0, 0.0, 1.0, 0.9, NULL, TIMESTAMP '2026-12-12 00:32:18.537', TIMESTAMP '2026-12-12 00:32:18.551', '2099463081942908930', NULL, NULL, 0),
+('2131547659578732545', '2099463081942908930', 'word', NULL, 'erjwp0003', 3, 1, NULL, 'meaning-word', 'recognition', 1.0, 6.0, 5.282434422319005, 5.272967931287446, 0.9999994570191894, 4.6296296296296296E-6, 6.0, 0.9, NULL, TIMESTAMP '2026-12-12 00:32:18.937', TIMESTAMP '2026-12-12 00:32:18.942', '2099463081942908930', NULL, NULL, 0),
+('2131547661503918082', '2099463081942908930', 'word', NULL, 'erjwp0003', 3, 1, NULL, 'word-listen', 'recognition', 6.0, 8.446627288425248, 5.272967931287446, 5.263544986114632, 0.9999998963810937, 5.300925925925926E-6, 8.446627288425246, 0.9, NULL, TIMESTAMP '2026-12-12 00:32:19.395', TIMESTAMP '2026-12-12 00:32:19.4', '2099463081942908930', NULL, NULL, 0),
+('2131547662867066881', '2099463081942908930', 'word', NULL, 'erjwp0003', 3, 1, NULL, 'word-collocation', 'cued', 8.446627288425248, 12.84219225892261, 5.263544986114632, 5.254165386489613, 0.9999999476087116, 3.7731481481481483E-6, 12.842192258922609, 0.9, NULL, TIMESTAMP '2026-12-12 00:32:19.721', TIMESTAMP '2026-12-12 00:32:19.726', '2099463081942908930', NULL, NULL, 0);          
+INSERT INTO "public"."t_memory_review_log" VALUES
+('2131547664196661250', '2099463081942908930', 'word', NULL, 'erjwp0003', 3, 1, NULL, 'word-dictation', 'full', 12.84219225892261, 19.525178083935455, 5.254165386489613, 5.244828933022869, 0.9999999661751692, 3.7037037037037037E-6, 19.52517808393545, 0.9, NULL, TIMESTAMP '2026-12-12 00:32:20.041', TIMESTAMP '2026-12-12 00:32:20.043', '2099463081942908930', NULL, NULL, 0);       
 CREATE INDEX "public"."idx_memory_log_kp" ON "public"."t_memory_review_log"("user_id" NULLS FIRST, "module" NULLS FIRST, "knowledge_id" NULLS FIRST, "reviewed_at" NULLS FIRST);               
 CREATE INDEX "public"."idx_memory_log_day" ON "public"."t_memory_review_log"("user_id" NULLS FIRST, "reviewed_at" NULLS FIRST);
 CREATE CACHED TABLE "public"."t_english_grammar"(
