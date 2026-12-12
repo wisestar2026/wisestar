@@ -278,7 +278,7 @@ export default function StudyPage() {
 
   return (
     <div className="sll-page-enter study-page-wrap">
-      <MasteryLegend />
+      <MasteryLegend compact />
       <div className="study-page">
       {/* ---- 左栏: 章节学海洲岛导航 ---- */}
       <aside className="sll-card study-left">
@@ -317,7 +317,7 @@ export default function StudyPage() {
                   {realMode && (
                     <MasteryBadge
                       value={ch.progress || 0}
-                      size={Math.round(60 * pageScale)}
+                      size={Math.round(45 * pageScale)}
                       className="study-chapter-badge"
                     />
                   )}
@@ -533,7 +533,7 @@ export default function StudyPage() {
                             <span className="study-sec-level">
                               <MasteryBadge
                                 value={secProgress}
-                                size={Math.round(60 * pageScale)}
+                                size={Math.round(45 * pageScale)}
                                 className="study-kp-badge"
                               />
                               <span className="study-sec-mastery" style={{ color: lv.color }}>{lv.label}</span>
