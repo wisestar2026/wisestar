@@ -2,7 +2,6 @@ package cn.wisestar.server.impl;
 
 import cn.wisestar.server.core.constant.StudentRewardConstants;
 import cn.wisestar.server.core.uitls.AnswerJudgeUtil;
-import cn.wisestar.server.domain.dto.detect.DetectReportView;
 import cn.wisestar.server.domain.dto.english.EnglishGrammarView;
 import cn.wisestar.server.domain.dto.english.EnglishSentenceView;
 import cn.wisestar.server.domain.dto.english.EnglishUnitProgressView;
@@ -17,7 +16,6 @@ import cn.wisestar.server.domain.dto.student.StudentPreviewCompleteView;
 import cn.wisestar.server.domain.dto.student.StudentQuestionView;
 import cn.wisestar.server.domain.dto.student.StudentWrongRedoRequest;
 import cn.wisestar.server.domain.dto.student.StudentWrongRedoView;
-import cn.wisestar.server.domain.model.DetectRecord;
 import cn.wisestar.server.domain.model.EnglishGrammar;
 import cn.wisestar.server.domain.model.EnglishGrammarBook;
 import cn.wisestar.server.domain.model.EnglishLearningLog;
@@ -38,7 +36,6 @@ import cn.wisestar.server.mapper.EnglishWordBookMapper;
 import cn.wisestar.server.mapper.EnglishWordMapper;
 import cn.wisestar.server.mapper.EnglishWrongRedoMapper;
 import cn.wisestar.server.mapper.EnglishWrongQuestionMapper;
-import cn.wisestar.server.mapper.DetectRecordMapper;
 import cn.wisestar.server.mapper.SubjectMapper;
 import cn.wisestar.server.mapper.TemplateMapper;
 import cn.wisestar.server.service.EnglishLearningRuleService;
@@ -92,7 +89,6 @@ public class EnglishStudentServiceImpl implements EnglishStudentService {
 	private final EnglishLearningLogMapper englishLearningLogMapper;
 	private final EnglishGrammarMapper englishGrammarMapper;
 	private final EnglishGrammarBookMapper englishGrammarBookMapper;
-	private final DetectRecordMapper detectRecordMapper;
 	private final EnglishWrongRedoMapper englishWrongRedoMapper;
 	private final EnglishWrongQuestionMapper englishWrongQuestionMapper;
 	private final TemplateMapper templateMapper;
@@ -747,59 +743,17 @@ public class EnglishStudentServiceImpl implements EnglishStudentService {
 		if (userId == null) {
 			return new ArrayList<>();
 		}
-		Map<String, EnglishWrongQuestionView> byQuestion = new LinkedHashMap<>();
-		String subjectId = englishSubjectId();
-		// 已被消灭的题目（学员在复习页重做正确后落库），聚合错题时剔除
-		Set<String> eliminated = englishWrongRedoMapper.selectList(Wrappers.<EnglishWrongRedo>lambdaQuery()
-						.eq(EnglishWrongRedo::getStudentId, userId))
-				.stream().map(EnglishWrongRedo::getQuestionId).filter(StringUtils::hasText)
-				.collect(Collectors.toSet());
-		// 该学员在英语学科下的全部检测记录（最近在前，取最近一次题目快照与做错时间）
-		List<DetectRecord> records = subjectId == null ? new ArrayList<>()
-				: detectRecordMapper.selectList(Wrappers.<DetectRecord>lambdaQuery()
-						.eq(DetectRecord::getStudentId, userId)
-						.eq(DetectRecord::getSubjectId, subjectId)
-						.orderByDesc(DetectRecord::getCreateAt));
-		for (DetectRecord record : records) {
-			List<DetectReportView.Detail> details = fromJson(record.getDetails(),
-					new TypeReference<List<DetectReportView.Detail>>() {
-					});
-			if (details == null) {
-				continue;
-			}
-			for (DetectReportView.Detail detail : details) {
-				// 只统计做错的题（correct=0），未作答/未判分不计入
-				if (detail.getCorrect() == null || detail.getCorrect() != 0
-						|| detail.getQuestion() == null
-						|| !StringUtils.hasText(detail.getQuestionId())) {
-					continue;
-				}
-				if (eliminated.contains(detail.getQuestionId())) {
-					continue;
-				}
-				EnglishWrongQuestionView view = byQuestion.get(detail.getQuestionId());
-				if (view == null) {
-					view = new EnglishWrongQuestionView();
-					view.setQuestionId(detail.getQuestionId());
-					view.setQuestionType(detail.getQuestionType());
-					view.setChapter(detail.getChapter());
-					view.setKnowledgePoint(detail.getKnowledgePoint());
-					view.setQuestion(detail.getQuestion());
-					view.setWrongCount(0);
-					view.setLastWrongTime(record.getCreateAt());
-					byQuestion.put(detail.getQuestionId(), view);
-				}
-				view.setWrongCount(view.getWrongCount() + 1);
-			}
-		}
-		// 练习错题本（阅读/单元/语法练习交卷时单独落库），与检测记录聚合结果合并
+		// 错题本只收录阅读 / 完形 / 单元练习三类交卷错题；单词、句式、语法练习的错题
+		// 统一走智能复习（按单元掌握度呈现），不再进入错题本
 		List<EnglishWrongQuestion> stored = englishWrongQuestionMapper.selectList(
 				Wrappers.<EnglishWrongQuestion>lambdaQuery()
 						.eq(EnglishWrongQuestion::getUserId, userId)
 						.eq(EnglishWrongQuestion::getEliminated, 0)
 						.orderByDesc(EnglishWrongQuestion::getLastWrongTime));
+		Map<String, EnglishWrongQuestionView> byQuestion = new LinkedHashMap<>();
 		for (EnglishWrongQuestion wrong : stored) {
-			if (!StringUtils.hasText(wrong.getQuestionId()) || byQuestion.containsKey(wrong.getQuestionId())) {
+			if (!StringUtils.hasText(wrong.getQuestionId()) || !isWrongBookModule(wrong.getModule())
+					|| byQuestion.containsKey(wrong.getQuestionId())) {
 				continue;
 			}
 			EnglishWrongQuestionView view = new EnglishWrongQuestionView();
@@ -807,7 +761,7 @@ public class EnglishStudentServiceImpl implements EnglishStudentService {
 			view.setQuestionType(wrong.getQuestionType());
 			view.setChapter(StringUtils.hasText(wrong.getChapter()) ? wrong.getChapter() : wrong.getUnit());
 			view.setKnowledgePoint(wrong.getKnowledgePoint());
-			view.setModule(normalizeWrongModule(wrong.getModule(), wrong.getQuestionId(), wrong.getKnowledgePoint()));
+			view.setModule(wrong.getModule().trim().toLowerCase());
 			view.setUnit(StringUtils.hasText(wrong.getUnit()) ? wrong.getUnit() : wrong.getChapter());
 			view.setSourceId(sourceIdOfQuestionId(wrong.getQuestionId()));
 			view.setQuestion(stripAnswer(fromJson(wrong.getQuestionJson(),
@@ -817,27 +771,22 @@ public class EnglishStudentServiceImpl implements EnglishStudentService {
 			view.setLastWrongTime(wrong.getLastWrongTime());
 			byQuestion.put(wrong.getQuestionId(), view);
 		}
-		// 检测记录聚合出来的错题没有模块字段，按题目内容键回推
-		for (EnglishWrongQuestionView view : byQuestion.values()) {
-			if (!StringUtils.hasText(view.getModule())) {
-				view.setModule(normalizeWrongModule(null, view.getQuestionId(), view.getKnowledgePoint()));
-			}
-			if (!StringUtils.hasText(view.getUnit())) {
-				view.setUnit(view.getChapter());
-			}
-			if (!StringUtils.hasText(view.getSourceId())) {
-				view.setSourceId(sourceIdOfQuestionId(view.getQuestionId()));
-			}
-		}
-		// 按「必做题型是否都答对」标注该单词 / 句式的覆盖度，供错题本按单元展示进度
-		fillWrongCoverage(userId, byQuestion.values());
-		// 必做题全部答对的知识点视为已消灭：即使旧错题记录还在，也不再出现在错题本
-		byQuestion.values().removeIf(view -> Boolean.TRUE.equals(view.getFullyMastered()));
 		List<EnglishWrongQuestionView> list = new ArrayList<>(byQuestion.values());
 		if (limit != null && limit > 0 && list.size() > limit) {
 			return new ArrayList<>(list.subList(0, limit));
 		}
 		return list;
+	}
+
+	/**
+	 * 错题本收录的练习模块：阅读理解 / 完形填空 / 单元练习。
+	 */
+	private boolean isWrongBookModule(String module) {
+		if (!StringUtils.hasText(module)) {
+			return false;
+		}
+		String value = module.trim().toLowerCase();
+		return "reading".equals(value) || "cloze".equals(value) || "unit".equals(value);
 	}
 
 	@Override
@@ -918,62 +867,6 @@ public class EnglishStudentServiceImpl implements EnglishStudentService {
 	}
 
 	/**
-	 * 错题本模块归一：优先用落库模块，其次按融合题目内容键，最后按知识点名称兜底。
-	 *
-	 * @param storedModule 落库模块（阅读 / 完形 / 语法等，可空）
-	 * @param questionId 题目内容键
-	 * @param knowledgePoint 知识点名称
-	 * @return word / sentence / grammar / other
-	 */
-	private String normalizeWrongModule(String storedModule, String questionId, String knowledgePoint) {
-		String parsed = moduleOfQuestionId(questionId);
-		if (parsed != null) {
-			return parsed;
-		}
-		if (StringUtils.hasText(storedModule)) {
-			String value = storedModule.trim().toLowerCase();
-			if (value.contains("word")) {
-				return EnglishExamAngle.MODULE_WORD;
-			}
-			if (value.contains("sentence") || value.contains("pattern")) {
-				return EnglishExamAngle.MODULE_SENTENCE;
-			}
-			if (value.contains("grammar")) {
-				return EnglishExamAngle.MODULE_GRAMMAR;
-			}
-		}
-		if (StringUtils.hasText(knowledgePoint)) {
-			String kp = knowledgePoint.trim();
-			if (kp.contains("单词") || kp.contains("词汇") || kp.contains("词义") || kp.contains("拼写")) {
-				return EnglishExamAngle.MODULE_WORD;
-			}
-			if (kp.contains("句式") || kp.contains("句子") || kp.contains("句型")) {
-				return EnglishExamAngle.MODULE_SENTENCE;
-			}
-		}
-		return "other";
-	}
-
-	/**
-	 * 按融合题目内容键（fusion:type:version:grade:term:unit:sourceId:hash）回推模块。
-	 */
-	private String moduleOfQuestionId(String questionId) {
-		if (!StringUtils.hasText(questionId) || !questionId.startsWith("fusion:")) {
-			return null;
-		}
-		if (questionId.startsWith("fusion:word:")) {
-			return EnglishExamAngle.MODULE_WORD;
-		}
-		if (questionId.startsWith("fusion:pattern")) {
-			return EnglishExamAngle.MODULE_SENTENCE;
-		}
-		if (questionId.startsWith("fusion:grammar")) {
-			return EnglishExamAngle.MODULE_GRAMMAR;
-		}
-		return null;
-	}
-
-	/**
 	 * 从融合题目内容键中取来源知识点 ID（单词 / 句式 ID），非融合题返回 null。
 	 */
 	private String sourceIdOfQuestionId(String questionId) {
@@ -983,49 +876,6 @@ public class EnglishStudentServiceImpl implements EnglishStudentService {
 		String[] parts = questionId.split(":");
 		// fusion:type:version:grade:term:unit:sourceId:hash
 		return parts.length >= 8 ? parts[6] : null;
-	}
-
-	/**
-	 * 为错题回填所属单词 / 句式的必做题覆盖度，错题本据此展示「还差哪几种题型」。
-	 */
-	private void fillWrongCoverage(String userId, java.util.Collection<EnglishWrongQuestionView> views) {
-		if (views == null || views.isEmpty()) {
-			return;
-		}
-		List<String> wordIds = new ArrayList<>();
-		List<String> sentenceIds = new ArrayList<>();
-		for (EnglishWrongQuestionView view : views) {
-			if (!StringUtils.hasText(view.getSourceId())) {
-				continue;
-			}
-			if (EnglishExamAngle.MODULE_WORD.equals(view.getModule()) && !wordIds.contains(view.getSourceId())) {
-				wordIds.add(view.getSourceId());
-			} else if (EnglishExamAngle.MODULE_SENTENCE.equals(view.getModule())
-					&& !sentenceIds.contains(view.getSourceId())) {
-				sentenceIds.add(view.getSourceId());
-			}
-		}
-		Map<String, List<String>> wordCorrect = wordIds.isEmpty() ? new HashMap<>()
-				: englishLearningRuleService.angleCorrect(userId, EnglishExamAngle.MODULE_WORD, wordIds);
-		Map<String, List<String>> sentenceCorrect = sentenceIds.isEmpty() ? new HashMap<>()
-				: englishLearningRuleService.angleCorrect(userId, EnglishExamAngle.MODULE_SENTENCE, sentenceIds);
-		for (EnglishWrongQuestionView view : views) {
-			String module = view.getModule();
-			if (!EnglishExamAngle.MODULE_WORD.equals(module) && !EnglishExamAngle.MODULE_SENTENCE.equals(module)) {
-				continue;
-			}
-			if (!StringUtils.hasText(view.getSourceId())) {
-				continue;
-			}
-			List<String> correct = EnglishExamAngle.MODULE_WORD.equals(module)
-					? wordCorrect.get(view.getSourceId())
-					: sentenceCorrect.get(view.getSourceId());
-			view.setCoverageRate(EnglishMastery.coverageRate(module, correct));
-			view.setFullyMastered(EnglishMastery.fullyMastered(module, correct));
-			List<String> remaining = EnglishMastery.remainingAngles(module, correct);
-			view.setRemainingAngles(remaining);
-			view.setRemainingCount(remaining.size());
-		}
 	}
 
 	/**

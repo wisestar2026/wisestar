@@ -51,4 +51,10 @@ public class EnglishReviewCandidateView {
 
 	/** 推荐角度中文标签 */
 	private String nextAngleLabel;
+
+	/** 加权熟悉度（0~100，按题型难度权重累计） */
+	private Integer coverageRate;
+
+	/** 是否完全掌握：必做题型全部答对过（完全掌握的不再进入复习列表） */
+	private Boolean fullyMastered;
 }

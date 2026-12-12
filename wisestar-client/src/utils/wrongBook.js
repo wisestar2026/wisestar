@@ -27,29 +27,6 @@ export function typeLabel(type) {
   return WRONG_TYPE_LABEL[type] || type || '题目';
 }
 
-/** 英语考察角度中文名（与后端 EnglishExamAngle 对齐，错题本展示「还差哪几种题型」用） */
-export const ANGLE_LABEL = {
-  'word-meaning': '看英文选中文',
-  'meaning-word': '看中文选英文',
-  'image-word': '看图识词',
-  'word-collocation': '词汇填空',
-  'word-listen': '听英文选单词',
-  'word-dictation': '词汇默写',
-  'sentence-listen-build': '听音组句',
-  'sentence-build': '连词成句',
-  'sentence-fill': '句式填空',
-  'sentence-zh-en': '看中文选英文',
-  'sentence-en-zh': '看英文选中文',
-  'sentence-listen-meaning': '听英文选中文',
-  'sentence-dictation': '句子默写',
-  'sentence-scenario': '情景对话',
-};
-
-/** 角度展示名 */
-export function angleLabel(angle) {
-  return ANGLE_LABEL[angle] || angle || '题型';
-}
-
 /** 最后错误时间格式化 */
 export function formatTime(value) {
   return value ? new Date(value).toLocaleString('zh-CN', { hour12: false }) : '-';

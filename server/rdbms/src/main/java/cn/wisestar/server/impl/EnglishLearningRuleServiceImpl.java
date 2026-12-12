@@ -246,8 +246,13 @@ public class EnglishLearningRuleServiceImpl implements EnglishLearningRuleServic
 		if (module == null || MODULE_GRAMMAR.equals(module)) {
 			collectGrammarCandidates(userId, version, grade, term, scope, now, result);
 		}
-		// 薄弱优先，其次到期，最后一般
+		// 掌握程度由差到好：覆盖度低的排前面，同覆盖度薄弱优先，最后按名称稳定排序
 		result.sort((a, b) -> {
+			int ca = a.getCoverageRate() == null ? 0 : a.getCoverageRate();
+			int cb = b.getCoverageRate() == null ? 0 : b.getCoverageRate();
+			if (ca != cb) {
+				return ca - cb;
+			}
 			int wa = Boolean.TRUE.equals(a.getWeak()) ? 0 : 1;
 			int wb = Boolean.TRUE.equals(b.getWeak()) ? 0 : 1;
 			if (wa != wb) {
@@ -490,9 +495,15 @@ public class EnglishLearningRuleServiceImpl implements EnglishLearningRuleServic
 			books.put(book.getWordId(), book);
 		}
 		Map<String, List<String>> usedAngles = loadAngleUse(userId, MODULE_WORD, wordIds);
+		Map<String, List<String>> correctAngles = angleCorrect(userId, MODULE_WORD, wordIds);
 		for (EnglishWord word : words) {
 			EnglishLearningStateView state = states.get(key(MODULE_WORD, word.getId()));
 			EnglishWordBook book = books.get(word.getId());
+			List<String> correct = correctAngles.get(word.getId());
+			// 完全掌握的不再进入复习列表
+			if (EnglishMastery.fullyMastered(MODULE_WORD, correct)) {
+				continue;
+			}
 			List<String> reasons = new ArrayList<>();
 			if (state != null && Boolean.TRUE.equals(state.getWeak())) {
 				reasons.add("weak");
@@ -503,7 +514,8 @@ public class EnglishLearningRuleServiceImpl implements EnglishLearningRuleServic
 			if (book != null && isDue(book.getNextReviewTime(), now)) {
 				reasons.add("due");
 			}
-			if (reasons.isEmpty()) {
+			// 已经学过的知识点都进入复习列表（未学过的没有单词/句式本与学习状态）
+			if (book == null && state == null) {
 				continue;
 			}
 			EnglishReviewCandidateView view = new EnglishReviewCandidateView();
@@ -521,6 +533,8 @@ public class EnglishLearningRuleServiceImpl implements EnglishLearningRuleServic
 			String next = EnglishExamAngle.nextAngle(MODULE_WORD, usedAngles.get(word.getId()));
 			view.setAngles(orderedByRecommend(angles, next));
 			view.setNextAngleLabel(EnglishExamAngle.labelOf(next));
+			view.setCoverageRate(EnglishMastery.coverageRate(MODULE_WORD, correct));
+			view.setFullyMastered(false);
 			result.add(view);
 		}
 	}
@@ -547,9 +561,15 @@ public class EnglishLearningRuleServiceImpl implements EnglishLearningRuleServic
 			books.put(book.getSentenceId(), book);
 		}
 		Map<String, List<String>> usedAngles = loadAngleUse(userId, MODULE_SENTENCE, ids);
+		Map<String, List<String>> correctAngles = angleCorrect(userId, MODULE_SENTENCE, ids);
 		for (EnglishSentence sentence : sentences) {
 			EnglishLearningStateView state = states.get(key(MODULE_SENTENCE, sentence.getId()));
 			EnglishSentenceBook book = books.get(sentence.getId());
+			List<String> correct = correctAngles.get(sentence.getId());
+			// 完全掌握的不再进入复习列表
+			if (EnglishMastery.fullyMastered(MODULE_SENTENCE, correct)) {
+				continue;
+			}
 			List<String> reasons = new ArrayList<>();
 			if (state != null && Boolean.TRUE.equals(state.getWeak())) {
 				reasons.add("weak");
@@ -560,7 +580,8 @@ public class EnglishLearningRuleServiceImpl implements EnglishLearningRuleServic
 			if (book != null && isDue(book.getNextReviewTime(), now)) {
 				reasons.add("due");
 			}
-			if (reasons.isEmpty()) {
+			// 已经学过的知识点都进入复习列表（未学过的没有单词/句式本与学习状态）
+			if (book == null && state == null) {
 				continue;
 			}
 			EnglishReviewCandidateView view = new EnglishReviewCandidateView();
@@ -578,6 +599,8 @@ public class EnglishLearningRuleServiceImpl implements EnglishLearningRuleServic
 			String next = EnglishExamAngle.nextAngle(MODULE_SENTENCE, usedAngles.get(sentence.getId()));
 			view.setAngles(orderedByRecommend(angles, next));
 			view.setNextAngleLabel(EnglishExamAngle.labelOf(next));
+			view.setCoverageRate(EnglishMastery.coverageRate(MODULE_SENTENCE, correct));
+			view.setFullyMastered(false);
 			result.add(view);
 		}
 	}
@@ -604,9 +627,15 @@ public class EnglishLearningRuleServiceImpl implements EnglishLearningRuleServic
 			books.put(book.getGrammarId(), book);
 		}
 		Map<String, List<String>> usedAngles = loadAngleUse(userId, MODULE_GRAMMAR, ids);
+		Map<String, List<String>> correctAngles = angleCorrect(userId, MODULE_GRAMMAR, ids);
 		for (EnglishGrammar grammar : grammars) {
 			EnglishLearningStateView state = states.get(key(MODULE_GRAMMAR, grammar.getId()));
 			EnglishGrammarBook book = books.get(grammar.getId());
+			List<String> correct = correctAngles.get(grammar.getId());
+			// 完全掌握的不再进入复习列表
+			if (EnglishMastery.fullyMastered(MODULE_GRAMMAR, correct)) {
+				continue;
+			}
 			List<String> reasons = new ArrayList<>();
 			if (state != null && Boolean.TRUE.equals(state.getWeak())) {
 				reasons.add("weak");
@@ -617,7 +646,8 @@ public class EnglishLearningRuleServiceImpl implements EnglishLearningRuleServic
 			if (book != null && isDue(book.getNextReviewTime(), now)) {
 				reasons.add("due");
 			}
-			if (reasons.isEmpty()) {
+			// 已经学过的知识点都进入复习列表（未学过的没有单词/句式本与学习状态）
+			if (book == null && state == null) {
 				continue;
 			}
 			EnglishReviewCandidateView view = new EnglishReviewCandidateView();
@@ -635,6 +665,8 @@ public class EnglishLearningRuleServiceImpl implements EnglishLearningRuleServic
 			String next = EnglishExamAngle.nextAngle(MODULE_GRAMMAR, usedAngles.get(grammar.getId()));
 			view.setAngles(orderedByRecommend(angles, next));
 			view.setNextAngleLabel(EnglishExamAngle.labelOf(next));
+			view.setCoverageRate(EnglishMastery.coverageRate(MODULE_GRAMMAR, correct));
+			view.setFullyMastered(false);
 			result.add(view);
 		}
 	}

@@ -61,6 +61,19 @@ function groupByUnit(list) {
   return Array.from(map.entries());
 }
 
+/** 一组知识点的平均加权熟悉度（0~100） */
+function coverageOf(list) {
+  if (!list.length) return 0;
+  return Math.round(list.reduce((sum, item) => sum + (item.coverageRate || 0), 0) / list.length);
+}
+
+/** 单元按平均掌握度由差到好排序，单元内知识点也按掌握度由差到好 */
+function sortUnits(entries) {
+  return entries
+    .map(([unit, items]) => [unit, [...items].sort((a, b) => (a.coverageRate || 0) - (b.coverageRate || 0))])
+    .sort((a, b) => coverageOf(a[1]) - coverageOf(b[1]));
+}
+
 /** 统计一组知识点的掌握分布与薄弱数量 */
 function summarize(list) {
   const counts = { familiar: 0, ordinary: 0, unfamiliar: 0 };
@@ -271,7 +284,7 @@ export default function EnglishReviewPage() {
             <span className="eng-rv-module-count">{list.length} 个 · {summarize(list).weak} 薄弱</span>
           </div>
           <div className="eng-rv-unit-grid">
-            {groupByUnit(list).map(([unit, items]) => {
+            {sortUnits(groupByUnit(list)).map(([unit, items]) => {
               const stat = summarize(items);
               return (
                 <div className="eng-rv-unit" key={unit}>
@@ -288,6 +301,7 @@ export default function EnglishReviewPage() {
                     {items.slice(0, 5).map((c) => (
                       <li className="eng-rv-item" key={`${c.module}-${c.knowledgeId}`}>
                         <span className="eng-rv-item-name" title={c.name}>{c.name}</span>
+                        <span className="eng-rv-item-cov">{c.coverageRate ?? 0}%</span>
                         {items.length > 0 && (
                           <Tag color={STATE_COLORS[c.state] || 'default'}>
                             {c.stateLabel || STATE_LABELS[c.state] || c.state}
