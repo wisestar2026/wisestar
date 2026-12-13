@@ -5,7 +5,7 @@
  *   1. 按当前版本/年级/册别/单元加载课本跟读篇章（篇章 + 逐句中英文）
  *   2. 逐句播放原音（服务端语音包合成，不使用浏览器语音合成）
  *   3. 麦克风录音跟读，录完可回放对比
- *   4. 录音自动打分（流畅度/完整度为主，音量与 MFCC + DTW 发音接近度为辅，60 分以上记为已跟读）
+ *   4. 录音自动打分（发音/流畅/完整/语速/音量五项 + 个人音色校准 + 逐词听感提示，60 分以上记为已跟读）
  *   5. 本地标记已跟读句子，纯前端练习，不上传录音
  *
  * URL: /student/english/read-aloud?unit=xxx
@@ -18,7 +18,10 @@ import { Modal, Spin, message } from 'antd';
 import useStudentStore from '../../stores/useStudentStore';
 import { getEnglishReadAloud } from '../../api/englishStudent';
 import { getEnglishAudioUrl, speakEnglish } from '../../utils/english';
-import { scoreLevel, scorePronunciation } from '../../utils/pronunciationScore';
+import {
+  getSpeakerBaseline, rememberSpeakerDistance, scoreLevel, scorePronunciation,
+} from '../../utils/pronunciationScore';
+import useUserStore from '../../stores/useUserStore';
 import './EnglishReadAloudPage.css';
 
 export default function EnglishReadAloudPage() {
@@ -28,6 +31,8 @@ export default function EnglishReadAloudPage() {
   const version = useStudentStore((s) => s.version);
   const grade = useStudentStore((s) => s.grade);
   const term = useStudentStore((s) => s.term);
+  const user = useUserStore((s) => s.user);
+  const speakerKey = user?.username || user?.name || (user?.id != null ? String(user.id) : 'local');
 
   const [passages, setPassages] = useState([]);
   const [scores, setScores] = useState({});
@@ -106,8 +111,8 @@ export default function EnglishReadAloudPage() {
     }
   };
 
-  // 录音打分：与原音做 MFCC + DTW 比对；技术性失败（拿不到原音/解码失败）仍记为已跟读，
-  // 只有分数不达标才要求重读，避免因为环境问题卡住进度
+  // 录音打分：与原音做 MFCC + DTW 比对，并结合该学员的历史音色基线；
+  // 逐词提示来自对齐路径，属于「和原音差异最大」的听感参考，不做语音识别
   const markAndScore = (key, text, blob) => {
     setScores((prev) => ({ ...prev, [key]: { status: 'scoring' } }));
     getEnglishAudioUrl(text).then(async (referenceUrl) => {
@@ -116,7 +121,10 @@ export default function EnglishReadAloudPage() {
         setPracticed((prev) => ({ ...prev, [key]: true }));
         return;
       }
-      const result = await scorePronunciation(blob, referenceUrl);
+      const result = await scorePronunciation(blob, referenceUrl, {
+        text,
+        baselineDistance: getSpeakerBaseline(speakerKey),
+      });
       if (!result.ok) {
         const reason = result.reason === 'no-speech' || result.reason === 'too-short'
           ? '没有听清，请靠近麦克风完整读完一句'
@@ -124,6 +132,10 @@ export default function EnglishReadAloudPage() {
         setScores((prev) => ({ ...prev, [key]: { status: 'fail', tips: [reason] } }));
         setPracticed((prev) => ({ ...prev, [key]: true }));
         return;
+      }
+      // 只把「读完且音量够」的录音计入个人音色基线，避免半句/静音拉偏基准
+      if (result.distance != null && result.completeness >= 55 && result.volume >= 25) {
+        rememberSpeakerDistance(speakerKey, result.distance);
       }
       setScores((prev) => ({ ...prev, [key]: { status: 'done', ...result } }));
       setPracticed((prev) => ({ ...prev, [key]: result.score >= 60 }));
@@ -225,13 +237,63 @@ export default function EnglishReadAloudPage() {
                       )}
                       {scores[key]?.status === 'done' && (
                         <div className={`eng-ra-score is-${scoreLevel(scores[key].score).key}`}>
-                          <span className="eng-ra-score-main">
-                            <b>{scores[key].score}</b> 分
-                            <em>{scoreLevel(scores[key].score).label}</em>
-                          </span>
-                          <span className="eng-ra-score-meta">
-                            完整度 {scores[key].completeness} · 流畅度 {scores[key].fluency} · 音量 {scores[key].volume} · 发音接近度 {scores[key].timbre}
-                          </span>
+                          <div className="eng-ra-score-top">
+                            <span className="eng-ra-score-main">
+                              <b>{scores[key].score}</b> 分
+                              <em>{scoreLevel(scores[key].score).label}</em>
+                            </span>
+                            <span className="eng-ra-score-pace">
+                              {scores[key].wpm} 词/分 · 用时 {scores[key].spokenSeconds}s（原音 {scores[key].referenceSeconds}s）
+                              {scores[key].pauseCount > 0 ? ` · 停顿 ${scores[key].pauseCount} 次` : ''}
+                            </span>
+                          </div>
+                          {scores[key].summary && (
+                            <div className="eng-ra-summary">{scores[key].summary}</div>
+                          )}
+                          <div className="eng-ra-dims">
+                            {[
+                              ['发音', scores[key].timbre],
+                              ['流畅', scores[key].fluency],
+                              ['完整', scores[key].completeness],
+                              ['语速', scores[key].pace],
+                              ['音量', scores[key].volume],
+                            ].map(([name, value]) => (
+                              <span className="eng-ra-dim" key={name}>
+                                <label>{name}</label>
+                                <i><u style={{ width: `${Math.max(4, value)}%` }} /></i>
+                                <b>{value}</b>
+                              </span>
+                            ))}
+                          </div>
+                          {scores[key].words?.length > 0 && (
+                            <div className="eng-ra-words">
+                              <span className="eng-ra-words-title">逐词听感（绿=贴近 · 黄=再清楚 · 红=重点 · 灰=漏读）</span>
+                              {scores[key].words.map((word) => (
+                                <span
+                                  className={`eng-ra-word is-${word.level}`}
+                                  key={`${word.index}-${word.word}`}
+                                  title={word.reason}
+                                >
+                                  {word.word}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+                          {scores[key].weakWords?.length > 0 && (
+                            <div className="eng-ra-weak">
+                              <span className="eng-ra-weak-title">建议重点跟读</span>
+                              {scores[key].weakWords.map((word) => (
+                                <span className="eng-ra-weak-item" key={`weak-${word.index}`}>
+                                  <b>{word.word}</b>{word.reason}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+                          {scores[key].personalized && (
+                            <div className="eng-ra-personal">
+                              已按你平时的音色和语速校准，带一点口音不会硬扣分。
+                            </div>
+                          )}
                           {scores[key].tips.map((tip) => <span key={tip}>{tip}</span>)}
                         </div>
                       )}
@@ -268,7 +330,7 @@ export default function EnglishReadAloudPage() {
       </div>
 
       <div className="eng-ra-tip">
-        小提示：先听原音，再跟着完整读一遍，录完自动打分（60 分以上记为已跟读）；打分主要看是否连贯读完（明显卡顿或漏读才扣分），带点口音没关系，不联网、录音不上传。
+        小提示：先听原音，再跟着完整读一遍，录完自动打分（60 分以上记为已跟读）。系统会从发音、流畅、完整、语速、音量五个方面评价，并标出和原音差异较大的词；词级提示只是听感参考，带点口音没关系，不联网、录音不上传。
         <button type="button" className="eng-ra-check-btn" onClick={runSpeechCheck}>
           语音自检
         </button>
