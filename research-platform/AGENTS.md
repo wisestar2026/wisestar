@@ -53,7 +53,7 @@ cd research-platform/server
 - `server/src/main/java/cn/wisestar/research/common`：统一响应 `R`、分页、异常、审计字段与自动填充、MyBatis-Plus 配置
 - `auth`：本地管理员、JWT、鉴权过滤器、远端账号校验
 - `plan`：班课方案实体、服务、接口、DTO
-- `lesson`：课次实体、状态流转、服务、接口、DTO（单方案最多 20 节）
+- `lesson`：课次实体、状态流转、AI 自习室章节/知识点关联、服务、接口、DTO（单方案最多 20 节）
 - `card`：知识点卡片实体、完成度计算、排序、服务、接口、DTO
 - `exam`：真题试卷与逐题录入、草稿→待审核→已归档流转、绑定方案、服务、接口、DTO
 - `analysis`：基于已归档真题的知识点/题型/重点题统计与课次匹配（只读）
@@ -72,6 +72,7 @@ cd research-platform/server
 - 角色三级：`ADMIN`（全部数据）、`SUPERVISOR`（全部数据 + 审核）、`TEACHER`（仅本人创建的数据）
 - 方案状态：`DRAFT → PENDING → APPROVED / REJECTED`；撤回 `APPROVED → DRAFT`
 - 课次状态：`DRAFT → PENDING → FINAL`，撤回/驳回回 `DRAFT`；单方案最多 20 节，超出拒绝新增；数据权限跟随所属方案（老师仅本人方案）
+- 课次关联 AI 自习室知识点：课次可多选章节下的知识点，保存时快照 `chapter/section/knowledge_point` 的 id 与名称到 `t_research_lesson_knowledge`，主站仍为唯一真源；编辑页按方案学科/年级加载远端章节（册别按 `上/上册`、`下/下册` 前缀过滤），支持直接带知识点进入远端题库组卷
 - 知识点卡片：名称、时长、学情预判、学习目标、题型清单、授课策略均非空才 `completed`；课次 `PENDING` 时禁止增删改；卡片/课次信息变更使已定稿课次回流 `DRAFT` 并记 `REOPEN`
 - 组卷选题三来源：已归档真题（`EXAM`）、远端只读题库（`REMOTE`，经 `RemoteResearchClient` 代理 `/open/research/v1/questions`）、手动临时题（`TEMP`）；远端不可用时接口返回 503，前端提示后本地组卷继续可用
 - 真题状态：`DRAFT → PENDING → ARCHIVED`，驳回回 `DRAFT` 并写 `reject_reason`；只有草稿可改题目，只有已归档进入分析库；题目 `kp_refs` 存 `[{id,name}]` JSON，只保留远端引用与展示名

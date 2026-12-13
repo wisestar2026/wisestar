@@ -88,6 +88,26 @@ CREATE TABLE IF NOT EXISTS t_research_lesson (
 );
 CREATE INDEX IF NOT EXISTS idx_research_lesson_plan ON t_research_lesson (plan_id, seq);
 
+CREATE TABLE IF NOT EXISTS t_research_lesson_knowledge (
+    id VARCHAR(32) NOT NULL,
+    lesson_id VARCHAR(32) NOT NULL,
+    chapter_id VARCHAR(64),
+    chapter_name VARCHAR(200),
+    section_id VARCHAR(64),
+    section_name VARCHAR(200),
+    knowledge_point_id VARCHAR(64),
+    knowledge_point_name VARCHAR(200),
+    subject_name VARCHAR(64),
+    sort_no INT NOT NULL DEFAULT 1,
+    create_at DATETIME,
+    create_by VARCHAR(32),
+    update_at DATETIME,
+    update_by VARCHAR(32),
+    is_deleted TINYINT NOT NULL DEFAULT 0,
+    PRIMARY KEY (id)
+);
+CREATE INDEX IF NOT EXISTS idx_research_lesson_knowledge ON t_research_lesson_knowledge (lesson_id, sort_no);
+
 CREATE TABLE IF NOT EXISTS t_research_lesson_card (
     id VARCHAR(32) NOT NULL,
     lesson_id VARCHAR(32) NOT NULL,

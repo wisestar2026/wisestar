@@ -4,6 +4,7 @@ import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 import org.springframework.http.HttpStatus;
@@ -23,6 +24,7 @@ import cn.wisestar.research.common.BizException;
 import cn.wisestar.research.common.PageResult;
 import cn.wisestar.research.flow.FlowLogService;
 import cn.wisestar.research.flow.ResearchFlowLog;
+import cn.wisestar.research.lesson.dto.LessonKnowledgeRef;
 import cn.wisestar.research.lesson.dto.LessonReorderRequest;
 import cn.wisestar.research.lesson.dto.LessonReviewRequest;
 import cn.wisestar.research.lesson.dto.LessonSaveRequest;
@@ -44,6 +46,8 @@ public class LessonService {
 	private final ResearchLessonMapper lessonMapper;
 
 	private final ResearchLessonCardMapper cardMapper;
+
+	private final ResearchLessonKnowledgeMapper knowledgeMapper;
 
 	private final PlanService planService;
 
@@ -118,6 +122,7 @@ public class LessonService {
 		apply(lesson, request);
 		lessonMapper.insert(lesson);
 		resourceService.replaceLessonRefs(lesson.getId(), request.resourceIds());
+		replaceLessonKnowledge(lesson.getId(), request.knowledgeRefs());
 		flowLogService.record(BIZ_TYPE, lesson.getId(), "CREATE", null, LessonStatus.DRAFT, user, null);
 		return toView(lesson);
 	}
@@ -130,6 +135,7 @@ public class LessonService {
 		apply(lesson, request);
 		lessonMapper.updateById(lesson);
 		resourceService.replaceLessonRefs(id, request.resourceIds());
+		replaceLessonKnowledge(id, request.knowledgeRefs());
 		flowLogService.record(BIZ_TYPE, id, "UPDATE", lesson.getStatus(), lesson.getStatus(), user, null);
 		if (wasFinal) {
 			revertToDraftIfFinal(lesson);
@@ -143,6 +149,8 @@ public class LessonService {
 		ResearchLesson lesson = requireEditable(id);
 		lessonMapper.deleteById(id);
 		resourceService.deleteLessonRefs(id);
+		knowledgeMapper.delete(Wrappers.<ResearchLessonKnowledge>lambdaQuery()
+				.eq(ResearchLessonKnowledge::getLessonId, id));
 		resequence(lesson.getPlanId());
 		flowLogService.record(BIZ_TYPE, id, "DELETE", lesson.getStatus(), null, user, null);
 	}
@@ -274,7 +282,52 @@ public class LessonService {
 				.eq(ResearchLessonCard::getLessonId, lesson.getId()));
 		long done = cardMapper.selectCount(Wrappers.<ResearchLessonCard>lambdaQuery()
 				.eq(ResearchLessonCard::getLessonId, lesson.getId()).eq(ResearchLessonCard::getCompleted, 1));
-		return LessonView.of(lesson, (int) total, (int) done, resourceService.resolveRefs(lesson.getId()));
+		List<LessonKnowledgeRef> knowledgeRefs = knowledgeMapper.selectList(Wrappers
+				.<ResearchLessonKnowledge>lambdaQuery()
+				.eq(ResearchLessonKnowledge::getLessonId, lesson.getId())
+				.orderByAsc(ResearchLessonKnowledge::getSortNo))
+				.stream()
+				.map(item -> new LessonKnowledgeRef(item.getChapterId(), item.getChapterName(), item.getSectionId(),
+						item.getSectionName(), item.getKnowledgePointId(), item.getKnowledgePointName(),
+						item.getSubjectName()))
+				.toList();
+		return LessonView.of(lesson, (int) total, (int) done, resourceService.resolveRefs(lesson.getId()),
+				knowledgeRefs);
+	}
+
+	private void replaceLessonKnowledge(String lessonId, List<LessonKnowledgeRef> refs) {
+		knowledgeMapper.delete(Wrappers.<ResearchLessonKnowledge>lambdaQuery()
+				.eq(ResearchLessonKnowledge::getLessonId, lessonId));
+		if (refs == null || refs.isEmpty()) {
+			return;
+		}
+		Set<String> seen = new HashSet<>();
+		int sort = 1;
+		for (LessonKnowledgeRef ref : refs) {
+			if (ref == null || !StringUtils.hasText(ref.knowledgePointId())
+					|| !StringUtils.hasText(ref.knowledgePointName()) || !seen.add(ref.knowledgePointId().trim())) {
+				continue;
+			}
+			ResearchLessonKnowledge item = new ResearchLessonKnowledge();
+			item.setLessonId(lessonId);
+			item.setChapterId(trimTo(ref.chapterId(), 64));
+			item.setChapterName(trimTo(ref.chapterName(), 200));
+			item.setSectionId(trimTo(ref.sectionId(), 64));
+			item.setSectionName(trimTo(ref.sectionName(), 200));
+			item.setKnowledgePointId(trimTo(ref.knowledgePointId(), 64));
+			item.setKnowledgePointName(trimTo(ref.knowledgePointName(), 200));
+			item.setSubjectName(trimTo(ref.subjectName(), 64));
+			item.setSortNo(sort++);
+			knowledgeMapper.insert(item);
+		}
+	}
+
+	private static String trimTo(String value, int max) {
+		if (!StringUtils.hasText(value)) {
+			return null;
+		}
+		String text = value.trim();
+		return text.length() <= max ? text : text.substring(0, max);
 	}
 
 }

@@ -204,6 +204,24 @@ export default function LessonListPage() {
         ),
       },
       {
+        title: 'AI 知识点',
+        width: 260,
+        render: (_, record) => {
+          const refs = record.knowledgeRefs || []
+          if (!refs.length) return <Text type="secondary">未关联</Text>
+          return (
+            <Space size={[0, 4]} wrap>
+              {refs.slice(0, 3).map((item) => (
+                <Tag key={item.knowledgePointId} color="blue">
+                  {item.knowledgePointName}
+                </Tag>
+              ))}
+              {refs.length > 3 && <Tag>+{refs.length - 3}</Tag>}
+            </Space>
+          )
+        },
+      },
+      {
         title: '状态',
         dataIndex: 'status',
         width: 100,
@@ -330,6 +348,9 @@ export default function LessonListPage() {
               <Descriptions.Item label="学科">{plan.subject}</Descriptions.Item>
               <Descriptions.Item label="年级">{plan.grade}</Descriptions.Item>
               <Descriptions.Item label="班型">{plan.classType}</Descriptions.Item>
+              <Descriptions.Item label="课次">
+                已排 {plan.lessonCount || 0} 次 / 计划 {plan.classHours || 0} 课时（单方案最多 20 节）
+              </Descriptions.Item>
             </Descriptions>
           )}
           <Table

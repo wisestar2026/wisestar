@@ -28,6 +28,7 @@ import cn.wisestar.research.remote.dto.RemoteKnowledgePointView;
 import cn.wisestar.research.remote.dto.RemotePageView;
 import cn.wisestar.research.remote.dto.RemoteQuestionView;
 import cn.wisestar.research.remote.dto.RemoteSectionView;
+import cn.wisestar.research.remote.dto.RemoteSubjectView;
 import lombok.extern.slf4j.Slf4j;
 
 /**
@@ -63,6 +64,12 @@ public class RemoteResearchClient {
 		this.baseUrl = baseUrl.endsWith("/") ? baseUrl.substring(0, baseUrl.length() - 1) : baseUrl;
 		this.token = token;
 		this.objectMapper = objectMapper;
+	}
+
+	public List<RemoteSubjectView> subjects() {
+		return cached("/knowledge/subjects", UriComponentsBuilder.newInstance(), Duration.ofMinutes(10),
+				new TypeReference<List<RemoteSubjectView>>() {
+				});
 	}
 
 	public List<RemoteChapterView> chapters(String subjectId, String grade, String term) {

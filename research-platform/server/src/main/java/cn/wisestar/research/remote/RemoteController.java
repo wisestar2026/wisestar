@@ -14,6 +14,7 @@ import cn.wisestar.research.remote.dto.RemoteKnowledgePointView;
 import cn.wisestar.research.remote.dto.RemotePageView;
 import cn.wisestar.research.remote.dto.RemoteQuestionView;
 import cn.wisestar.research.remote.dto.RemoteSectionView;
+import cn.wisestar.research.remote.dto.RemoteSubjectView;
 import lombok.RequiredArgsConstructor;
 
 /**
@@ -27,6 +28,11 @@ import lombok.RequiredArgsConstructor;
 public class RemoteController {
 
 	private final RemoteResearchClient remoteClient;
+
+	@GetMapping("/subjects")
+	public R<List<RemoteSubjectView>> subjects() {
+		return R.ok(remoteClient.subjects());
+	}
 
 	@GetMapping("/chapters")
 	public R<List<RemoteChapterView>> chapters(@RequestParam(required = false) String subjectId,

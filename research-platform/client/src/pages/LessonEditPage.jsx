@@ -33,9 +33,18 @@ import {
 } from '../api/lesson'
 import { createCard, deleteCard, fetchCards, reorderCards, updateCard } from '../api/card'
 import { fetchResources } from '../api/resource'
+import { fetchPlan } from '../api/plan'
+import { fetchRemoteChapters, fetchRemoteKnowledgePoints, fetchRemoteSubjects } from '../api/remote'
 import { useAuthStore } from '../store/auth'
 
 const { Text, Title } = Typography
+
+const termOfSemester = (semester) => {
+  const suffix = String(semester || '').split('-').pop()
+  if (suffix === '1') return '上'
+  if (suffix === '2') return '下'
+  return undefined
+}
 
 export default function LessonEditPage() {
   const { id } = useParams()
@@ -51,6 +60,15 @@ export default function LessonEditPage() {
   const [lesson, setLesson] = useState(null)
   const [cards, setCards] = useState([])
   const [resources, setResources] = useState([])
+  const [plan, setPlan] = useState(null)
+  const [remoteSubjects, setRemoteSubjects] = useState([])
+  const [chapters, setChapters] = useState([])
+  const [chapterId, setChapterId] = useState()
+  const [knowledgePoints, setKnowledgePoints] = useState([])
+  const [pickedKpIds, setPickedKpIds] = useState([])
+  const [knowledgeRefs, setKnowledgeRefs] = useState([])
+  const [knowledgeLoading, setKnowledgeLoading] = useState(false)
+  const [remoteError, setRemoteError] = useState('')
   const [loading, setLoading] = useState(false)
   const [saving, setSaving] = useState(false)
   const [cardOpen, setCardOpen] = useState(false)
@@ -65,7 +83,9 @@ export default function LessonEditPage() {
       const [detail, cardList] = await Promise.all([fetchLesson(id), fetchCards(id)])
       setLesson(detail)
       setCards(cardList)
+      setKnowledgeRefs(detail.knowledgeRefs || [])
       form.setFieldsValue({ ...detail, resourceRefs: (detail.resourceRefs || []).map((item) => item.id) })
+      fetchPlan(detail.planId).then(setPlan).catch(() => setPlan(null))
     } catch (e) {
       message.error(e.message)
     } finally {
@@ -83,8 +103,107 @@ export default function LessonEditPage() {
       .catch(() => setResources([]))
   }, [])
 
+  useEffect(() => {
+    fetchRemoteSubjects()
+      .then(setRemoteSubjects)
+      .catch(() => setRemoteError('主站暂时不可用，无法加载 AI 自习室教材章节'))
+  }, [])
+
+  const subjectId = useMemo(() => {
+    if (!plan || !remoteSubjects.length) return undefined
+    return remoteSubjects.find((item) => item.name === plan.subject)?.id
+  }, [plan, remoteSubjects])
+
+  const term = useMemo(() => termOfSemester(plan?.semester), [plan])
+
+  useEffect(() => {
+    if (!plan || !subjectId) {
+      setChapters([])
+      return undefined
+    }
+    let active = true
+    fetchRemoteChapters({ subjectId, grade: plan.grade })
+      .then((list) => {
+        if (!active) return
+        const matched = term
+          ? list.filter((item) => !item.term || item.term.startsWith(term))
+          : list
+        setChapters(matched)
+        setRemoteError('')
+      })
+      .catch(() => {
+        if (active) setRemoteError('主站暂时不可用，无法加载 AI 自习室教材章节')
+      })
+    return () => {
+      active = false
+    }
+  }, [plan, subjectId, term])
+
+  useEffect(() => {
+    if (!chapterId) {
+      setKnowledgePoints([])
+      setPickedKpIds([])
+      return undefined
+    }
+    let active = true
+    setKnowledgeLoading(true)
+    fetchRemoteKnowledgePoints({ chapterId })
+      .then((list) => {
+        if (active) setKnowledgePoints(list)
+      })
+      .catch(() => {
+        if (active) {
+          setKnowledgePoints([])
+          setRemoteError('主站暂时不可用，无法加载 AI 自习室知识点')
+        }
+      })
+      .finally(() => {
+        if (active) setKnowledgeLoading(false)
+      })
+    return () => {
+      active = false
+    }
+  }, [chapterId, plan, term])
+
   const completed = cards.filter((card) => card.completed).length
   const percent = cards.length ? Math.round((completed / cards.length) * 100) : 0
+
+  const addKnowledgeRefs = () => {
+    const chapter = chapters.find((item) => item.id === chapterId)
+    if (!chapter) return
+    const additions = knowledgePoints
+      .filter((item) => pickedKpIds.includes(item.id))
+      .map((item) => ({
+        chapterId: chapter.id,
+        chapterName: chapter.name,
+        sectionId: item.sectionId,
+        sectionName: item.sectionName,
+        knowledgePointId: item.id,
+        knowledgePointName: item.name,
+        subjectName: item.subjectName || plan?.subject,
+      }))
+    setKnowledgeRefs((prev) => {
+      const seen = new Set(prev.map((item) => item.knowledgePointId))
+      return [...prev, ...additions.filter((item) => !seen.has(item.knowledgePointId))]
+    })
+    setPickedKpIds([])
+  }
+
+  const removeKnowledgeRef = (knowledgePointId) => {
+    setKnowledgeRefs((prev) => prev.filter((item) => item.knowledgePointId !== knowledgePointId))
+  }
+
+  const composeUrl = (ref) => {
+    const query = new URLSearchParams({
+      name: ref ? `${lesson.title} · ${ref.knowledgePointName} 练习卷` : `${lesson.title} 练习卷`,
+      source: ref ? 'REMOTE' : 'EXAM',
+    })
+    if (ref) query.set('kp', ref.knowledgePointName)
+    if (plan?.subject) query.set('subject', plan.subject)
+    if (plan?.grade) query.set('grade', plan.grade)
+    if (plan?.semester) query.set('semester', plan.semester)
+    return `/papers/new?${query.toString()}`
+  }
 
   const saveInfo = async () => {
     try {
@@ -92,7 +211,7 @@ export default function LessonEditPage() {
       setSaving(true)
       const wasFinal = lesson.status === 'FINAL'
       const { resourceRefs, ...rest } = values
-      await updateLesson(id, { ...rest, resourceIds: resourceRefs })
+      await updateLesson(id, { ...rest, resourceIds: resourceRefs, knowledgeRefs })
       await load()
       message.success(wasFinal ? '已保存，定稿状态重置为草稿，请重新提交审核' : '课次信息已保存')
     } catch (e) {
@@ -276,13 +395,7 @@ export default function LessonEditPage() {
           </Title>
           <Tag color={meta.color}>{meta.label}</Tag>
           <span className="spacer" />
-          <Button
-            onClick={() =>
-              navigate(`/papers/new?name=${encodeURIComponent(`${lesson.title} 练习卷`)}`)
-            }
-          >
-            去组卷
-          </Button>
+          <Button onClick={() => navigate(composeUrl(knowledgeRefs[0]))}>去组卷</Button>
           {lesson.status === 'DRAFT' && (
             <Button
               type="primary"
@@ -355,6 +468,97 @@ export default function LessonEditPage() {
             <Input.TextArea rows={2} maxLength={4000} showCount />
           </Form.Item>
         </Form>
+      </Card>
+
+      <Card
+        variant="borderless"
+        title="AI 自习室知识点"
+        extra={
+          editable ? (
+            <Button type="primary" loading={saving} onClick={saveInfo}>
+              保存关联
+            </Button>
+          ) : (
+            <Text type="secondary">审核中不可修改</Text>
+          )
+        }
+      >
+        <Text type="secondary" style={{ fontSize: 12 }}>
+          按方案学科、年级自动匹配主站教材章节；选中知识点后可在此查看，并直接进入远端题库选题组卷。
+        </Text>
+        {remoteError && <Alert type="warning" showIcon style={{ margin: '8px 0' }} message={remoteError} />}
+        {!remoteError && plan && subjectId && chapters.length === 0 && (
+          <Alert
+            type="info"
+            showIcon
+            style={{ margin: '8px 0' }}
+            message="主站暂无该学科/年级的教材章节"
+            description="可先到 AI 自习室后台补全章节与知识点，或直接去组卷按关键词选题。"
+          />
+        )}
+        <Space wrap style={{ marginTop: 12 }}>
+          <Select
+            showSearch
+            allowClear
+            disabled={!editable}
+            placeholder="选择教材章节"
+            style={{ width: 360 }}
+            value={chapterId}
+            onChange={setChapterId}
+            optionFilterProp="label"
+            options={chapters.map((item) => ({
+              value: item.id,
+              label: `${item.name}${item.sectionCount ? `（${item.sectionCount} 小节）` : ''}`,
+            }))}
+          />
+          <Select
+            mode="multiple"
+            allowClear
+            disabled={!editable || !chapterId}
+            loading={knowledgeLoading}
+            placeholder={chapterId ? '选择本章节下的知识点' : '请先选择章节'}
+            style={{ width: 420 }}
+            value={pickedKpIds}
+            onChange={setPickedKpIds}
+            optionFilterProp="label"
+            options={knowledgePoints.map((item) => ({
+              value: item.id,
+              label: item.sectionName ? `${item.sectionName} / ${item.name}` : item.name,
+            }))}
+          />
+          <Button icon={<PlusOutlined />} disabled={!editable || !pickedKpIds.length} onClick={addKnowledgeRefs}>
+            添加关联
+          </Button>
+        </Space>
+        <Table
+          rowKey="knowledgePointId"
+          size="small"
+          style={{ marginTop: 12 }}
+          dataSource={knowledgeRefs}
+          pagination={false}
+          locale={{ emptyText: '还没有关联知识点，选择章节和知识点后点击「添加关联」' }}
+          columns={[
+            { title: '章节', dataIndex: 'chapterName', width: 220 },
+            { title: '小节', dataIndex: 'sectionName', width: 200 },
+            { title: '知识点', dataIndex: 'knowledgePointName' },
+            {
+              title: '操作',
+              width: 170,
+              render: (_, record) => (
+                <Space size={4}>
+                  <Button size="small" type="link" onClick={() => navigate(composeUrl(record))}>
+                    用此知识点组卷
+                  </Button>
+                  {editable && (
+                    <Button size="small" danger type="link" onClick={() => removeKnowledgeRef(record.knowledgePointId)}>
+                      移除
+                    </Button>
+                  )}
+                </Space>
+              ),
+            },
+          ]}
+        />
       </Card>
 
       <Card variant="borderless" title={`知识点卡片（${completed}/${cards.length} 已完成）`}>

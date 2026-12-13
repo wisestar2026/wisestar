@@ -19,6 +19,8 @@ import cn.wisestar.research.common.BizException;
 import cn.wisestar.research.common.PageResult;
 import cn.wisestar.research.flow.FlowLogService;
 import cn.wisestar.research.flow.ResearchFlowLog;
+import cn.wisestar.research.lesson.ResearchLesson;
+import cn.wisestar.research.lesson.ResearchLessonMapper;
 import cn.wisestar.research.plan.dto.PlanReviewRequest;
 import cn.wisestar.research.plan.dto.PlanSaveRequest;
 import cn.wisestar.research.plan.dto.PlanView;
@@ -31,6 +33,8 @@ public class PlanService {
 	private static final String BIZ_TYPE = "PLAN";
 
 	private final ResearchPlanMapper planMapper;
+
+	private final ResearchLessonMapper lessonMapper;
 
 	private final FlowLogService flowLogService;
 
@@ -51,13 +55,14 @@ public class PlanService {
 				.orderByDesc(ResearchPlan::getUpdateAt);
 		Page<ResearchPlan> page = planMapper.selectPage(new Page<>(current, pageSize), wrapper);
 		return new PageResult<>(page.getTotal(),
-				page.getRecords().stream().map(p -> PlanView.of(p, p.getOwnerName())).toList(), page.getCurrent(),
+				page.getRecords().stream().map(p -> PlanView.of(p, p.getOwnerName(), lessonCount(p.getId()))).toList(),
+				page.getCurrent(),
 				page.getSize());
 	}
 
 	public PlanView detail(String id) {
 		ResearchPlan plan = requireAccessible(id);
-		return PlanView.of(plan, plan.getOwnerName());
+		return PlanView.of(plan, plan.getOwnerName(), lessonCount(id));
 	}
 
 	public ResearchPlan requireAccessible(String id) {
@@ -191,6 +196,11 @@ public class PlanService {
 	public java.util.List<ResearchFlowLog> logs(String id) {
 		requireAccessible(id);
 		return flowLogService.list(BIZ_TYPE, id);
+	}
+
+	private int lessonCount(String planId) {
+		return Math.toIntExact(lessonMapper.selectCount(Wrappers.<ResearchLesson>lambdaQuery()
+				.eq(ResearchLesson::getPlanId, planId)));
 	}
 
 	private void requireEditable(ResearchPlan plan) {

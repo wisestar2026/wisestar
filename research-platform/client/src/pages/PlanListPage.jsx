@@ -194,6 +194,11 @@ export default function PlanListPage() {
           </Space>
         ),
       },
+      {
+        title: '课次 / 课时',
+        width: 140,
+        render: (_, record) => `${record.lessonCount || 0} 次 / ${record.classHours || 0} 课时`,
+      },
       { title: '学期', dataIndex: 'semester', width: 190, render: semesterLabel },
       { title: '创建人', dataIndex: 'ownerName', width: 100 },
       {

@@ -145,7 +145,7 @@ export default function PaperEditPage() {
             : defaultGrade
           : defaultGrade,
       ...(bankQuery.mode === 'kp'
-        ? { [remote ? 'knowledgePoint' : 'kp']: bankQuery.kp || undefined }
+        ? { kp: bankQuery.kp || undefined }
         : {
             type: bankFilters.type || undefined,
             difficulty: bankFilters.difficulty || undefined,
@@ -171,7 +171,8 @@ export default function PaperEditPage() {
   }, [bankOpen, bankQuery, bankFilters, paper, paperForm, message])
 
   const openBank = () => {
-    setBankQuery({ current: 1, pageSize: 10, source: 'EXAM', mode: 'kp', kp: searchParams.get('kp') || '' })
+    const source = searchParams.get('source') === 'REMOTE' ? 'REMOTE' : 'EXAM'
+    setBankQuery({ current: 1, pageSize: 10, source, mode: 'kp', kp: searchParams.get('kp') || '' })
     setBankFilters({})
     setSelectedKeys([])
     setSelectedMap({})
