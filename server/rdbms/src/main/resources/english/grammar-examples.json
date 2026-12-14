@@ -3592,6 +3592,3162 @@
         }
       ],
       "exercises": "[{\"type\": \"choice\", \"q\": \"下列哪一句表示“令人惊叹的是……尽管……还是进行了物理和化学方面的研究”？\", \"options\": [\"It was amazing that ... did research in physics and chemistry even though ...\", \"It was great of ... to develop a new kind of rice and help reduce hunger.\", \"It was difficult for ... to do that kind of work back in those days.\", \"It’s really very nice of ... to support and encourage ...\"], \"answer\": \"It was amazing that ... did research in physics and chemistry even though ...\", \"explanation\": \"课本原句：It was amazing that ... did research in physics and chemistry even though ...\"}, {\"type\": \"build\", \"q\": \"连词成句： . / . / . / . / . / . / and / physics / chemistry / in / It / though / even / research / amazing / was / that / did\", \"answer\": \"It was amazing that ... did research in physics and chemistry even though ...\", \"explanation\": \"按正确语序连成句子。\"}, {\"type\": \"choice\", \"q\": \"下列哪一句表示“在那个年代，……做那种工作很困难”？\", \"options\": [\"It was great of ... to develop a new kind of rice and help reduce hunger.\", \"It was amazing that ... did research in physics and chemistry even though ...\", \"It’s really very nice of ... to support and encourage ...\", \"It was difficult for ... to do that kind of work back in those days.\"], \"answer\": \"It was difficult for ... to do that kind of work back in those days.\", \"explanation\": \"课本原句：It was difficult for ... to do that kind of work back in those days.\"}]"
+    },
+    {
+      "id": "erjgr8a0103",
+      "mode": "replace",
+      "examples": [
+        {
+          "en": "We had nothing but a little time.",
+          "zh": "我们只有一点时间。"
+        },
+        {
+          "en": "He fought against the illness bravely.",
+          "zh": "他勇敢地与疾病作斗争。"
+        },
+        {
+          "en": "Thousands of people visit the museum every year.",
+          "zh": "每年有成千上万的人参观博物馆。"
+        },
+        {
+          "en": "We get together during the holiday.",
+          "zh": "我们在假期里相聚。"
+        },
+        {
+          "en": "The children played in the sun.",
+          "zh": "孩子们在阳光下玩耍。"
+        },
+        {
+          "en": "She turned around and saw a deer.",
+          "zh": "她转过身，看见一只鹿。"
+        },
+        {
+          "en": "I am looking for my passport.",
+          "zh": "我在找我的护照。"
+        },
+        {
+          "en": "The photo reminds me of my holiday.",
+          "zh": "这张照片使我想起我的假期。"
+        }
+      ],
+      "samples": [
+        {
+          "en": "We had nothing but a little time.",
+          "zh": "我们只有一点时间。",
+          "note": "nothing but + 名词"
+        },
+        {
+          "en": "They fought against the Nazis in the war.",
+          "zh": "他们在战争中与纳粹作战。",
+          "note": "fight against + 名词/代词"
+        },
+        {
+          "en": "Thousands of people get together in the square.",
+          "zh": "成千上万的人在广场相聚。",
+          "note": "thousands of + 复数名词；get together"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "q": "We had ______ a little time.（我们只有一点时间。）",
+          "options": [
+            "nothing but",
+            "something but",
+            "anything but",
+            "everything but"
+          ],
+          "answer": "nothing but",
+          "explanation": "nothing but 表示“只有”，后接名词。"
+        },
+        {
+          "type": "choice",
+          "q": "Thousands ______ people visit the museum every year.",
+          "options": [
+            "of",
+            "for",
+            "with",
+            "in"
+          ],
+          "answer": "of",
+          "explanation": "thousands of + 可数名词复数，表示“数以千计的”。"
+        },
+        {
+          "type": "choice",
+          "q": "I am looking ______ my passport.（我在找我的护照。）",
+          "options": [
+            "for",
+            "after",
+            "at",
+            "up"
+          ],
+          "answer": "for",
+          "explanation": "look for 表示“寻找”，强调寻找的过程。"
+        },
+        {
+          "type": "choice",
+          "q": "The old photo reminds me ______ my holiday.",
+          "options": [
+            "of",
+            "with",
+            "for",
+            "about"
+          ],
+          "answer": "of",
+          "explanation": "remind sb of sth 表示“使某人想起某事”。"
+        }
+      ]
+    },
+    {
+      "id": "erjgr7a0004",
+      "mode": "replace",
+      "examples": [
+        {
+          "en": "Nice to meet you.",
+          "zh": "很高兴见到你。",
+          "note": "nice to meet you：很高兴见到你"
+        },
+        {
+          "en": "See you tomorrow.",
+          "zh": "明天见。",
+          "note": "see you：再见"
+        },
+        {
+          "en": "How are you today?",
+          "zh": "你今天好吗？",
+          "note": "how are you：你好吗"
+        },
+        {
+          "en": "Good morning, everyone.",
+          "zh": "早上好，大家。",
+          "note": "good morning：早上好"
+        },
+        {
+          "en": "Thank you for your help.",
+          "zh": "谢谢你的帮助。",
+          "note": "thank you：谢谢你"
+        }
+      ],
+      "textbook": [
+        {
+          "en": "Good morning.",
+          "zh": "早上好。",
+          "source": "人教版七年级上册 Starter Unit 1 Hello!"
+        },
+        {
+          "en": "How are you?",
+          "zh": "你好吗？",
+          "source": "人教版七年级上册 Starter Unit 1 Hello!"
+        },
+        {
+          "en": "I'm fine, thank you.",
+          "zh": "我很好，谢谢你。",
+          "source": "人教版七年级上册 Starter Unit 1 Hello!"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "q": "______, everyone.（早上好，大家。）",
+          "options": [
+            "good morning",
+            "nice to meet you",
+            "thank you",
+            "how are you"
+          ],
+          "answer": "good morning",
+          "explanation": "good morning 意为“早上好”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "______.（很高兴见到你。）",
+          "options": [
+            "good morning",
+            "thank you",
+            "how are you",
+            "nice to meet you"
+          ],
+          "answer": "nice to meet you",
+          "explanation": "nice to meet you 意为“很高兴见到你”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "______ for your help.（谢谢你的帮助。）",
+          "options": [
+            "nice to meet you",
+            "how are you",
+            "thank you",
+            "good morning"
+          ],
+          "answer": "thank you",
+          "explanation": "thank you 意为“谢谢你”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "______ today?（你今天好吗？）",
+          "options": [
+            "thank you",
+            "how are you",
+            "good morning",
+            "nice to meet you"
+          ],
+          "answer": "how are you",
+          "explanation": "how are you 意为“你好吗”，是本单元的固定搭配。"
+        }
+      ]
+    },
+    {
+      "id": "erjgr7a0005",
+      "mode": "replace",
+      "examples": [
+        {
+          "en": "You're welcome.",
+          "zh": "别客气。",
+          "note": "you're welcome：别客气；不用谢"
+        },
+        {
+          "en": "Come on! We are late.",
+          "zh": "快点！我们迟到了。",
+          "note": "come on：快点；加油"
+        },
+        {
+          "en": "What colour is your cap?",
+          "zh": "你的帽子是什么颜色？",
+          "note": "what colour：什么颜色"
+        },
+        {
+          "en": "Please keep your room tidy.",
+          "zh": "请保持你的房间整洁。",
+          "note": "keep tidy：保持整洁"
+        },
+        {
+          "en": "The ball is under the desk.",
+          "zh": "球在书桌下面。",
+          "note": "under the desk：在书桌下面"
+        }
+      ],
+      "textbook": [
+        {
+          "en": "What do you have in your schoolbag?",
+          "zh": "你书包里有什么？",
+          "source": "人教版七年级上册 Starter Unit 2 Keep Tidy!"
+        },
+        {
+          "en": "What colour is the cap?",
+          "zh": "这顶帽子是什么颜色？",
+          "source": "人教版七年级上册 Starter Unit 2 Keep Tidy!"
+        },
+        {
+          "en": "What colour are the rulers?",
+          "zh": "这些尺子是什么颜色？",
+          "source": "人教版七年级上册 Starter Unit 2 Keep Tidy!"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "q": "______.（别客气。）",
+          "options": [
+            "you're welcome",
+            "keep tidy",
+            "in your schoolbag",
+            "under the desk"
+          ],
+          "answer": "you're welcome",
+          "explanation": "you're welcome 意为“别客气；不用谢”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "The books are ______.（书在你的书包里。）",
+          "options": [
+            "you're welcome",
+            "keep tidy",
+            "under the desk",
+            "in your schoolbag"
+          ],
+          "answer": "in your schoolbag",
+          "explanation": "in your schoolbag 意为“在你的书包里”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "The ball is ______.（球在书桌下面。）",
+          "options": [
+            "keep tidy",
+            "in your schoolbag",
+            "under the desk",
+            "you're welcome"
+          ],
+          "answer": "under the desk",
+          "explanation": "under the desk 意为“在书桌下面”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "______ is your cap?（你的帽子是什么颜色？）",
+          "options": [
+            "in your schoolbag",
+            "what colour",
+            "you're welcome",
+            "keep tidy"
+          ],
+          "answer": "what colour",
+          "explanation": "what colour 意为“什么颜色”，是本单元的固定搭配。"
+        }
+      ]
+    },
+    {
+      "id": "erjgr7a0006",
+      "mode": "replace",
+      "examples": [
+        {
+          "en": "Welcome to our school.",
+          "zh": "欢迎来到我们学校。",
+          "note": "welcome to：欢迎来到"
+        },
+        {
+          "en": "How many rabbits do you have?",
+          "zh": "你有多少只兔子？",
+          "note": "how many：多少（用于可数名词）"
+        },
+        {
+          "en": "Look at the blackboard, please.",
+          "zh": "请看黑板。",
+          "note": "look at：看；瞧"
+        },
+        {
+          "en": "These students come from China.",
+          "zh": "这些学生来自中国。",
+          "note": "come from：来自"
+        },
+        {
+          "en": "There are many animals in the yard.",
+          "zh": "院子里有许多动物。",
+          "note": "in the yard：在院子里"
+        }
+      ],
+      "textbook": [
+        {
+          "en": "What's this?",
+          "zh": "这是什么？",
+          "source": "人教版七年级上册 Starter Unit 3 Welcome!"
+        },
+        {
+          "en": "What's that?",
+          "zh": "那是什么？",
+          "source": "人教版七年级上册 Starter Unit 3 Welcome!"
+        },
+        {
+          "en": "What are these?",
+          "zh": "这些是什么？",
+          "source": "人教版七年级上册 Starter Unit 3 Welcome!"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "q": "______ the blackboard, please.（请看黑板。）",
+          "options": [
+            "look at",
+            "how many",
+            "come from",
+            "welcome to"
+          ],
+          "answer": "look at",
+          "explanation": "look at 意为“看；瞧”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "______ rabbits do you have?（你有多少只兔子？）",
+          "options": [
+            "look at",
+            "come from",
+            "welcome to",
+            "how many"
+          ],
+          "answer": "how many",
+          "explanation": "how many 意为“多少（用于可数名词）”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "These students ______ China.（这些学生来自中国。）",
+          "options": [
+            "how many",
+            "welcome to",
+            "come from",
+            "look at"
+          ],
+          "answer": "come from",
+          "explanation": "come from 意为“来自”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "______ our school.（欢迎来到我们学校。）",
+          "options": [
+            "come from",
+            "welcome to",
+            "look at",
+            "how many"
+          ],
+          "answer": "welcome to",
+          "explanation": "welcome to 意为“欢迎来到”，是本单元的固定搭配。"
+        }
+      ]
+    },
+    {
+      "id": "erjgr7a0403",
+      "mode": "replace",
+      "examples": [
+        {
+          "en": "Yes, I am.",
+          "zh": "是的，我是。"
+        },
+        {
+          "en": "Are you Peter?",
+          "zh": "你是彼得吗？"
+        },
+        {
+          "en": "Who's your class teacher?",
+          "zh": "你的班主任是谁？",
+          "note": "class teacher：班主任"
+        },
+        {
+          "en": "Are Meimei and Peter in the same class?",
+          "zh": "梅梅和彼得在同一个班吗？"
+        }
+      ],
+      "textbook": [
+        {
+          "en": "Who's your class teacher?",
+          "zh": "你的班主任是谁？",
+          "source": "人教版七年级上册 Unit 1 You and Me"
+        },
+        {
+          "en": "Are you Peter?",
+          "zh": "你是彼得吗？",
+          "source": "人教版七年级上册 Unit 1 You and Me"
+        },
+        {
+          "en": "Yes, I am.",
+          "zh": "是的，我是。",
+          "source": "人教版七年级上册 Unit 1 You and Me"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "q": "Who's your ______?（你的班主任是谁？）",
+          "options": [
+            "class teacher",
+            "hot pot",
+            "full name",
+            "last name"
+          ],
+          "answer": "class teacher",
+          "explanation": "class teacher 意为“班主任”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“火锅”？",
+          "options": [
+            "class teacher",
+            "full name",
+            "last name",
+            "hot pot"
+          ],
+          "answer": "hot pot",
+          "explanation": "hot pot 意为“火锅”。"
+        },
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“全名”？",
+          "options": [
+            "hot pot",
+            "last name",
+            "full name",
+            "class teacher"
+          ],
+          "answer": "full name",
+          "explanation": "full name 意为“全名”。"
+        },
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“姓氏”？",
+          "options": [
+            "full name",
+            "last name",
+            "class teacher",
+            "hot pot"
+          ],
+          "answer": "last name",
+          "explanation": "last name 意为“姓氏”。"
+        }
+      ]
+    },
+    {
+      "id": "erjgr7a0503",
+      "mode": "replace",
+      "examples": [
+        {
+          "en": "Yes, we play every day.",
+          "zh": "是的，我们每天都打。",
+          "note": "every day：每天"
+        },
+        {
+          "en": "She always reads with me at night.",
+          "zh": "她总是在晚上陪我读书。",
+          "note": "at night：在夜晚"
+        },
+        {
+          "en": "They have some nice ping-pong bats.",
+          "zh": "他们有一些很不错的乒乓球拍。",
+          "note": "ping-pong bat：乒乓球拍"
+        },
+        {
+          "en": "Does your father spend a lot of time reading?",
+          "zh": "你父亲花很多时间读书吗？",
+          "note": "a lot：很"
+        },
+        {
+          "en": "Teng Fei and his grandpa play ping-pong every week.",
+          "zh": "腾飞和爷爷每周都打乒乓球。",
+          "note": "play ping-pong：打乒乓球"
+        }
+      ],
+      "textbook": [
+        {
+          "en": "Does your father spend a lot of time reading?",
+          "zh": "你父亲花很多时间读书吗？",
+          "source": "人教版七年级上册 Unit 2 We're Family!"
+        },
+        {
+          "en": "She always reads with me at night.",
+          "zh": "她总是在晚上陪我读书。",
+          "source": "人教版七年级上册 Unit 2 We're Family!"
+        },
+        {
+          "en": "Yes, we play every day.",
+          "zh": "是的，我们每天都打。",
+          "source": "人教版七年级上册 Unit 2 We're Family!"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "q": "Does your father spend ______ of time reading?（你父亲花很多时间读书吗？）",
+          "options": [
+            "a lot",
+            "at night",
+            "every day",
+            "ping-pong bat"
+          ],
+          "answer": "a lot",
+          "explanation": "a lot 意为“很”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "She always reads with me ______.（她总是在晚上陪我读书。）",
+          "options": [
+            "a lot",
+            "every day",
+            "ping-pong bat",
+            "at night"
+          ],
+          "answer": "at night",
+          "explanation": "at night 意为“在夜晚”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "Yes, we play ______.（是的，我们每天都打。）",
+          "options": [
+            "at night",
+            "ping-pong bat",
+            "every day",
+            "a lot"
+          ],
+          "answer": "every day",
+          "explanation": "every day 意为“每天”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "They have some nice ______s.（他们有一些很不错的乒乓球拍。）",
+          "options": [
+            "every day",
+            "ping-pong bat",
+            "a lot",
+            "at night"
+          ],
+          "answer": "ping-pong bat",
+          "explanation": "ping-pong bat 意为“乒乓球拍”，是本单元的固定搭配。"
+        }
+      ]
+    },
+    {
+      "id": "erjgr7a0603",
+      "mode": "replace",
+      "examples": [
+        {
+          "en": "The dining hall is across from the sports field.",
+          "zh": "食堂在运动场对面。",
+          "note": "dining hall：餐厅"
+        },
+        {
+          "en": "There are some trees in front of the sports field.",
+          "zh": "运动场前面有一些树。",
+          "note": "sports field：运动场"
+        },
+        {
+          "en": "There is a teachers' building across from the school hall.",
+          "zh": "学校礼堂对面有一栋教师楼。",
+          "note": "across from：在对面"
+        }
+      ],
+      "textbook": [
+        {
+          "en": "There is a teachers' building across from the school hall.",
+          "zh": "学校礼堂对面有一栋教师楼。",
+          "source": "人教版七年级上册 Unit 3 My School"
+        },
+        {
+          "en": "The dining hall is across from the sports field.",
+          "zh": "食堂在运动场对面。",
+          "source": "人教版七年级上册 Unit 3 My School"
+        },
+        {
+          "en": "There are some trees in front of the sports field.",
+          "zh": "运动场前面有一些树。",
+          "source": "人教版七年级上册 Unit 3 My School"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "q": "There is a teachers' building ______ the school hall.（学校礼堂对面有一栋教师楼。）",
+          "options": [
+            "across from",
+            "dining hall",
+            "sports field",
+            "in front of"
+          ],
+          "answer": "across from",
+          "explanation": "across from 意为“在对面”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "The ______ is across from the sports field.（食堂在运动场对面。）",
+          "options": [
+            "across from",
+            "sports field",
+            "in front of",
+            "dining hall"
+          ],
+          "answer": "dining hall",
+          "explanation": "dining hall 意为“餐厅”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "There are some trees in front of the ______.（运动场前面有一些树。）",
+          "options": [
+            "dining hall",
+            "in front of",
+            "sports field",
+            "across from"
+          ],
+          "answer": "sports field",
+          "explanation": "sports field 意为“运动场”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "There are some trees ______ the sports field.（运动场前面有一些树。）",
+          "options": [
+            "sports field",
+            "in front of",
+            "across from",
+            "dining hall"
+          ],
+          "answer": "in front of",
+          "explanation": "in front of 意为“在……前面”，是本单元的固定搭配。"
+        }
+      ]
+    },
+    {
+      "id": "erjgr7a0702",
+      "mode": "replace",
+      "examples": [
+        {
+          "en": "What's your next class?",
+          "zh": "你的下一节课是什么？"
+        },
+        {
+          "en": "It's my favourite subject.",
+          "zh": "那是我最喜欢的科目。"
+        },
+        {
+          "en": "Because I'm good with numbers.",
+          "zh": "因为我擅长数字。",
+          "note": "good with：善于应付……的"
+        },
+        {
+          "en": "I want to be a singer in the future.",
+          "zh": "我将来想成为一名歌手。",
+          "note": "in the future：将来"
+        }
+      ],
+      "textbook": [
+        {
+          "en": "Because I'm good with numbers.",
+          "zh": "因为我擅长数字。",
+          "source": "人教版七年级上册 Unit 4 My Favourite Subject"
+        },
+        {
+          "en": "I want to be a singer in the future.",
+          "zh": "我将来想成为一名歌手。",
+          "source": "人教版七年级上册 Unit 4 My Favourite Subject"
+        },
+        {
+          "en": "What's your next class?",
+          "zh": "你的下一节课是什么？",
+          "source": "人教版七年级上册 Unit 4 My Favourite Subject"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "q": "Because I'm ______ numbers.（因为我擅长数字。）",
+          "options": [
+            "good with",
+            "in the future",
+            "good at",
+            "in class"
+          ],
+          "answer": "good with",
+          "explanation": "good with 意为“善于应付……的”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "I want to be a singer ______.（我将来想成为一名歌手。）",
+          "options": [
+            "good with",
+            "good at",
+            "in class",
+            "in the future"
+          ],
+          "answer": "in the future",
+          "explanation": "in the future 意为“将来”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“擅长”？",
+          "options": [
+            "in the future",
+            "in class",
+            "good at",
+            "good with"
+          ],
+          "answer": "good at",
+          "explanation": "good at 意为“擅长”。"
+        },
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“在课堂上”？",
+          "options": [
+            "good at",
+            "in class",
+            "good with",
+            "in the future"
+          ],
+          "answer": "in class",
+          "explanation": "in class 意为“在课堂上”。"
+        }
+      ]
+    },
+    {
+      "id": "erjgr7a0802",
+      "mode": "replace",
+      "examples": [
+        {
+          "en": "I'm interested in nature.",
+          "zh": "我对自然感兴趣。",
+          "note": "interested in：对……感兴趣"
+        },
+        {
+          "en": "I often act out stories with my brother at home.",
+          "zh": "我经常和弟弟在家表演故事。",
+          "note": "act out：表演"
+        },
+        {
+          "en": "Emma can sing well, but she can't play any musical instruments.",
+          "zh": "艾玛唱歌很好，但她不会演奏任何乐器。",
+          "note": "musical instrument：乐器"
+        }
+      ],
+      "textbook": [
+        {
+          "en": "I often act out stories with my brother at home.",
+          "zh": "我经常和弟弟在家表演故事。",
+          "source": "人教版七年级上册 Unit 5 Fun Clubs"
+        },
+        {
+          "en": "I often act out stories with my brother at home.",
+          "zh": "我经常和弟弟在家表演故事。",
+          "source": "人教版七年级上册 Unit 5 Fun Clubs"
+        },
+        {
+          "en": "I'm interested in nature.",
+          "zh": "我对自然感兴趣。",
+          "source": "人教版七年级上册 Unit 5 Fun Clubs"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "q": "I often ______ stories with my brother at home.（我经常和弟弟在家表演故事。）",
+          "options": [
+            "act out",
+            "at home",
+            "interested in",
+            "musical instrument"
+          ],
+          "answer": "act out",
+          "explanation": "act out 意为“表演”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "I often act out stories with my brother ______.（我经常和弟弟在家表演故事。）",
+          "options": [
+            "act out",
+            "interested in",
+            "musical instrument",
+            "at home"
+          ],
+          "answer": "at home",
+          "explanation": "at home 意为“在家里”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "I'm ______ nature.（我对自然感兴趣。）",
+          "options": [
+            "at home",
+            "musical instrument",
+            "interested in",
+            "act out"
+          ],
+          "answer": "interested in",
+          "explanation": "interested in 意为“对……感兴趣”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "Emma can sing well, but she can't play any ______s.（艾玛唱歌很好，但她不会演奏任何乐器。）",
+          "options": [
+            "interested in",
+            "musical instrument",
+            "act out",
+            "at home"
+          ],
+          "answer": "musical instrument",
+          "explanation": "musical instrument 意为“乐器”，是本单元的固定搭配。"
+        }
+      ]
+    },
+    {
+      "id": "erjgr7a0903",
+      "mode": "replace",
+      "examples": [
+        {
+          "en": "I usually get up at 6:30 a.m.",
+          "zh": "我通常在早上六点半起床。"
+        },
+        {
+          "en": "What time do you usually get up?",
+          "zh": "你通常几点起床？",
+          "note": "get up：起床"
+        },
+        {
+          "en": "He usually goes to bed at 9:30 p.m.",
+          "zh": "他通常晚上九点半睡觉。"
+        },
+        {
+          "en": "What time does Tom usually go to bed?",
+          "zh": "汤姆通常几点睡觉？",
+          "note": "go to bed：上床睡觉"
+        }
+      ],
+      "textbook": [
+        {
+          "en": "What time do you usually get up?",
+          "zh": "你通常几点起床？",
+          "source": "人教版七年级上册 Unit 6 A Day in the Life"
+        },
+        {
+          "en": "What time does Tom usually go to bed?",
+          "zh": "汤姆通常几点睡觉？",
+          "source": "人教版七年级上册 Unit 6 A Day in the Life"
+        },
+        {
+          "en": "I usually get up at 6:30 a.m.",
+          "zh": "我通常在早上六点半起床。",
+          "source": "人教版七年级上册 Unit 6 A Day in the Life"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "q": "What time do you usually ______?（你通常几点起床？）",
+          "options": [
+            "get up",
+            "go to bed",
+            "on duty",
+            "ice hockey"
+          ],
+          "answer": "get up",
+          "explanation": "get up 意为“起床”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "What time does Tom usually ______?（汤姆通常几点睡觉？）",
+          "options": [
+            "get up",
+            "on duty",
+            "ice hockey",
+            "go to bed"
+          ],
+          "answer": "go to bed",
+          "explanation": "go to bed 意为“上床睡觉”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“值班”？",
+          "options": [
+            "go to bed",
+            "ice hockey",
+            "on duty",
+            "get up"
+          ],
+          "answer": "on duty",
+          "explanation": "on duty 意为“值班”。"
+        },
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“冰球运动”？",
+          "options": [
+            "on duty",
+            "ice hockey",
+            "get up",
+            "go to bed"
+          ],
+          "answer": "ice hockey",
+          "explanation": "ice hockey 意为“冰球运动”。"
+        }
+      ]
+    },
+    {
+      "id": "erjgr7a1003",
+      "mode": "replace",
+      "examples": [
+        {
+          "en": "It's on 2nd August.",
+          "zh": "是八月二日。"
+        },
+        {
+          "en": "When is your birthday?",
+          "zh": "你的生日是什么时候？"
+        },
+        {
+          "en": "I make a wish and blow out the candles.",
+          "zh": "我许愿并吹灭蜡烛。",
+          "note": "blow out：吹灭"
+        }
+      ],
+      "textbook": [
+        {
+          "en": "I make a wish and blow out the candles.",
+          "zh": "我许愿并吹灭蜡烛。",
+          "source": "人教版七年级上册 Unit 7 Happy Birthday!"
+        },
+        {
+          "en": "I make a wish and blow out the candles.",
+          "zh": "我许愿并吹灭蜡烛。",
+          "source": "人教版七年级上册 Unit 7 Happy Birthday!"
+        },
+        {
+          "en": "When is your birthday?",
+          "zh": "你的生日是什么时候？",
+          "source": "人教版七年级上册 Unit 7 Happy Birthday!"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "q": "I make a wish and ______ the candles.（我许愿并吹灭蜡烛。）",
+          "options": [
+            "blow out",
+            "make a wish",
+            "next time",
+            "for example"
+          ],
+          "answer": "blow out",
+          "explanation": "blow out 意为“吹灭”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "I ______ and blow out the candles.（我许愿并吹灭蜡烛。）",
+          "options": [
+            "blow out",
+            "next time",
+            "for example",
+            "make a wish"
+          ],
+          "answer": "make a wish",
+          "explanation": "make a wish 意为“许愿”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“下次”？",
+          "options": [
+            "make a wish",
+            "for example",
+            "next time",
+            "blow out"
+          ],
+          "answer": "next time",
+          "explanation": "next time 意为“下次”。"
+        },
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“例如”？",
+          "options": [
+            "next time",
+            "for example",
+            "blow out",
+            "make a wish"
+          ],
+          "answer": "for example",
+          "explanation": "for example 意为“例如”。"
+        }
+      ]
+    },
+    {
+      "id": "erjgr7b0104",
+      "mode": "replace",
+      "examples": [
+        {
+          "en": "We should help one another.",
+          "zh": "我们应该互相帮助。",
+          "note": "one another：互相"
+        },
+        {
+          "en": "Don't cut down too many trees.",
+          "zh": "不要砍伐太多树木。",
+          "note": "cut down：砍伐；减少"
+        },
+        {
+          "en": "We should take care of animals.",
+          "zh": "我们应该照顾动物。",
+          "note": "take care of：照顾；处理"
+        },
+        {
+          "en": "Many wild animals are in danger.",
+          "zh": "许多野生动物处于危险之中。",
+          "note": "in danger：处于危险之中"
+        },
+        {
+          "en": "She looks after her little brother.",
+          "zh": "她照顾她的弟弟。",
+          "note": "look after：照顾"
+        }
+      ],
+      "textbook": [
+        {
+          "en": "What's your favourite animal?",
+          "zh": "你最喜欢的动物是什么？",
+          "source": "人教版七年级下册 Unit 1 Animal Friends"
+        },
+        {
+          "en": "The penguin is my favourite animal.",
+          "zh": "企鹅是我最喜欢的动物。",
+          "source": "人教版七年级下册 Unit 1 Animal Friends"
+        },
+        {
+          "en": "What's your favourite animal, Fu Xing?",
+          "zh": "福星，你最喜欢的动物是什么？",
+          "source": "人教版七年级下册 Unit 1 Animal Friends"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "q": "We should ______ animals.（我们应该照顾动物。）",
+          "options": [
+            "take care of",
+            "look after",
+            "pick up",
+            "cut down"
+          ],
+          "answer": "take care of",
+          "explanation": "take care of 意为“照顾；处理”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "Please ______ the book on the floor.（请把地板上的书捡起来。）",
+          "options": [
+            "take care of",
+            "look after",
+            "cut down",
+            "pick up"
+          ],
+          "answer": "pick up",
+          "explanation": "pick up 意为“拿起；举起；接载”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "Don't ______ too many trees.（不要砍伐太多树木。）",
+          "options": [
+            "look after",
+            "pick up",
+            "cut down",
+            "take care of"
+          ],
+          "answer": "cut down",
+          "explanation": "cut down 意为“砍伐；减少”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "Many wild animals are ______.（许多野生动物处于危险之中。）",
+          "options": [
+            "pick up",
+            "in danger",
+            "take care of",
+            "look after"
+          ],
+          "answer": "in danger",
+          "explanation": "in danger 意为“处于危险之中”，是本单元的固定搭配。"
+        }
+      ]
+    },
+    {
+      "id": "erjgr7b0203",
+      "mode": "replace",
+      "examples": [
+        {
+          "en": "It's my first day here.",
+          "zh": "这是我在这里的第一天。"
+        },
+        {
+          "en": "I have to answer my phone.",
+          "zh": "我得接电话。",
+          "note": "have to：不得不"
+        },
+        {
+          "en": "It's nice to meet you, Tom!",
+          "zh": "很高兴见到你，汤姆！"
+        },
+        {
+          "en": "But we can't bring our mobile phones to class.",
+          "zh": "但是我们不能把手机带到课堂上。",
+          "note": "mobile phone：手机"
+        }
+      ],
+      "textbook": [
+        {
+          "en": "I have to answer my phone.",
+          "zh": "我得接电话。",
+          "source": "人教版七年级下册 Unit 2 No Rules, No Order"
+        },
+        {
+          "en": "But we can't bring our mobile phones to class.",
+          "zh": "但是我们不能把手机带到课堂上。",
+          "source": "人教版七年级下册 Unit 2 No Rules, No Order"
+        },
+        {
+          "en": "It's my first day here.",
+          "zh": "这是我在这里的第一天。",
+          "source": "人教版七年级下册 Unit 2 No Rules, No Order"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "q": "I ______ answer my phone.（我得接电话。）",
+          "options": [
+            "have to",
+            "mobile phone",
+            "put on",
+            "on time"
+          ],
+          "answer": "have to",
+          "explanation": "have to 意为“不得不”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "But we can't bring our ______s to class.（但是我们不能把手机带到课堂上。）",
+          "options": [
+            "have to",
+            "put on",
+            "on time",
+            "mobile phone"
+          ],
+          "answer": "mobile phone",
+          "explanation": "mobile phone 意为“手机”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“戴上”？",
+          "options": [
+            "mobile phone",
+            "on time",
+            "put on",
+            "have to"
+          ],
+          "answer": "put on",
+          "explanation": "put on 意为“戴上”。"
+        },
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“准时”？",
+          "options": [
+            "put on",
+            "on time",
+            "have to",
+            "mobile phone"
+          ],
+          "answer": "on time",
+          "explanation": "on time 意为“准时”。"
+        }
+      ]
+    },
+    {
+      "id": "erjgr7b0303",
+      "mode": "replace",
+      "examples": [
+        {
+          "en": "Is this your bat?",
+          "zh": "这是你的球棒吗？"
+        },
+        {
+          "en": "No, it isn't mine.",
+          "zh": "不，它不是我的。"
+        },
+        {
+          "en": "There is a bat here.",
+          "zh": "这里有一根球棒。"
+        },
+        {
+          "en": "I hardly ever play it.",
+          "zh": "我几乎从不踢。",
+          "note": "hardly ever：几乎从不"
+        }
+      ],
+      "textbook": [
+        {
+          "en": "I hardly ever play it.",
+          "zh": "我几乎从不踢。",
+          "source": "人教版七年级下册 Unit 3 Keep Fit"
+        },
+        {
+          "en": "There is a bat here.",
+          "zh": "这里有一根球棒。",
+          "source": "人教版七年级下册 Unit 3 Keep Fit"
+        },
+        {
+          "en": "Is this your bat?",
+          "zh": "这是你的球棒吗？",
+          "source": "人教版七年级下册 Unit 3 Keep Fit"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "q": "I ______ play it.（我几乎从不踢。）",
+          "options": [
+            "hardly ever",
+            "a few",
+            "full of",
+            "work out"
+          ],
+          "answer": "hardly ever",
+          "explanation": "hardly ever 意为“几乎从不”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“少数”？",
+          "options": [
+            "hardly ever",
+            "full of",
+            "work out",
+            "a few"
+          ],
+          "answer": "a few",
+          "explanation": "a few 意为“少数”。"
+        },
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“有许多”？",
+          "options": [
+            "a few",
+            "work out",
+            "full of",
+            "hardly ever"
+          ],
+          "answer": "full of",
+          "explanation": "full of 意为“有许多”。"
+        },
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“锻炼”？",
+          "options": [
+            "full of",
+            "work out",
+            "hardly ever",
+            "a few"
+          ],
+          "answer": "work out",
+          "explanation": "work out 意为“锻炼”。"
+        }
+      ]
+    },
+    {
+      "id": "erjgr7b0403",
+      "mode": "replace",
+      "examples": [
+        {
+          "en": "I'd like to try it.",
+          "zh": "我想尝尝。"
+        },
+        {
+          "en": "What about Gongbao chicken?",
+          "zh": "宫保鸡丁怎么样？"
+        },
+        {
+          "en": "What would you like to order?",
+          "zh": "你想点些什么？"
+        },
+        {
+          "en": "We often have it in America, but it may taste different here.",
+          "zh": "我们在美国经常吃，但这里的味道可能不一样。"
+        }
+      ],
+      "textbook": [
+        {
+          "en": "What would you like to order?",
+          "zh": "你想点些什么？",
+          "source": "人教版七年级下册 Unit 4 Eat Well"
+        },
+        {
+          "en": "What about Gongbao chicken?",
+          "zh": "宫保鸡丁怎么样？",
+          "source": "人教版七年级下册 Unit 4 Eat Well"
+        },
+        {
+          "en": "We often have it in America, but it may taste different here.",
+          "zh": "我们在美国经常吃，但这里的味道可能不一样。",
+          "source": "人教版七年级下册 Unit 4 Eat Well"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“搭配”？",
+          "options": [
+            "go with",
+            "too much",
+            "after all",
+            "fast food"
+          ],
+          "answer": "go with",
+          "explanation": "go with 意为“搭配”。"
+        },
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“太多”？",
+          "options": [
+            "go with",
+            "after all",
+            "fast food",
+            "too much"
+          ],
+          "answer": "too much",
+          "explanation": "too much 意为“太多”。"
+        },
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“毕竟”？",
+          "options": [
+            "too much",
+            "fast food",
+            "after all",
+            "go with"
+          ],
+          "answer": "after all",
+          "explanation": "after all 意为“毕竟”。"
+        },
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“快餐”？",
+          "options": [
+            "after all",
+            "fast food",
+            "go with",
+            "too much"
+          ],
+          "answer": "fast food",
+          "explanation": "fast food 意为“快餐”。"
+        }
+      ]
+    },
+    {
+      "id": "erjgr7b0502",
+      "mode": "replace",
+      "examples": [
+        {
+          "en": "We're having a holiday here.",
+          "zh": "我们在这里度假。"
+        },
+        {
+          "en": "I'm washing the car right now.",
+          "zh": "我现在正在洗车。",
+          "note": "right now：现在"
+        },
+        {
+          "en": "What is he doing at the moment?",
+          "zh": "他此刻正在做什么？",
+          "note": "at the moment：现在"
+        },
+        {
+          "en": "Hao Yi and I are making zongzi!",
+          "zh": "浩一和我正在包粽子！"
+        }
+      ],
+      "textbook": [
+        {
+          "en": "I'm washing the car right now.",
+          "zh": "我现在正在洗车。",
+          "source": "人教版七年级下册 Unit 5 Here and Now"
+        },
+        {
+          "en": "What is he doing at the moment?",
+          "zh": "他此刻正在做什么？",
+          "source": "人教版七年级下册 Unit 5 Here and Now"
+        },
+        {
+          "en": "We're having a holiday here.",
+          "zh": "我们在这里度假。",
+          "source": "人教版七年级下册 Unit 5 Here and Now"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "q": "I'm washing the car ______.（我现在正在洗车。）",
+          "options": [
+            "right now",
+            "at the moment",
+            "hold on",
+            "work on"
+          ],
+          "answer": "right now",
+          "explanation": "right now 意为“现在”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "What is he doing ______?（他此刻正在做什么？）",
+          "options": [
+            "right now",
+            "hold on",
+            "work on",
+            "at the moment"
+          ],
+          "answer": "at the moment",
+          "explanation": "at the moment 意为“现在”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“别挂断电话”？",
+          "options": [
+            "at the moment",
+            "work on",
+            "hold on",
+            "right now"
+          ],
+          "answer": "hold on",
+          "explanation": "hold on 意为“别挂断电话”。"
+        },
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“做”？",
+          "options": [
+            "hold on",
+            "work on",
+            "right now",
+            "at the moment"
+          ],
+          "answer": "work on",
+          "explanation": "work on 意为“做”。"
+        }
+      ]
+    },
+    {
+      "id": "erjgr7b0602",
+      "mode": "replace",
+      "examples": [
+        {
+          "en": "How's your holiday going?",
+          "zh": "你的假期过得怎么样？"
+        },
+        {
+          "en": "Hey, come and visit us some day!",
+          "zh": "嘿，改天来看看我们吧！",
+          "note": "some day：将来"
+        },
+        {
+          "en": "He's playing beach volleyball right now.",
+          "zh": "他现在正在打沙滩排球。",
+          "note": "beach volleyball：沙滩排球"
+        },
+        {
+          "en": "Well, we usually stay in when it snows, but now we're outside.",
+          "zh": "嗯，下雪时我们通常待在家里，但现在我们在外面。",
+          "note": "stay in：待在家里"
+        }
+      ],
+      "textbook": [
+        {
+          "en": "Well, we usually stay in when it snows, but now we're outside.",
+          "zh": "嗯，下雪时我们通常待在家里，但现在我们在外面。",
+          "source": "人教版七年级下册 Unit 6 Rain or Shine"
+        },
+        {
+          "en": "Hey, come and visit us some day!",
+          "zh": "嘿，改天来看看我们吧！",
+          "source": "人教版七年级下册 Unit 6 Rain or Shine"
+        },
+        {
+          "en": "He's playing beach volleyball right now.",
+          "zh": "他现在正在打沙滩排球。",
+          "source": "人教版七年级下册 Unit 6 Rain or Shine"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "q": "Well, we usually ______ when it snows, but now we're outside.（嗯，下雪时我们通常待在家里，但现在我们在外面。）",
+          "options": [
+            "stay in",
+            "some day",
+            "beach volleyball",
+            "feel like"
+          ],
+          "answer": "stay in",
+          "explanation": "stay in 意为“待在家里”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "Hey, come and visit us ______!（嘿，改天来看看我们吧！）",
+          "options": [
+            "stay in",
+            "beach volleyball",
+            "feel like",
+            "some day"
+          ],
+          "answer": "some day",
+          "explanation": "some day 意为“将来”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "He's playing ______ right now.（他现在正在打沙滩排球。）",
+          "options": [
+            "some day",
+            "feel like",
+            "beach volleyball",
+            "stay in"
+          ],
+          "answer": "beach volleyball",
+          "explanation": "beach volleyball 意为“沙滩排球”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“感觉像”？",
+          "options": [
+            "beach volleyball",
+            "feel like",
+            "stay in",
+            "some day"
+          ],
+          "answer": "feel like",
+          "explanation": "feel like 意为“感觉像”。"
+        }
+      ]
+    },
+    {
+      "id": "erjgr7b0702",
+      "mode": "replace",
+      "examples": [
+        {
+          "en": "I agree with you.",
+          "zh": "我同意你。",
+          "note": "agree with：赞成；同意"
+        },
+        {
+          "en": "Can I try on this jacket?",
+          "zh": "我可以试穿这件夹克吗？",
+          "note": "try on：试穿"
+        },
+        {
+          "en": "I used to walk to school.",
+          "zh": "我过去常常步行去学校。",
+          "note": "used to：过去常常（做）"
+        },
+        {
+          "en": "Let's meet up after school.",
+          "zh": "我们放学后见吧。",
+          "note": "meet up：碰头；相聚"
+        },
+        {
+          "en": "We will go on a trip next week.",
+          "zh": "我们下周要去旅行。",
+          "note": "go on a trip：去旅行"
+        }
+      ],
+      "textbook": [
+        {
+          "en": "How was your school trip to the wastewater plant?",
+          "zh": "你们去污水处理厂的学校旅行怎么样？",
+          "source": "人教版七年级下册 Unit 7 A Day to Remember"
+        },
+        {
+          "en": "It was really interesting!",
+          "zh": "真的很有趣！",
+          "source": "人教版七年级下册 Unit 7 A Day to Remember"
+        },
+        {
+          "en": "What did you see?",
+          "zh": "你们看到了什么？",
+          "source": "人教版七年级下册 Unit 7 A Day to Remember"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "q": "We will ______ next week.（我们下周要去旅行。）",
+          "options": [
+            "go on a trip",
+            "meet up",
+            "try on",
+            "used to"
+          ],
+          "answer": "go on a trip",
+          "explanation": "go on a trip 意为“去旅行”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "Let's ______ after school.（我们放学后见吧。）",
+          "options": [
+            "go on a trip",
+            "try on",
+            "used to",
+            "meet up"
+          ],
+          "answer": "meet up",
+          "explanation": "meet up 意为“碰头；相聚”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "Can I ______ this jacket?（我可以试穿这件夹克吗？）",
+          "options": [
+            "meet up",
+            "used to",
+            "try on",
+            "go on a trip"
+          ],
+          "answer": "try on",
+          "explanation": "try on 意为“试穿”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "I ______ walk to school.（我过去常常步行去学校。）",
+          "options": [
+            "try on",
+            "used to",
+            "go on a trip",
+            "meet up"
+          ],
+          "answer": "used to",
+          "explanation": "used to 意为“过去常常（做）”，是本单元的固定搭配。"
+        }
+      ]
+    },
+    {
+      "id": "erjgr7b0802",
+      "mode": "replace",
+      "examples": [
+        {
+          "en": "Don't laugh at others.",
+          "zh": "不要嘲笑别人。",
+          "note": "laugh at：嘲笑"
+        },
+        {
+          "en": "At first, I was afraid.",
+          "zh": "起初，我很害怕。",
+          "note": "at first：起初；最初"
+        },
+        {
+          "en": "You should tell the truth.",
+          "zh": "你应该说实话。",
+          "note": "tell the truth：说实话"
+        },
+        {
+          "en": "He made a promise to help me.",
+          "zh": "他许诺帮助我。",
+          "note": "make a promise：许下诺言"
+        },
+        {
+          "en": "Once upon a time, a king lived here.",
+          "zh": "从前，这里住着一位国王。",
+          "note": "once upon a time：从前；很久以前"
+        }
+      ],
+      "textbook": [
+        {
+          "en": "A fisherman saw something surprising in his net.",
+          "zh": "一个渔夫在他的网里看到了令人惊讶的东西。",
+          "source": "人教版七年级下册 Unit 8 Once upon a Time"
+        },
+        {
+          "en": "What's this shiny thing?",
+          "zh": "这个闪闪发光的东西是什么？",
+          "source": "人教版七年级下册 Unit 8 Once upon a Time"
+        },
+        {
+          "en": "Oh, it's a bottle!",
+          "zh": "哦，是一个瓶子！",
+          "source": "人教版七年级下册 Unit 8 Once upon a Time"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "q": "______, a king lived here.（从前，这里住着一位国王。）",
+          "options": [
+            "once upon a time",
+            "at first",
+            "long ago",
+            "tell the truth"
+          ],
+          "answer": "once upon a time",
+          "explanation": "once upon a time 意为“从前；很久以前”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "______, I was afraid.（起初，我很害怕。）",
+          "options": [
+            "once upon a time",
+            "long ago",
+            "tell the truth",
+            "at first"
+          ],
+          "answer": "at first",
+          "explanation": "at first 意为“起初；最初”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "______, people lived in small houses.（很久以前，人们住在小房子里。）",
+          "options": [
+            "at first",
+            "tell the truth",
+            "long ago",
+            "once upon a time"
+          ],
+          "answer": "long ago",
+          "explanation": "long ago 意为“很久以前”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "You should ______.（你应该说实话。）",
+          "options": [
+            "long ago",
+            "tell the truth",
+            "once upon a time",
+            "at first"
+          ],
+          "answer": "tell the truth",
+          "explanation": "tell the truth 意为“说实话”，是本单元的固定搭配。"
+        }
+      ]
+    },
+    {
+      "id": "erjgr8a0202",
+      "mode": "replace",
+      "examples": [
+        {
+          "en": "OK, Mum. I'll do it at once.",
+          "zh": "好的，妈妈。我马上做。"
+        },
+        {
+          "en": "Could you please sweep the floor?",
+          "zh": "请你扫一下地好吗？"
+        },
+        {
+          "en": "Could I hang out with my friends after lunch?",
+          "zh": "午饭后我可以和朋友出去玩吗？"
+        },
+        {
+          "en": "Sorry, Jim, but you have to pack up your things first.",
+          "zh": "对不起，吉姆，但你得先收拾好你的东西。",
+          "note": "pack up：打包"
+        }
+      ],
+      "textbook": [
+        {
+          "en": "Sorry, Jim, but you have to pack up your things first.",
+          "zh": "对不起，吉姆，但你得先收拾好你的东西。",
+          "source": "人教版八年级上册 Unit 2 Home Sweet Home"
+        },
+        {
+          "en": "Could you please sweep the floor?",
+          "zh": "请你扫一下地好吗？",
+          "source": "人教版八年级上册 Unit 2 Home Sweet Home"
+        },
+        {
+          "en": "OK, Mum. I'll do it at once.",
+          "zh": "好的，妈妈。我马上做。",
+          "source": "人教版八年级上册 Unit 2 Home Sweet Home"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "q": "Sorry, Jim, but you have to ______ your things first.（对不起，吉姆，但你得先收拾好你的东西。）",
+          "options": [
+            "pack up",
+            "hang up",
+            "clean up",
+            "no matter"
+          ],
+          "answer": "pack up",
+          "explanation": "pack up 意为“打包”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“挂起”？",
+          "options": [
+            "pack up",
+            "clean up",
+            "no matter",
+            "hang up"
+          ],
+          "answer": "hang up",
+          "explanation": "hang up 意为“挂起”。"
+        },
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“清扫”？",
+          "options": [
+            "hang up",
+            "no matter",
+            "clean up",
+            "pack up"
+          ],
+          "answer": "clean up",
+          "explanation": "clean up 意为“清扫”。"
+        },
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“不论”？",
+          "options": [
+            "clean up",
+            "no matter",
+            "pack up",
+            "hang up"
+          ],
+          "answer": "no matter",
+          "explanation": "no matter 意为“不论”。"
+        }
+      ]
+    },
+    {
+      "id": "erjgr8a0303",
+      "mode": "replace",
+      "examples": [
+        {
+          "en": "Thanks to her, I am becoming more outgoing.",
+          "zh": "多亏了她，我变得越来越外向。",
+          "note": "thanks to：归功于"
+        },
+        {
+          "en": "Besides that, how do you spend your spare time?",
+          "zh": "除此之外，你们空闲时间做什么？",
+          "note": "spare time：空闲时间"
+        },
+        {
+          "en": "She helps me see the silver lining in difficult situations.",
+          "zh": "她帮助我在困境中看到好的一面。",
+          "note": "silver lining：一线光明"
+        },
+        {
+          "en": "Congratulations on winning the prize at the school music festival!",
+          "zh": "恭喜你们在学校音乐节获奖！"
+        }
+      ],
+      "textbook": [
+        {
+          "en": "Thanks to her, I am becoming more outgoing.",
+          "zh": "多亏了她，我变得越来越外向。",
+          "source": "人教版八年级上册 Unit 3 Same or Different?"
+        },
+        {
+          "en": "Besides that, how do you spend your spare time?",
+          "zh": "除此之外，你们空闲时间做什么？",
+          "source": "人教版八年级上册 Unit 3 Same or Different?"
+        },
+        {
+          "en": "She helps me see the silver lining in difficult situations.",
+          "zh": "她帮助我在困境中看到好的一面。",
+          "source": "人教版八年级上册 Unit 3 Same or Different?"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "q": "______ her, I am becoming more outgoing.（多亏了她，我变得越来越外向。）",
+          "options": [
+            "thanks to",
+            "spare time",
+            "silver lining",
+            "reach for"
+          ],
+          "answer": "thanks to",
+          "explanation": "thanks to 意为“归功于”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "Besides that, how do you spend your ______?（除此之外，你们空闲时间做什么？）",
+          "options": [
+            "thanks to",
+            "silver lining",
+            "reach for",
+            "spare time"
+          ],
+          "answer": "spare time",
+          "explanation": "spare time 意为“空闲时间”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "She helps me see the ______ in difficult situations.（她帮助我在困境中看到好的一面。）",
+          "options": [
+            "spare time",
+            "reach for",
+            "silver lining",
+            "thanks to"
+          ],
+          "answer": "silver lining",
+          "explanation": "silver lining 意为“一线光明”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“伸手触碰”？",
+          "options": [
+            "silver lining",
+            "reach for",
+            "thanks to",
+            "spare time"
+          ],
+          "answer": "reach for",
+          "explanation": "reach for 意为“伸手触碰”。"
+        }
+      ]
+    },
+    {
+      "id": "erjgr8a0402",
+      "mode": "replace",
+      "examples": [
+        {
+          "en": "It's a folding fan.",
+          "zh": "是一把折扇。",
+          "note": "folding fan：折扇"
+        },
+        {
+          "en": "The cheetah runs the fastest among all land animals.",
+          "zh": "猎豹在所有陆地动物中跑得最快。"
+        },
+        {
+          "en": "The biggest land animal in the world is the African elephant.",
+          "zh": "世界上最大的陆地动物是非洲象。"
+        },
+        {
+          "en": "The blue whale is the largest and heaviest animal in the world.",
+          "zh": "蓝鲸是世界上最大、最重的动物。"
+        }
+      ],
+      "textbook": [
+        {
+          "en": "It's a folding fan.",
+          "zh": "是一把折扇。",
+          "source": "人教版八年级上册 Unit 4 Amazing Plants and Animals"
+        },
+        {
+          "en": "The blue whale is the largest and heaviest animal in the world.",
+          "zh": "蓝鲸是世界上最大、最重的动物。",
+          "source": "人教版八年级上册 Unit 4 Amazing Plants and Animals"
+        },
+        {
+          "en": "The biggest land animal in the world is the African elephant.",
+          "zh": "世界上最大的陆地动物是非洲象。",
+          "source": "人教版八年级上册 Unit 4 Amazing Plants and Animals"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "q": "It's a ______.（是一把折扇。）",
+          "options": [
+            "folding fan",
+            "up to",
+            "in fact",
+            "take a walk"
+          ],
+          "answer": "folding fan",
+          "explanation": "folding fan 意为“折扇”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“接近”？",
+          "options": [
+            "folding fan",
+            "in fact",
+            "take a walk",
+            "up to"
+          ],
+          "answer": "up to",
+          "explanation": "up to 意为“接近”。"
+        },
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“确切地说”？",
+          "options": [
+            "up to",
+            "take a walk",
+            "in fact",
+            "folding fan"
+          ],
+          "answer": "in fact",
+          "explanation": "in fact 意为“确切地说”。"
+        },
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“散步”？",
+          "options": [
+            "in fact",
+            "take a walk",
+            "folding fan",
+            "up to"
+          ],
+          "answer": "take a walk",
+          "explanation": "take a walk 意为“散步”。"
+        }
+      ]
+    },
+    {
+      "id": "erjgr8a0503",
+      "mode": "replace",
+      "examples": [
+        {
+          "en": "How do we make it?",
+          "zh": "我们怎么做？"
+        },
+        {
+          "en": "How about stir-fried eggs and tomatoes?",
+          "zh": "西红柿炒鸡蛋怎么样？"
+        },
+        {
+          "en": "What should we do with the tomatoes and eggs?",
+          "zh": "我们该怎么处理西红柿和鸡蛋？",
+          "note": "do with：处理"
+        },
+        {
+          "en": "Hey Teng Fei, can you teach me how to cook a popular Chinese dish?",
+          "zh": "嘿，腾飞，你能教我做一道受欢迎的中国菜吗？"
+        }
+      ],
+      "textbook": [
+        {
+          "en": "What should we do with the tomatoes and eggs?",
+          "zh": "我们该怎么处理西红柿和鸡蛋？",
+          "source": "人教版八年级上册 Unit 5 What a Delicious Meal!"
+        },
+        {
+          "en": "Hey Teng Fei, can you teach me how to cook a popular Chinese dish?",
+          "zh": "嘿，腾飞，你能教我做一道受欢迎的中国菜吗？",
+          "source": "人教版八年级上册 Unit 5 What a Delicious Meal!"
+        },
+        {
+          "en": "How about stir-fried eggs and tomatoes?",
+          "zh": "西红柿炒鸡蛋怎么样？",
+          "source": "人教版八年级上册 Unit 5 What a Delicious Meal!"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "q": "What should we ______ the tomatoes and eggs?（我们该怎么处理西红柿和鸡蛋？）",
+          "options": [
+            "do with",
+            "cut up",
+            "warm up",
+            "at least"
+          ],
+          "answer": "do with",
+          "explanation": "do with 意为“处理”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“切碎”？",
+          "options": [
+            "do with",
+            "warm up",
+            "at least",
+            "cut up"
+          ],
+          "answer": "cut up",
+          "explanation": "cut up 意为“切碎”。"
+        },
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“变暖和”？",
+          "options": [
+            "cut up",
+            "at least",
+            "warm up",
+            "do with"
+          ],
+          "answer": "warm up",
+          "explanation": "warm up 意为“变暖和”。"
+        },
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“至少”？",
+          "options": [
+            "warm up",
+            "at least",
+            "do with",
+            "cut up"
+          ],
+          "answer": "at least",
+          "explanation": "at least 意为“至少”。"
+        }
+      ]
+    },
+    {
+      "id": "erjgr8a0603",
+      "mode": "replace",
+      "examples": [
+        {
+          "en": "How do you plan to do that?",
+          "zh": "你打算怎么做？"
+        },
+        {
+          "en": "I want to be an IT engineer.",
+          "zh": "我想成为一名信息技术工程师。"
+        },
+        {
+          "en": "What do you want to be in the future?",
+          "zh": "你将来想做什么？"
+        },
+        {
+          "en": "Just make sure you try your best at school.",
+          "zh": "只要确保在学校尽最大努力就好。",
+          "note": "make sure：确保"
+        }
+      ],
+      "textbook": [
+        {
+          "en": "Just make sure you try your best at school.",
+          "zh": "只要确保在学校尽最大努力就好。",
+          "source": "人教版八年级上册 Unit 6 Plan for Yourself"
+        },
+        {
+          "en": "What do you want to be in the future?",
+          "zh": "你将来想做什么？",
+          "source": "人教版八年级上册 Unit 6 Plan for Yourself"
+        },
+        {
+          "en": "I want to be an IT engineer.",
+          "zh": "我想成为一名信息技术工程师。",
+          "source": "人教版八年级上册 Unit 6 Plan for Yourself"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "q": "Just ______ you try your best at school.（只要确保在学校尽最大努力就好。）",
+          "options": [
+            "make sure",
+            "put out",
+            "take up",
+            "find out"
+          ],
+          "answer": "make sure",
+          "explanation": "make sure 意为“确保”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“扑灭”？",
+          "options": [
+            "make sure",
+            "take up",
+            "find out",
+            "put out"
+          ],
+          "answer": "put out",
+          "explanation": "put out 意为“扑灭”。"
+        },
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“开始学”？",
+          "options": [
+            "put out",
+            "find out",
+            "take up",
+            "make sure"
+          ],
+          "answer": "take up",
+          "explanation": "take up 意为“开始学”。"
+        },
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“查明”？",
+          "options": [
+            "take up",
+            "find out",
+            "make sure",
+            "put out"
+          ],
+          "answer": "find out",
+          "explanation": "find out 意为“查明”。"
+        }
+      ]
+    },
+    {
+      "id": "erjgr8a0702",
+      "mode": "replace",
+      "examples": [
+        {
+          "en": "What will the future be like?",
+          "zh": "未来会是什么样子？"
+        },
+        {
+          "en": "Shall we go to see the sci-fi film?",
+          "zh": "我们去看那部科幻电影好吗？"
+        },
+        {
+          "en": "Will most people live in outer space?",
+          "zh": "大多数人会住在太空吗？"
+        },
+        {
+          "en": "There will be more people in cities, but there will be fewer traffic accidents.",
+          "zh": "城市里会有更多人，但交通事故会更少。"
+        }
+      ],
+      "textbook": [
+        {
+          "en": "Shall we go to see the sci-fi film?",
+          "zh": "我们去看那部科幻电影好吗？",
+          "source": "人教版八年级上册 Unit 7 When Tomorrow Comes"
+        },
+        {
+          "en": "What will the future be like?",
+          "zh": "未来会是什么样子？",
+          "source": "人教版八年级上册 Unit 7 When Tomorrow Comes"
+        },
+        {
+          "en": "There will be more people in cities, but there will be fewer traffic accidents.",
+          "zh": "城市里会有更多人，但交通事故会更少。",
+          "source": "人教版八年级上册 Unit 7 When Tomorrow Comes"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“接替”？",
+          "options": [
+            "take over",
+            "come over",
+            "come true",
+            "emotional intelligence"
+          ],
+          "answer": "take over",
+          "explanation": "take over 意为“接替”。"
+        },
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“来访”？",
+          "options": [
+            "take over",
+            "come true",
+            "emotional intelligence",
+            "come over"
+          ],
+          "answer": "come over",
+          "explanation": "come over 意为“来访”。"
+        },
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“实现”？",
+          "options": [
+            "come over",
+            "emotional intelligence",
+            "come true",
+            "take over"
+          ],
+          "answer": "come true",
+          "explanation": "come true 意为“实现”。"
+        },
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“情绪智力”？",
+          "options": [
+            "come true",
+            "emotional intelligence",
+            "take over",
+            "come over"
+          ],
+          "answer": "emotional intelligence",
+          "explanation": "emotional intelligence 意为“情绪智力”。"
+        }
+      ]
+    },
+    {
+      "id": "erjgr8a0802",
+      "mode": "replace",
+      "examples": [
+        {
+          "en": "If you stay calm and say sorry, it will help.",
+          "zh": "如果你保持冷静并道歉，会有帮助。"
+        },
+        {
+          "en": "I understand, but meeting in person is not always easy.",
+          "zh": "我明白，但见面并不总是容易。",
+          "note": "in person：亲自"
+        },
+        {
+          "en": "Texting can make things worse if you're not careful with your words.",
+          "zh": "如果你措辞不谨慎，发短信可能会让事情更糟。"
+        },
+        {
+          "en": "If you want to solve the problem, a face-to-face talk usually works the best.",
+          "zh": "如果你想解决问题，面对面交谈通常效果最好。"
+        }
+      ],
+      "textbook": [
+        {
+          "en": "I understand, but meeting in person is not always easy.",
+          "zh": "我明白，但见面并不总是容易。",
+          "source": "人教版八年级上册 Unit 8 Let's Communicate!"
+        },
+        {
+          "en": "If you want to solve the problem, a face-to-face talk usually works the best.",
+          "zh": "如果你想解决问题，面对面交谈通常效果最好。",
+          "source": "人教版八年级上册 Unit 8 Let's Communicate!"
+        },
+        {
+          "en": "Texting can make things worse if you're not careful with your words.",
+          "zh": "如果你措辞不谨慎，发短信可能会让事情更糟。",
+          "source": "人教版八年级上册 Unit 8 Let's Communicate!"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "q": "I understand, but meeting ______ is not always easy.（我明白，但见面并不总是容易。）",
+          "options": [
+            "in person",
+            "right away",
+            "take place",
+            "worry about"
+          ],
+          "answer": "in person",
+          "explanation": "in person 意为“亲自”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“立即”？",
+          "options": [
+            "in person",
+            "take place",
+            "worry about",
+            "right away"
+          ],
+          "answer": "right away",
+          "explanation": "right away 意为“立即”。"
+        },
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“发生”？",
+          "options": [
+            "right away",
+            "worry about",
+            "take place",
+            "in person"
+          ],
+          "answer": "take place",
+          "explanation": "take place 意为“发生”。"
+        },
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“为……担心”？",
+          "options": [
+            "take place",
+            "worry about",
+            "in person",
+            "right away"
+          ],
+          "answer": "worry about",
+          "explanation": "worry about 意为“为……担心”。"
+        }
+      ]
+    },
+    {
+      "id": "erjgr8b0102",
+      "mode": "replace",
+      "examples": [
+        {
+          "en": "What are you up to?",
+          "zh": "你在忙什么？",
+          "note": "up to：正在做"
+        },
+        {
+          "en": "I decided to give it a go.",
+          "zh": "我决定试一试。",
+          "note": "give it a go：试一试某事"
+        },
+        {
+          "en": "How did you get into painting?",
+          "zh": "你是怎么开始画画的？",
+          "note": "get into：开始做某事"
+        },
+        {
+          "en": "I can teach you to play a song in return.",
+          "zh": "作为回报，我可以教你弹一首歌。",
+          "note": "in return：作为回报"
+        },
+        {
+          "en": "It's difficult, but he always encourages me not to give up.",
+          "zh": "这很难，但他总是鼓励我不要放弃。",
+          "note": "give up：放弃"
+        }
+      ],
+      "textbook": [
+        {
+          "en": "What are you up to?",
+          "zh": "你在忙什么？",
+          "source": "人教版八年级下册 Unit 1 Time to Relax"
+        },
+        {
+          "en": "It's difficult, but he always encourages me not to give up.",
+          "zh": "这很难，但他总是鼓励我不要放弃。",
+          "source": "人教版八年级下册 Unit 1 Time to Relax"
+        },
+        {
+          "en": "How did you get into painting?",
+          "zh": "你是怎么开始画画的？",
+          "source": "人教版八年级下册 Unit 1 Time to Relax"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "q": "What are you ______?（你在忙什么？）",
+          "options": [
+            "up to",
+            "give up",
+            "get into",
+            "in return"
+          ],
+          "answer": "up to",
+          "explanation": "up to 意为“正在做”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "It's difficult, but he always encourages me not to ______.（这很难，但他总是鼓励我不要放弃。）",
+          "options": [
+            "up to",
+            "get into",
+            "in return",
+            "give up"
+          ],
+          "answer": "give up",
+          "explanation": "give up 意为“放弃”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "How did you ______ painting?（你是怎么开始画画的？）",
+          "options": [
+            "give up",
+            "in return",
+            "get into",
+            "up to"
+          ],
+          "answer": "get into",
+          "explanation": "get into 意为“开始做某事”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "I can teach you to play a song ______.（作为回报，我可以教你弹一首歌。）",
+          "options": [
+            "get into",
+            "in return",
+            "up to",
+            "give up"
+          ],
+          "answer": "in return",
+          "explanation": "in return 意为“作为回报”，是本单元的固定搭配。"
+        }
+      ]
+    },
+    {
+      "id": "erjgr8b0203",
+      "mode": "replace",
+      "examples": [
+        {
+          "en": "Take a seat, Helen.",
+          "zh": "请坐，海伦。",
+          "note": "take a seat：坐下"
+        },
+        {
+          "en": "How are you feeling?",
+          "zh": "你感觉怎么样？"
+        },
+        {
+          "en": "Oh, it's quite high.",
+          "zh": "哦，烧得挺高的。"
+        },
+        {
+          "en": "I have a runny nose and a fever.",
+          "zh": "我流鼻涕还发烧。"
+        }
+      ],
+      "textbook": [
+        {
+          "en": "Take a seat, Helen.",
+          "zh": "请坐，海伦。",
+          "source": "人教版八年级下册 Unit 2 Stay Healthy"
+        },
+        {
+          "en": "How are you feeling?",
+          "zh": "你感觉怎么样？",
+          "source": "人教版八年级下册 Unit 2 Stay Healthy"
+        },
+        {
+          "en": "I have a runny nose and a fever.",
+          "zh": "我流鼻涕还发烧。",
+          "source": "人教版八年级下册 Unit 2 Stay Healthy"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "q": "______, Helen.（请坐，海伦。）",
+          "options": [
+            "take a seat",
+            "no way",
+            "on fire",
+            "turn on"
+          ],
+          "answer": "take a seat",
+          "explanation": "take a seat 意为“坐下”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“不可能”？",
+          "options": [
+            "take a seat",
+            "on fire",
+            "turn on",
+            "no way"
+          ],
+          "answer": "no way",
+          "explanation": "no way 意为“不可能”。"
+        },
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“着火”？",
+          "options": [
+            "no way",
+            "turn on",
+            "on fire",
+            "take a seat"
+          ],
+          "answer": "on fire",
+          "explanation": "on fire 意为“着火”。"
+        },
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“接通（电流、煤气、水等）”？",
+          "options": [
+            "on fire",
+            "turn on",
+            "take a seat",
+            "no way"
+          ],
+          "answer": "turn on",
+          "explanation": "turn on 意为“接通（电流、煤气、水等）”。"
+        }
+      ]
+    },
+    {
+      "id": "erjgr8b0302",
+      "mode": "replace",
+      "examples": [
+        {
+          "en": "But look on the bright side.",
+          "zh": "但往好的方面看。",
+          "note": "look on the bright side：从好的方面想"
+        },
+        {
+          "en": "How about writing them a letter so that you can get your message across clearly?",
+          "zh": "写封信给他们，把你的意思表达清楚怎么样？",
+          "note": "so that：为了"
+        },
+        {
+          "en": "Although people might hurt you sometimes, it doesn't always mean that they did it on purpose.",
+          "zh": "尽管人们有时会伤害你，但这并不总意味着他们是故意的。",
+          "note": "on purpose：故意"
+        },
+        {
+          "en": "Although it is normal to get mad at others from time to time, we should always try our best to control our anger instead of expressing it in bad ways.",
+          "zh": "虽然偶尔对别人发火很正常，但我们应该尽力控制愤怒，不要用糟糕的方式表达。",
+          "note": "from time to time：不时"
+        }
+      ],
+      "textbook": [
+        {
+          "en": "How about writing them a letter so that you can get your message across clearly?",
+          "zh": "写封信给他们，把你的意思表达清楚怎么样？",
+          "source": "人教版八年级下册 Unit 3 Growing Up"
+        },
+        {
+          "en": "Although people might hurt you sometimes, it doesn't always mean that they did it on purpose.",
+          "zh": "尽管人们有时会伤害你，但这并不总意味着他们是故意的。",
+          "source": "人教版八年级下册 Unit 3 Growing Up"
+        },
+        {
+          "en": "Although it is normal to get mad at others from time to time, we should always try our best to control our anger instead of expressing it in bad ways.",
+          "zh": "虽然偶尔对别人发火很正常，但我们应该尽力控制愤怒，不要用糟糕的方式表达。",
+          "source": "人教版八年级下册 Unit 3 Growing Up"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "q": "How about writing them a letter ______ you can get your message across clearly?（写封信给他们，把你的意思表达清楚怎么样？）",
+          "options": [
+            "so that",
+            "on purpose",
+            "from time to time",
+            "look on the bright side"
+          ],
+          "answer": "so that",
+          "explanation": "so that 意为“为了”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "Although people might hurt you sometimes, it doesn't always mean that they did it ______.（尽管人们有时会伤害你，但这并不总意味着他们是故意的。）",
+          "options": [
+            "so that",
+            "from time to time",
+            "look on the bright side",
+            "on purpose"
+          ],
+          "answer": "on purpose",
+          "explanation": "on purpose 意为“故意”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "Although it is normal to get mad at others ______, we should always try our best to control our anger instead of expressing it in bad ways.（虽然偶尔对别人发火很正常，但我们应该尽力控制愤怒，不要用糟糕的方式表达。）",
+          "options": [
+            "on purpose",
+            "look on the bright side",
+            "from time to time",
+            "so that"
+          ],
+          "answer": "from time to time",
+          "explanation": "from time to time 意为“不时”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "But ______.（但往好的方面看。）",
+          "options": [
+            "from time to time",
+            "look on the bright side",
+            "so that",
+            "on purpose"
+          ],
+          "answer": "look on the bright side",
+          "explanation": "look on the bright side 意为“从好的方面想”，是本单元的固定搭配。"
+        }
+      ]
+    },
+    {
+      "id": "erjgr8b0403",
+      "mode": "replace",
+      "examples": [
+        {
+          "en": "Bit by bit, the river changed.",
+          "zh": "一点一点地，河流发生了变化。",
+          "note": "bit by bit：一点一点地；逐渐地"
+        },
+        {
+          "en": "Let's take a walk in the park.",
+          "zh": "我们在公园散步吧。",
+          "note": "take a walk：散步"
+        },
+        {
+          "en": "The village is above sea level.",
+          "zh": "这个村庄位于海平面以上。",
+          "note": "sea level：海平面"
+        },
+        {
+          "en": "In fact, the desert is full of life.",
+          "zh": "事实上，沙漠充满生机。",
+          "note": "in fact：确切地说；实际上"
+        },
+        {
+          "en": "We must protect the forest at all costs.",
+          "zh": "我们必须不惜任何代价保护森林。",
+          "note": "at all costs：不惜任何代价"
+        }
+      ],
+      "textbook": [
+        {
+          "en": "How was your trip?",
+          "zh": "你的旅行怎么样？",
+          "source": "人教版八年级下册 Unit 4 The Wonders of Nature"
+        },
+        {
+          "en": "We saw the Hukou Waterfall on the Yellow River.",
+          "zh": "我们看了黄河上的壶口瀑布。",
+          "source": "人教版八年级下册 Unit 4 The Wonders of Nature"
+        },
+        {
+          "en": "Is that the longest river in China?",
+          "zh": "那是中国最长的河吗？",
+          "source": "人教版八年级下册 Unit 4 The Wonders of Nature"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "q": "We must protect the forest ______.（我们必须不惜任何代价保护森林。）",
+          "options": [
+            "at all costs",
+            "sea level",
+            "bit by bit",
+            "in fact"
+          ],
+          "answer": "at all costs",
+          "explanation": "at all costs 意为“不惜任何代价”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "The village is above ______.（这个村庄位于海平面以上。）",
+          "options": [
+            "at all costs",
+            "bit by bit",
+            "in fact",
+            "sea level"
+          ],
+          "answer": "sea level",
+          "explanation": "sea level 意为“海平面”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "______, the river changed.（一点一点地，河流发生了变化。）",
+          "options": [
+            "sea level",
+            "in fact",
+            "bit by bit",
+            "at all costs"
+          ],
+          "answer": "bit by bit",
+          "explanation": "bit by bit 意为“一点一点地；逐渐地”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "______, the desert is full of life.（事实上，沙漠充满生机。）",
+          "options": [
+            "bit by bit",
+            "in fact",
+            "at all costs",
+            "sea level"
+          ],
+          "answer": "in fact",
+          "explanation": "in fact 意为“确切地说；实际上”，是本单元的固定搭配。"
+        }
+      ]
+    },
+    {
+      "id": "erjgr8b0502",
+      "mode": "replace",
+      "examples": [
+        {
+          "en": "I do chores at home every day.",
+          "zh": "我每天在家做家务。",
+          "note": "do chores：做家务"
+        },
+        {
+          "en": "He was out of breath after the run.",
+          "zh": "跑完后他上气不接下气。",
+          "note": "out of breath：上气不接下气"
+        },
+        {
+          "en": "As soon as it rained, we went inside.",
+          "zh": "天一下雨，我们就进去了。",
+          "note": "as soon as：一……就……"
+        },
+        {
+          "en": "All of a sudden, the lights went out.",
+          "zh": "突然，灯灭了。",
+          "note": "all of a sudden：突然；猛地"
+        },
+        {
+          "en": "By the time we arrived, the show had started.",
+          "zh": "我们到达时，演出已经开始了。",
+          "note": "by the time：到……的时候"
+        }
+      ],
+      "textbook": [
+        {
+          "en": "Did your family have any trouble during the typhoon?",
+          "zh": "台风期间你家遇到麻烦了吗？",
+          "source": "人教版八年级下册 Unit 5 Nature's Temper"
+        },
+        {
+          "en": "Yes, it was awful.",
+          "zh": "是的，太糟糕了。",
+          "source": "人教版八年级下册 Unit 5 Nature's Temper"
+        },
+        {
+          "en": "I'm sorry to hear that.",
+          "zh": "听到这个我很难过。",
+          "source": "人教版八年级下册 Unit 5 Nature's Temper"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "q": "I ______ at home every day.（我每天在家做家务。）",
+          "options": [
+            "do chores",
+            "as soon as",
+            "all of a sudden",
+            "as a result"
+          ],
+          "answer": "do chores",
+          "explanation": "do chores 意为“做家务”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "______ it rained, we went inside.（天一下雨，我们就进去了。）",
+          "options": [
+            "do chores",
+            "all of a sudden",
+            "as a result",
+            "as soon as"
+          ],
+          "answer": "as soon as",
+          "explanation": "as soon as 意为“一……就……”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "______, the lights went out.（突然，灯灭了。）",
+          "options": [
+            "as soon as",
+            "as a result",
+            "all of a sudden",
+            "do chores"
+          ],
+          "answer": "all of a sudden",
+          "explanation": "all of a sudden 意为“突然；猛地”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "It rained hard. ______, we stayed at home.（雨下得很大。因此，我们待在家里。）",
+          "options": [
+            "all of a sudden",
+            "as a result",
+            "do chores",
+            "as soon as"
+          ],
+          "answer": "as a result",
+          "explanation": "as a result 意为“因此”，是本单元的固定搭配。"
+        }
+      ]
+    },
+    {
+      "id": "erjgr8b0602",
+      "mode": "replace",
+      "examples": [
+        {
+          "en": "Well, I'm from London.",
+          "zh": "嗯，我来自伦敦。"
+        },
+        {
+          "en": "Well, first, should I bring something?",
+          "zh": "那么，首先，我应该带点什么吗？"
+        },
+        {
+          "en": "I'm having dinner at my friend's house tonight.",
+          "zh": "我今晚在朋友家吃晚饭。"
+        },
+        {
+          "en": "But English table manners are so confusing that I'm a little worried.",
+          "zh": "但英国餐桌礼仪太让人困惑了，我有点担心。",
+          "note": "table manners：餐桌礼仪"
+        }
+      ],
+      "textbook": [
+        {
+          "en": "But English table manners are so confusing that I'm a little worried.",
+          "zh": "但英国餐桌礼仪太让人困惑了，我有点担心。",
+          "source": "人教版八年级下册 Unit 6 Crossing Cultures"
+        },
+        {
+          "en": "I'm having dinner at my friend's house tonight.",
+          "zh": "我今晚在朋友家吃晚饭。",
+          "source": "人教版八年级下册 Unit 6 Crossing Cultures"
+        },
+        {
+          "en": "Well, I'm from London.",
+          "zh": "嗯，我来自伦敦。",
+          "source": "人教版八年级下册 Unit 6 Crossing Cultures"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "q": "But English ______ are so confusing that I'm a little worried.（但英国餐桌礼仪太让人困惑了，我有点担心。）",
+          "options": [
+            "table manners",
+            "sit up",
+            "hear from",
+            "get along"
+          ],
+          "answer": "table manners",
+          "explanation": "table manners 意为“餐桌礼仪”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“坐直”？",
+          "options": [
+            "table manners",
+            "hear from",
+            "get along",
+            "sit up"
+          ],
+          "answer": "sit up",
+          "explanation": "sit up 意为“坐直”。"
+        },
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“得到……消息”？",
+          "options": [
+            "sit up",
+            "get along",
+            "hear from",
+            "table manners"
+          ],
+          "answer": "hear from",
+          "explanation": "hear from 意为“得到……消息”。"
+        },
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“相处融洽”？",
+          "options": [
+            "hear from",
+            "get along",
+            "table manners",
+            "sit up"
+          ],
+          "answer": "get along",
+          "explanation": "get along 意为“相处融洽”。"
+        }
+      ]
+    },
+    {
+      "id": "erjgr8b0702",
+      "mode": "replace",
+      "examples": [
+        {
+          "en": "Have you ever read it, Peter?",
+          "zh": "彼得，你读过吗？"
+        },
+        {
+          "en": "What have you read recently, Fu Xing?",
+          "zh": "福星，你最近读了什么？"
+        },
+        {
+          "en": "I've just finished Alice's Adventures in Wonderland by Lewis Carroll.",
+          "zh": "我刚读完刘易斯·卡罗尔的《爱丽丝梦游仙境》。"
+        },
+        {
+          "en": "It's a fantasy classic about a girl who gets lost in a magical world.",
+          "zh": "它是一部关于女孩迷失在魔法世界的奇幻经典。"
+        }
+      ],
+      "textbook": [
+        {
+          "en": "What have you read recently, Fu Xing?",
+          "zh": "福星，你最近读了什么？",
+          "source": "人教版八年级下册 Unit 7 A Good Read"
+        },
+        {
+          "en": "I've just finished Alice's Adventures in Wonderland by Lewis Carroll.",
+          "zh": "我刚读完刘易斯·卡罗尔的《爱丽丝梦游仙境》。",
+          "source": "人教版八年级下册 Unit 7 A Good Read"
+        },
+        {
+          "en": "It's a fantasy classic about a girl who gets lost in a magical world.",
+          "zh": "它是一部关于女孩迷失在魔法世界的奇幻经典。",
+          "source": "人教版八年级下册 Unit 7 A Good Read"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“听说”？",
+          "options": [
+            "hear of",
+            "lock up",
+            "in time",
+            "get lost"
+          ],
+          "answer": "hear of",
+          "explanation": "hear of 意为“听说”。"
+        },
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“锁好（建筑物的）门”？",
+          "options": [
+            "hear of",
+            "in time",
+            "get lost",
+            "lock up"
+          ],
+          "answer": "lock up",
+          "explanation": "lock up 意为“锁好（建筑物的）门”。"
+        },
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“及时”？",
+          "options": [
+            "lock up",
+            "get lost",
+            "in time",
+            "hear of"
+          ],
+          "answer": "in time",
+          "explanation": "in time 意为“及时”。"
+        },
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“迷路”？",
+          "options": [
+            "in time",
+            "get lost",
+            "hear of",
+            "lock up"
+          ],
+          "answer": "get lost",
+          "explanation": "get lost 意为“迷路”。"
+        }
+      ]
+    },
+    {
+      "id": "erjgr8b0802",
+      "mode": "replace",
+      "examples": [
+        {
+          "en": "What are your plans for the summer vacation?",
+          "zh": "你暑假有什么计划？"
+        },
+        {
+          "en": "I've been a volunteer there since last year.",
+          "zh": "我从去年起就在那里做志愿者。"
+        },
+        {
+          "en": "I exercise with the elderly to help them stay active.",
+          "zh": "我和老人一起锻炼，帮助他们保持活力。",
+          "note": "the elderly：老人"
+        },
+        {
+          "en": "I think I'll do some volunteer work at a nursing home with my youth group.",
+          "zh": "我想和青年团去养老院做志愿者。",
+          "note": "nursing home：养老院"
+        }
+      ],
+      "textbook": [
+        {
+          "en": "I exercise with the elderly to help them stay active.",
+          "zh": "我和老人一起锻炼，帮助他们保持活力。",
+          "source": "人教版八年级下册 Unit 8 Making a Difference"
+        },
+        {
+          "en": "I think I'll do some volunteer work at a nursing home with my youth group.",
+          "zh": "我想和青年团去养老院做志愿者。",
+          "source": "人教版八年级下册 Unit 8 Making a Difference"
+        },
+        {
+          "en": "What are your plans for the summer vacation?",
+          "zh": "你暑假有什么计划？",
+          "source": "人教版八年级下册 Unit 8 Making a Difference"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "choice",
+          "q": "I exercise with ______ to help them stay active.（我和老人一起锻炼，帮助他们保持活力。）",
+          "options": [
+            "the elderly",
+            "nursing home",
+            "sign up",
+            "in need"
+          ],
+          "answer": "the elderly",
+          "explanation": "the elderly 意为“老人”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "I think I'll do some volunteer work at a ______ with my youth group.（我想和青年团去养老院做志愿者。）",
+          "options": [
+            "the elderly",
+            "sign up",
+            "in need",
+            "nursing home"
+          ],
+          "answer": "nursing home",
+          "explanation": "nursing home 意为“养老院”，是本单元的固定搭配。"
+        },
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“报名”？",
+          "options": [
+            "nursing home",
+            "in need",
+            "sign up",
+            "the elderly"
+          ],
+          "answer": "sign up",
+          "explanation": "sign up 意为“报名”。"
+        },
+        {
+          "type": "choice",
+          "q": "下列哪一项表示“需要帮助的”？",
+          "options": [
+            "sign up",
+            "in need",
+            "the elderly",
+            "nursing home"
+          ],
+          "answer": "in need",
+          "explanation": "in need 意为“需要帮助的”。"
+        }
+      ]
     }
   ]
 }

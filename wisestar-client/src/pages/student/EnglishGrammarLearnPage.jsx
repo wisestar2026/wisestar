@@ -62,6 +62,9 @@ function answerText(answer) {
 /** 选项序号字母，供题干选项与答案对照 */
 const OPTION_LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
 
+/** 学习步骤序号：按当前语法点实际拥有的区块顺序编号，避免缺块时出现空号 */
+const STEP_MARKS = ['①', '②', '③', '④', '⑤', '⑥'];
+
 /** 讲解段落按换行拆分为多段，避免长文本挤成一块 */
 function splitParagraphs(text) {
   return String(text || '')
@@ -172,6 +175,8 @@ export default function EnglishGrammarLearnPage() {
                   .slice(0, 3);
                 const contentParagraphs = splitParagraphs(item.content)
                   .filter((line) => line !== (item.title || '').trim());
+                let stepIndex = 0;
+                const nextStep = () => STEP_MARKS[stepIndex++] || '';
                 return (
                   <div className="eng-grammar-card" key={item.id || `${unit}-${idx}`}>
                     <div className="eng-grammar-head">
@@ -181,7 +186,7 @@ export default function EnglishGrammarLearnPage() {
 
                     {textbook.length > 0 && (
                       <div className="eng-grammar-block">
-                        <div className="eng-grammar-examples-label">① 先观察 · 课本原句</div>
+                        <div className="eng-grammar-examples-label">{nextStep()} 先观察 · 课本原句</div>
                         <ul className="eng-grammar-textbook">
                           {textbook.map((line, i) => {
                             const en = exampleText(line);
@@ -211,14 +216,14 @@ export default function EnglishGrammarLearnPage() {
 
                     {item.structure && (
                       <div className="eng-grammar-block eng-grammar-structure">
-                        <div className="eng-grammar-examples-label">② 找规律 · 句子是怎么搭起来的</div>
+                        <div className="eng-grammar-examples-label">{nextStep()} 找规律 · 句子是怎么搭起来的</div>
                         <div className="eng-grammar-structure-text">{item.structure}</div>
                       </div>
                     )}
 
                     {contentParagraphs.length > 0 && (
                       <div className="eng-grammar-block eng-grammar-rule">
-                        <div className="eng-grammar-examples-label">③ 规律小结</div>
+                        <div className="eng-grammar-examples-label">{nextStep()} 规律小结</div>
                         <div className="eng-grammar-content">
                           {contentParagraphs.map((line, i) => (
                             <p key={`${item.id || idx}-p-${i}`}>{line}</p>
@@ -229,7 +234,7 @@ export default function EnglishGrammarLearnPage() {
 
                     {orderedExamples.length > 0 && (
                       <div className="eng-grammar-examples">
-                        <div className="eng-grammar-examples-label">④ 试着读 · 例句由短到长</div>
+                        <div className="eng-grammar-examples-label">{nextStep()} 试着读 · 例句由短到长</div>
                         <ul>
                           {orderedExamples.map((ex, i) => {
                             const en = exampleText(ex);
@@ -259,7 +264,7 @@ export default function EnglishGrammarLearnPage() {
 
                     {exercises.length > 0 && (
                       <div className="eng-grammar-block eng-grammar-exercises">
-                        <div className="eng-grammar-examples-label">⑤ 小挑战 · 选一选</div>
+                        <div className="eng-grammar-examples-label">{nextStep()} 小挑战 · 选一选</div>
                         <ol>
                           {exercises.map((ex, i) => {
                             const options = Array.isArray(ex?.options) ? ex.options : [];
@@ -286,11 +291,16 @@ export default function EnglishGrammarLearnPage() {
                                   </div>
                                 )}
                                 <div className="eng-grammar-answer">
-                                  答案：
+                                  <span className="eng-grammar-answer-label">答案：</span>
                                   {answerIndex >= 0 ? `${OPTION_LETTERS[answerIndex] || answerIndex + 1}. ` : ''}
                                   {answer || '见解析'}
-                                  {ex?.explanation && <span>　解析：{ex.explanation}</span>}
                                 </div>
+                                {ex?.explanation && (
+                                  <div className="eng-grammar-explanation">
+                                    <span className="eng-grammar-explanation-label">解析：</span>
+                                    {ex.explanation}
+                                  </div>
+                                )}
                               </li>
                             );
                           })}

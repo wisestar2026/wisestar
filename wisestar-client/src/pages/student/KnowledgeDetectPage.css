@@ -201,6 +201,13 @@
 .kd-weak-empty { font-size: calc(19.5 * var(--page-u)); color: #1d8a4e; padding: calc(6 * var(--page-u)) 0; }
 
 .kd-detail-list { display: flex; flex-direction: column; gap: calc(12 * var(--page-u)); }
+.kd-detail-group { display: flex; flex-direction: column; gap: calc(10 * var(--page-u)); }
+.kd-detail-group-head {
+  display: flex; align-items: center; justify-content: space-between; gap: calc(12 * var(--page-u));
+  padding: calc(6 * var(--page-u)) calc(4 * var(--page-u)); border-bottom: calc(1 * var(--page-u)) dashed #dbe9f3;
+  color: #2b5a78; font-size: calc(18 * var(--page-u)); font-weight: 700;
+}
+.kd-detail-group-score { color: #6f8da0; font-size: calc(15 * var(--page-u)); font-weight: 600; }
 .kd-detail-item {
   border-radius: calc(12 * var(--page-u));
   padding: calc(12 * var(--page-u)) calc(14 * var(--page-u));

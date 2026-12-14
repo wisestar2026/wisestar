@@ -222,6 +222,11 @@ public class SurveySchema implements Serializable {
 		private Integer blankCount;
 
 		/**
+		 * 整卷模式下每个空位对应的原题号（如 33—40，前端答题卡按原题号展示）
+		 */
+		private List<Integer> blankLabels;
+
+		/**
 		 * 是否允许移动地图修改位置
 		 */
 		private Boolean mapMove;

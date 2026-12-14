@@ -23,10 +23,12 @@ import {
   getEnglishPracticeLast,
   getEnglishPracticeSummary,
   getEnglishUnitPaper,
+  getEnglishUnitPaperView,
   submitEnglishUnitPaper,
 } from '../../api/englishStudent';
 import QuestionCard from '../../components/practice/QuestionCard';
 import EnglishQuizLayout from '../../components/student/EnglishQuizLayout';
+import EnglishPaperLayout from '../../components/student/EnglishPaperLayout';
 import EnglishPracticeResult from '../../components/student/EnglishPracticeResult';
 import HandRaiseButton from '../../components/student/HandRaiseButton';
 import { matchDetectUnit } from '../../utils/english';
@@ -47,6 +49,7 @@ export default function EnglishUnitPracticePage() {
   // 步骤：loading 加载 → answer 作答 → report 报告 → empty 无题
   const [step, setStep] = useState('loading');
   const [questions, setQuestions] = useState([]);
+  const [sections, setSections] = useState([]);
   const [answers, setAnswers] = useState({});
   const [changes, setChanges] = useState({});
   const [current, setCurrent] = useState(0);
@@ -67,20 +70,39 @@ export default function EnglishUnitPracticePage() {
       // 检测单元名可能是「Unit 1」或「Module 1」，与内容包全名对不上时仍按单元全名组卷；
       // chapterId 只用于收敛同名单元的薄弱点，缺失不影响出题。
       const target = matchDetectUnit(unitsRes?.data, unit);
-      const genRes = await getEnglishUnitPaper({
-        version,
-        grade,
-        term,
-        unit,
-        chapterId: target?.id,
-        questionCount: 36,
-      });
-      const list = genRes?.data || [];
+      let list = [];
+      let paperSections = [];
+      // 人教版初中走五类大题整卷；没有技能题库时回退到原阶梯卷。
+      if (version === '人教版') {
+        const paperRes = await getEnglishUnitPaperView({
+          version,
+          grade,
+          term,
+          unit,
+          chapterId: target?.id,
+          questionCount: 40,
+        });
+        paperSections = paperRes?.data?.sections || [];
+        list = paperSections.flatMap((section) => section.questions || []);
+      }
+      if (list.length === 0) {
+        const genRes = await getEnglishUnitPaper({
+          version,
+          grade,
+          term,
+          unit,
+          chapterId: target?.id,
+          questionCount: 36,
+        });
+        list = genRes?.data || [];
+        paperSections = [];
+      }
       if (list.length === 0) {
         setStep('empty');
         return;
       }
       setChapterId(target?.id || '');
+      setSections(paperSections);
       setQuestions(list);
       setAnswers({});
       setChanges({});
@@ -160,6 +182,38 @@ export default function EnglishUnitPracticePage() {
   }
 
   // ============================ 作答 ============================
+  if (step === 'answer' && sections.length > 0) {
+    return (
+      <div className="kd-wrap kd-answer-wrap sll-page-enter eng-stage">
+        <button type="button" className="eng-learn-back" onClick={() => navigate('/student/english')}>
+          ← 返回学习中心
+        </button>
+        <div className="kd-answer-top">
+          <div className="kd-answer-title">
+            <span className="kd-answer-emoji">📘</span>
+            单元测评 · {unit}
+          </div>
+          <div className="kd-answer-meta">已完成 {answeredCount} / {questions.length}</div>
+        </div>
+        <Progress
+          percent={Math.round((answeredCount / questions.length) * 100)}
+          showInfo={false}
+          strokeColor="#2f8ae0"
+          style={{ marginBottom: 16 }}
+        />
+        <EnglishPaperLayout
+          sections={sections}
+          answers={answers}
+          onChange={handleAnswerChange}
+          answeredCount={answeredCount}
+          total={questions.length}
+          submitting={submitting}
+          onSubmit={handleSubmit}
+        />
+      </div>
+    );
+  }
+
   if (step === 'answer') {
     const q = questions[current];
     return (
@@ -223,6 +277,8 @@ export default function EnglishUnitPracticePage() {
   const items = (rep.details || []).map((d) => ({
     questionId: d.questionId,
     knowledgePoint: d.knowledgePoint,
+    sectionKey: d.question?.sectionKey,
+    sectionTitle: d.question?.sectionTitle,
     studentAnswer: d.studentAnswer,
     correctAnswer: formatCorrectAnswers(d.questionType, d.correctAnswers),
     correct: d.correct,

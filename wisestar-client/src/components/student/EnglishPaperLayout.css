@@ -1,0 +1,352 @@
+/* ============================================================
+ * EnglishPaperLayout.css - 初中英语单元测评整卷版式
+ * 左侧整卷大题区块 + 右侧按题型分组的答题卡。
+ * 尺寸统一走 --page-u（由 .eng-stage 提供）。
+ * ============================================================ */
+.engp-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(212 * var(--page-u));
+  gap: calc(18 * var(--page-u));
+  align-items: start;
+  width: 100%;
+  max-width: calc(1240 * var(--page-u));
+  margin: 0 auto;
+}
+
+.engp-main { min-width: 0; }
+
+.engp-paper {
+  display: flex;
+  flex-direction: column;
+  gap: calc(26 * var(--page-u));
+  padding: calc(26 * var(--page-u)) calc(32 * var(--page-u)) calc(30 * var(--page-u));
+  border: 1px solid #e6eef5;
+  border-radius: calc(18 * var(--page-u));
+  background: #fff;
+  box-shadow: 0 calc(10 * var(--page-u)) calc(30 * var(--page-u)) rgba(31, 127, 190, 0.1);
+}
+
+.engp-section + .engp-section {
+  padding-top: calc(24 * var(--page-u));
+  border-top: 1px dashed #e2eef7;
+}
+
+.engp-section-head { margin-bottom: calc(14 * var(--page-u)); }
+
+.engp-section-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: calc(10 * var(--page-u));
+  margin: 0;
+  color: #1f4f6d;
+  font-size: calc(20 * var(--page-u));
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.engp-section-range {
+  color: #6e8ca0;
+  font-size: calc(14 * var(--page-u));
+  font-weight: 500;
+}
+
+.engp-section-instruction {
+  margin: calc(6 * var(--page-u)) 0 0;
+  color: #7893a5;
+  font-size: calc(14 * var(--page-u));
+  line-height: 1.7;
+}
+
+.engp-wordbank {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(12 * var(--page-u));
+  margin-bottom: calc(16 * var(--page-u));
+  padding: calc(12 * var(--page-u)) calc(16 * var(--page-u));
+  border: 1px dashed #a9cfeb;
+  border-radius: calc(12 * var(--page-u));
+  background: #f5fbff;
+}
+
+.engp-wordbank-label {
+  flex: none;
+  color: #2f8ae0;
+  font-size: calc(14 * var(--page-u));
+  font-weight: 700;
+  line-height: 1.9;
+}
+
+.engp-wordbank-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(6 * var(--page-u)) calc(16 * var(--page-u));
+}
+
+.engp-word-chip {
+  color: #33556b;
+  font-size: calc(16 * var(--page-u));
+  line-height: 1.9;
+}
+
+.engp-passage {
+  margin-bottom: calc(16 * var(--page-u));
+  padding: calc(14 * var(--page-u)) calc(18 * var(--page-u));
+  border-left: calc(3 * var(--page-u)) solid #7fc0ea;
+  border-radius: calc(10 * var(--page-u));
+  background: #f7fbfe;
+}
+
+.engp-passage-title {
+  margin-bottom: calc(6 * var(--page-u));
+  color: #33556b;
+  font-size: calc(16 * var(--page-u));
+  font-weight: 600;
+}
+
+.engp-passage-text {
+  margin: 0;
+  color: #3f5d70;
+  font-size: calc(16 * var(--page-u));
+  line-height: 1.95;
+}
+
+.engp-blank-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(12 * var(--page-u)) calc(20 * var(--page-u));
+  max-width: calc(720 * var(--page-u));
+}
+
+.engp-blank-row {
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--page-u));
+}
+
+.engp-blank-no {
+  flex: none;
+  min-width: calc(28 * var(--page-u));
+  color: #33556b;
+  font-size: calc(16 * var(--page-u));
+  font-weight: 600;
+  text-align: right;
+}
+
+.engp-questions {
+  display: flex;
+  flex-direction: column;
+  gap: calc(22 * var(--page-u));
+}
+
+.engp-question + .engp-question {
+  padding-top: calc(18 * var(--page-u));
+  border-top: 1px dotted #e8f0f6;
+}
+
+/* 题卡内题干字号回归整卷层级，避免每道小题都像独立页面 */
+.engp-question .ant-typography h4,
+.engp-question h4.ant-typography {
+  font-size: calc(17 * var(--page-u)) !important;
+  line-height: 1.85 !important;
+  font-weight: 500 !important;
+}
+
+/* 右侧答题卡：按题型分组 */
+.engp-rail {
+  position: sticky;
+  top: calc(16 * var(--page-u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(10 * var(--page-u));
+  padding: calc(14 * var(--page-u));
+  border: 1px solid #e2eef7;
+  border-radius: calc(14 * var(--page-u));
+  background: #f7fbfe;
+}
+
+.engp-rail-title {
+  color: #33556b;
+  font-size: calc(15 * var(--page-u));
+  font-weight: 600;
+}
+
+.engp-rail-meta {
+  color: #7b95a7;
+  font-size: calc(12 * var(--page-u));
+}
+
+.engp-rail-groups {
+  display: flex;
+  flex-direction: column;
+  gap: calc(10 * var(--page-u));
+}
+
+.engp-rail-group { display: flex; flex-direction: column; gap: calc(6 * var(--page-u)); }
+
+.engp-rail-group-title {
+  color: #5b7b8f;
+  font-size: calc(13 * var(--page-u));
+  font-weight: 600;
+}
+
+.engp-rail-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(8 * var(--page-u));
+  padding: calc(7 * var(--page-u)) calc(10 * var(--page-u));
+  border: 1px solid #d5e5f1;
+  border-radius: calc(8 * var(--page-u));
+  background: #fff;
+  color: #47697e;
+  font-size: calc(13 * var(--page-u));
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.engp-rail-row:hover { border-color: #8fc0e6; }
+.engp-rail-row.is-done { background: #e9f4fd; border-color: #9ed0f5; }
+.engp-rail-row.is-active {
+  border-color: #2f8ae0;
+  background: #2f8ae0;
+  color: #fff;
+  box-shadow: 0 calc(4 * var(--page-u)) calc(10 * var(--page-u)) rgba(47, 138, 224, 0.25);
+}
+
+.engp-rail-progress { font-weight: 500; opacity: 0.85; }
+
+.engp-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(4 * var(--page-u)) calc(10 * var(--page-u));
+  color: #7b95a7;
+  font-size: calc(12 * var(--page-u));
+}
+.engp-legend span { display: inline-flex; align-items: center; gap: calc(4 * var(--page-u)); }
+.engp-dot {
+  width: calc(9 * var(--page-u));
+  height: calc(9 * var(--page-u));
+  border: 1px solid #d5e5f1;
+  border-radius: calc(3 * var(--page-u));
+  background: #fff;
+}
+.engp-dot.is-done { background: #e9f4fd; border-color: #9ed0f5; }
+.engp-dot.is-active { background: #2f8ae0; border-color: #2f8ae0; }
+
+.engp-submit { margin-top: calc(2 * var(--page-u)); }
+
+@media (max-width: 1180px) {
+  .engp-shell { grid-template-columns: minmax(0, 1fr); }
+  .engp-rail { position: static; }
+  .engp-rail-groups {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: calc(10 * var(--page-u));
+  }
+}
+@media (max-width: 760px) {
+  .engp-paper { padding: calc(16 * var(--page-u)) calc(16 * var(--page-u)); }
+  .engp-rail-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .engp-blank-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* 每大题一页：题目区块滚动定位时留出顶部间距 */
+.engp-shell { scroll-margin-top: calc(14 * var(--page-u)); }
+
+.engp-section-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(12 * var(--page-u));
+  padding-top: calc(18 * var(--page-u));
+  border-top: 1px dashed #e2eef7;
+}
+
+.engp-section-nav-meta {
+  color: #5b7b8f;
+  font-size: calc(14 * var(--page-u));
+  font-weight: 600;
+}
+
+/* 汉译英：中文提示 + 英文骨架，空位直接在横线上作答 */
+.engp-translation {
+  display: flex;
+  flex-direction: column;
+  gap: calc(10 * var(--page-u));
+}
+
+.engp-trans-meta {
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--page-u));
+  color: #7b95a7;
+  font-size: calc(13 * var(--page-u));
+}
+
+.engp-trans-zh {
+  color: #33556b;
+  font-size: calc(16 * var(--page-u));
+  line-height: 1.8;
+}
+
+.engp-trans-en {
+  color: #3f5d70;
+  font-size: calc(17 * var(--page-u));
+  line-height: 2.4;
+}
+
+.engp-inline-blank {
+  display: inline-block;
+  width: calc(92 * var(--page-u));
+  margin: 0 calc(4 * var(--page-u));
+  padding: 0 calc(4 * var(--page-u));
+  border: 0;
+  border-bottom: calc(2 * var(--page-u)) solid #8bb8d8;
+  outline: none;
+  background: transparent;
+  color: #1f4f6d;
+  font-size: calc(16 * var(--page-u));
+  text-align: center;
+}
+
+.engp-inline-blank:focus {
+  border-bottom-color: #2f8ae0;
+  background: #f2f9ff;
+}
+
+@media (max-width: 760px) {
+  .engp-inline-blank { width: calc(72 * var(--page-u)); }
+}
+
+/* 句型转换：一个单词一个方框 */
+.engp-question--rewrite .practice-word-slot.ant-input {
+  flex: 1 1 calc(96 * var(--page-u));
+  width: auto;
+  min-width: calc(88 * var(--page-u));
+  max-width: calc(200 * var(--page-u));
+  height: calc(44 * var(--page-u));
+  padding: 0 calc(10 * var(--page-u)) calc(8 * var(--page-u));
+  border: 1px solid transparent;
+  border-radius: calc(8 * var(--page-u));
+  background-color: transparent !important;
+  background-image: linear-gradient(#cfe2ef, #cfe2ef) !important;
+  background-size: calc(100% - calc(14 * var(--page-u))) calc(2 * var(--page-u)) !important;
+  background-position: center bottom calc(6 * var(--page-u)) !important;
+  background-repeat: no-repeat !important;
+  box-shadow: none !important;
+  font-size: calc(17 * var(--page-u));
+  line-height: calc(36 * var(--page-u));
+  text-align: center;
+}
+
+.engp-question--rewrite .practice-word-slot.ant-input:hover {
+  background-color: transparent !important;
+  background-image: linear-gradient(#a9cbe2, #a9cbe2) !important;
+}
+
+.engp-question--rewrite .practice-word-slot.ant-input:focus {
+  background-color: transparent !important;
+  background-image: linear-gradient(#3f97d4, #3f97d4) !important;
+}

@@ -103,6 +103,40 @@ export default function EnglishPracticeResult({
 
   const score = summary?.score ?? summary?.lastScore ?? 0;
   const attempted = summary?.attempts || 0;
+  const hasSections = items.some((item) => item.sectionTitle);
+
+  // 整卷结果按大题分组，旧练习（无大题字段）保持原平铺列表
+  const renderDetailList = () => {
+    if (!hasSections) {
+      return items.map((item, index) => (
+        <ResultItem item={item} index={index} key={item.questionId || index} />
+      ));
+    }
+    const groups = [];
+    items.forEach((item, index) => {
+      const key = item.sectionKey || item.sectionTitle;
+      let group = groups[groups.length - 1];
+      if (!group || group.key !== key) {
+        group = { key, title: item.sectionTitle, items: [] };
+        groups.push(group);
+      }
+      group.items.push({ item, index });
+    });
+    return groups.map((group) => {
+      const correct = group.items.filter(({ item }) => item.correct === 1).length;
+      return (
+        <div className="kd-detail-group" key={group.key}>
+          <div className="kd-detail-group-head">
+            <span>{group.title}</span>
+            <span className="kd-detail-group-score">答对 {correct} / {group.items.length}</span>
+          </div>
+          {group.items.map(({ item, index }) => (
+            <ResultItem item={item} index={index} key={item.questionId || index} />
+          ))}
+        </div>
+      );
+    });
+  };
 
   const openLast = async () => {
     if (!loadLast) return;
@@ -154,9 +188,7 @@ export default function EnglishPracticeResult({
           <span className="kd-dim-tip">本次作答 {items.length} 题</span>
         </div>
         <div className="kd-detail-list">
-          {items.map((item, index) => (
-            <ResultItem item={item} index={index} key={item.questionId || index} />
-          ))}
+          {renderDetailList()}
           {!items.length && <div className="kd-dim-empty">暂无作答明细</div>}
         </div>
       </div>

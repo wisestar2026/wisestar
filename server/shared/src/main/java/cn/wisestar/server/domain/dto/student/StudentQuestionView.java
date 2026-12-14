@@ -42,4 +42,28 @@ public class StudentQuestionView {
 	/** 题目内容（选项等；已剥离 attribute.examCorrectAnswer 与选项级答案标记） */
 	private SurveySchema schema;
 
+	/** 所属大题 key（整卷模式） */
+	private String sectionKey;
+
+	/** 所属大题标题（整卷模式） */
+	private String sectionTitle;
+
+	/** 所属大题指导语（整卷模式） */
+	private String sectionInstruction;
+
+	/** 大题顺序 1—10（整卷模式） */
+	private Integer sectionOrder;
+
+	/** 全卷题号 1—40（整卷模式） */
+	private Integer questionOrder;
+
+	/** 本大题小题数（整卷模式） */
+	private Integer sectionQuestionCount;
+
+	/** 本大题内序号 1—4（整卷模式） */
+	private Integer sectionQuestionIndex;
+
+	/** 选项画线部分（语音辨析，按选项顺序；无画线为 null） */
+	private List<String> optionUnderlines;
+
 }

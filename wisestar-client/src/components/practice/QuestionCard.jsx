@@ -55,7 +55,7 @@ const { Title, Text, Paragraph } = Typography;
 // 题型中文映射（与 practiceHelpers / questionTypes 保持一致）
 const TYPE_LABELS = {
   Radio: '单选题', Checkbox: '多选题', Select: '下拉题',
-  FillBlank: '单项填空', Text: '多行文本', Score: '评分题',
+  FillBlank: '单项填空', Text: '多行文本', Textarea: '多行文本', Score: '评分题',
   Remark: '备注说明', Judge: '判断题', MultipleBlank: '多项填空',
 };
 
@@ -76,6 +76,27 @@ export default function QuestionCard({
 
   // 选项区整块图片（"四个选项是一张图"的题目）：设置后选项文本通常为 A/B/C/D 字母
   const optionImage = attr.examOptionImage || '';
+
+  // 语音辨析画线：optionUnderlines 与选项一一对应，命中部分加下划线
+  const renderOptionTitle = (opt, optionIndex) => {
+    const marks = question?.optionUnderlines;
+    const mark = Array.isArray(marks) ? marks[optionIndex] : '';
+    const text = String(opt.title || '');
+    if (!mark || !text) {
+      return <RichContent text={opt.title} />;
+    }
+    const pos = text.toLowerCase().indexOf(String(mark).toLowerCase());
+    if (pos < 0) {
+      return <RichContent text={opt.title} />;
+    }
+    return (
+      <span>
+        {text.slice(0, pos)}
+        <u>{text.slice(pos, pos + String(mark).length)}</u>
+        {text.slice(pos + String(mark).length)}
+      </span>
+    );
+  };
 
   // 当前题判题结果（已确认的题存在，用于展示对错）
   const result = confirmed?.[question?.id];
@@ -171,6 +192,10 @@ export default function QuestionCard({
   if (wordSlotCount > 1 && titleBlankCount === 1) {
     displayTitleText = titleText.replace(/_{3,}/, Array(wordSlotCount).fill('_____').join(' '));
   }
+  // 题干自带「1.」这类序号时去掉，避免与题卡左侧题号重复。
+  const indexPrefix = new RegExp(`^\\s*${index}\\s*[.．、]\\s*`);
+  displayTitleText = displayTitleText.replace(indexPrefix, '');
+  const hasDisplayTitle = displayTitleText.trim().length > 0;
   const blankCount = qtype === 'MultipleBlank'
     ? (stdParts.length > 0 ? stdParts.length
       : (attrBlankCount > 0 ? attrBlankCount
@@ -237,7 +262,7 @@ export default function QuestionCard({
         apply: handleTextChange,
       };
     }
-    if (qtype === 'Text') {
+    if (qtype === 'Text' || qtype === 'Textarea') {
       return {
         el: textAreaRef.current,
         current: value?.type === 'text' ? value.text : '',
@@ -300,6 +325,7 @@ export default function QuestionCard({
   const keyboardUsable = showKeyboard && !locked && (
     (qtype === 'FillBlank' && (hasWordSlots || !isStdCycle(stdParts[0])))
     || qtype === 'Text'
+    || qtype === 'Textarea'
     || (qtype === 'MultipleBlank'
       && Array.from({ length: blankCount }).some((_, i) => !isStdCycle(stdParts[i])))
   );
@@ -316,7 +342,8 @@ export default function QuestionCard({
         <Text type="secondary">第 {index} / {total} 题</Text>
       </Space>
 
-      {/* ---- 题干 ---- */}
+      {/* ---- 题干（自带题号且已由左侧题号展示的，不再重复渲染） ---- */}
+      {hasDisplayTitle && (
       <Title level={4} style={{ marginTop: 0, marginBottom: attr.examImages?.length ? 16 : 20, lineHeight: 1.8, fontSize: 20, fontWeight: isWordCloze ? 400 : undefined }}>
         <span style={{ display: 'flex', gap: 6, alignItems: 'flex-start' }}>
           <span style={{ flex: 'none' }}>{index}.</span>
@@ -338,11 +365,12 @@ export default function QuestionCard({
                 </div>
               </>
             ) : (
-              <RichContent text={displayTitleText || '(未命名题目)'} />
+              <RichContent text={displayTitleText} />
             )}
           </span>
         </span>
       </Title>
+      )}
 
       {/* 配图（如有） */}
       {attr.examImages?.length > 0 && (
@@ -361,7 +389,7 @@ export default function QuestionCard({
               <Image src={optionImage} alt="选项图" style={{ maxWidth: '100%' }} />
             </div>
           )}
-          {children.map((opt) => {
+          {children.map((opt, optIndex) => {
             const selected = value?.type === 'option' && value.optionId === opt.id;
             return (
               <div key={opt.id} style={optionStyle(opt, selected)} onClick={() => handleOptionClick(opt)}>
@@ -371,7 +399,7 @@ export default function QuestionCard({
                     {selected && !result.correctAnswers.includes(opt.title) && <CloseCircleOutlined style={{ color: '#ff4d4f' }} />}
                   </>
                 )}
-                <span><RichContent text={opt.title} /></span>
+                <span>{renderOptionTitle(opt, optIndex)}</span>
               </div>
             );
           })}
@@ -385,7 +413,7 @@ export default function QuestionCard({
               <Image src={optionImage} alt="选项图" style={{ maxWidth: '100%' }} />
             </div>
           )}
-          {children.map((opt) => {
+          {children.map((opt, optIndex) => {
             const selected = value?.type === 'options' && value.optionIds.includes(opt.id);
             return (
               <div key={opt.id} style={optionStyle(opt, selected)} onClick={() => handleMultiClick(opt)}>
@@ -395,7 +423,7 @@ export default function QuestionCard({
                     {selected && !result.correctAnswers.includes(opt.title) && <CloseCircleOutlined style={{ color: '#ff4d4f' }} />}
                   </>
                 )}
-                <span><RichContent text={opt.title} /></span>
+                <span>{renderOptionTitle(opt, optIndex)}</span>
               </div>
             );
           })}
@@ -452,7 +480,7 @@ export default function QuestionCard({
         </div>
       )}
 
-      {(qtype === 'FillBlank' || qtype === 'Text') && (
+      {(qtype === 'FillBlank' || qtype === 'Text' || qtype === 'Textarea') && (
         <div>
           {qtype === 'FillBlank' ? (
             isStdCycle(stdParts[0]) ? (

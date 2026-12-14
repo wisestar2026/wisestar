@@ -125,6 +125,35 @@ final class EnglishBehaviorJudge {
 	}
 
 	/**
+	 * 句型转换：整句比较；词序错但词全用对=不稳定；漏词/多词=漏洞。
+	 *
+	 * @param expected 标准答案
+	 * @param accepts 可接受变体
+	 * @param actual 学员作答
+	 */
+	static Mastery judgeRewrite(String expected, List<String> accepts, String actual) {
+		if (!StringUtils.hasText(actual)) {
+			return Mastery.FLAW;
+		}
+		List<String> exp = tokens(expected);
+		List<String> act = tokens(actual);
+		if (exp.isEmpty() || act.isEmpty()) {
+			return Mastery.FLAW;
+		}
+		if (exp.equals(act)) {
+			return Mastery.MASTERED;
+		}
+		if (accepts != null) {
+			for (String accept : accepts) {
+				if (act.equals(tokens(accept))) {
+					return Mastery.MASTERED;
+				}
+			}
+		}
+		return multiset(exp).equals(multiset(act)) ? Mastery.UNSTABLE : Mastery.FLAW;
+	}
+
+	/**
 	 * 挖空填空：全对且未用提示=掌握；用提示后全对或部分对=不稳定；全错/空白=漏洞。
 	 */
 	static Mastery judgeBlanks(List<String> expected, String actualText, Boolean hintUsed) {
@@ -135,7 +164,7 @@ final class EnglishBehaviorJudge {
 		int correct = 0;
 		int compared = Math.min(blanks.length, expected.size());
 		for (int i = 0; i < compared; i++) {
-			if (normalize(blanks[i]).equals(normalize(expected.get(i)))) {
+			if (matches(expected.get(i), blanks[i])) {
 				correct++;
 			}
 		}
@@ -155,7 +184,7 @@ final class EnglishBehaviorJudge {
 		String[] parts = actualText.split("\\|", -1);
 		int correct = 0;
 		for (int i = 0; i < Math.min(parts.length, expected.size()); i++) {
-			if (normalize(parts[i]).equals(normalize(expected.get(i)))) {
+			if (matches(expected.get(i), parts[i])) {
 				correct++;
 			}
 		}
@@ -185,6 +214,19 @@ final class EnglishBehaviorJudge {
 		List<String> sorted = new ArrayList<>(tokens);
 		sorted.sort(String::compareTo);
 		return sorted;
+	}
+
+	private static boolean matches(String expected, String actual) {
+		if (expected == null) {
+			return false;
+		}
+		String value = normalize(actual);
+		for (String item : expected.split("@")) {
+			if (normalize(item).equals(value)) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	private static String normalize(String value) {

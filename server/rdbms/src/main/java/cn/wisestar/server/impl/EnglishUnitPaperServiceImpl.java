@@ -10,6 +10,7 @@ import cn.wisestar.server.domain.dto.english.EnglishDiagnoseSubmitRequest;
 import cn.wisestar.server.domain.dto.english.EnglishSentenceExercise;
 import cn.wisestar.server.domain.dto.english.EnglishUnitPaperRequest;
 import cn.wisestar.server.domain.dto.english.EnglishUnitPaperSubmitRequest;
+import cn.wisestar.server.domain.dto.english.EnglishUnitPaperView;
 import cn.wisestar.server.domain.dto.student.StudentQuestionView;
 import cn.wisestar.server.domain.model.Chapter;
 import cn.wisestar.server.domain.model.DetectRecord;
@@ -42,6 +43,7 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.Deque;
 import java.util.HashMap;
@@ -52,6 +54,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Random;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.regex.Matcher;
@@ -78,6 +81,9 @@ public class EnglishUnitPaperServiceImpl implements EnglishUnitPaperService {
 	private static final int DEFAULT_COUNT = 36;
 
 	private static final int MAX_COUNT = 40;
+
+	/** 单次组卷最多带上的中考真题数，避免真题库扩容后一次练习上百题。 */
+	private static final int MAX_EXAM_PER_UNIT = 30;
 
 	/** 诊断卷每档题量（三档共 24 题，覆盖更多单元与知识点） */
 	private static final int DIAGNOSE_PER_LEVEL = 8;
@@ -121,16 +127,29 @@ public class EnglishUnitPaperServiceImpl implements EnglishUnitPaperService {
 	/** 中考真题题库（classpath: english/exam-questions.json）首次加载后缓存。 */
 	private volatile JsonNode examBank;
 
+	/** 初中单元测评技能题库（classpath: english/skill-questions/{7a,7b,8a,8b,9a}.json）按册缓存。 */
+	private final Map<String, JsonNode> skillBankCache = new ConcurrentHashMap<>();
+
 	@Override
 	public List<StudentQuestionView> generate(EnglishUnitPaperRequest request) {
 		if (request == null || !StringUtils.hasText(request.getUnit())) {
 			return Collections.emptyList();
 		}
 		List<Q> all = loadQuestions(request.getVersion(), request.getGrade(), request.getTerm(), request.getUnit());
+		// 真题单独追加，不参与普通题量的模块配额，也不因 base 选题被挤掉。
+		List<Q> exams = new ArrayList<>();
+		all.removeIf(q -> {
+			if (q.tag != null && q.tag.getContentKey() != null && q.tag.getContentKey().startsWith("exam:")) {
+				exams.add(q);
+				return true;
+			}
+			return false;
+		});
 		if (StringUtils.hasText(request.getModule())) {
 			all.removeIf(q -> !request.getModule().equals(q.module));
+			exams.removeIf(q -> !request.getModule().equals(q.module));
 		}
-		if (all.isEmpty()) {
+		if (all.isEmpty() && exams.isEmpty()) {
 			return Collections.emptyList();
 		}
 		int limit = request.getQuestionCount() == null ? DEFAULT_COUNT
@@ -175,9 +194,323 @@ public class EnglishUnitPaperServiceImpl implements EnglishUnitPaperService {
 				break;
 			}
 		}
+		// takeModule 在知识点很少时会按组内全部题量分配，这里按模块轮转收敛到目标题量。
+		if (paper.size() > limit) {
+			Map<String, Deque<Q>> byModule = new LinkedHashMap<>();
+			for (Q q : paper) {
+				byModule.computeIfAbsent(q.module, key -> new ArrayDeque<>()).add(q);
+			}
+			List<Q> trimmed = new ArrayList<>(limit);
+			while (trimmed.size() < limit) {
+				boolean picked = false;
+				for (Deque<Q> queue : byModule.values()) {
+					Q q = queue.poll();
+					if (q != null) {
+						trimmed.add(q);
+						picked = true;
+						if (trimmed.size() >= limit) {
+							break;
+						}
+					}
+				}
+				if (!picked) {
+					break;
+				}
+			}
+			paper = trimmed;
+		}
+		// 中考真题按单元追加，不占普通题量上限；阅读理解/完形填空走独立模块，不在此处追加。
+		for (Q exam : exams) {
+			if (paper.stream().noneMatch(q -> q.tag.getContentKey().equals(exam.tag.getContentKey()))) {
+				paper.add(exam);
+			}
+		}
 		Map<String, List<String>> kpPoints = loadKpPoints(paper);
 		return paper.stream().map(q -> toViewWithKp(q, kpPoints)).collect(Collectors.toList());
 	}
+
+	@Override
+	public EnglishUnitPaperView generatePaper(EnglishUnitPaperRequest request) {
+		EnglishUnitPaperView paper = new EnglishUnitPaperView();
+		if (request == null || !StringUtils.hasText(request.getUnit())) {
+			return paper;
+		}
+		paper.setTitle(request.getUnit() + " 单元测评");
+		List<Q> questions = loadSkillQuestions(request.getVersion(), request.getGrade(), request.getTerm(),
+				request.getUnit());
+		if (questions.isEmpty()) {
+			return paper;
+		}
+		Map<String, List<Q>> grouped = new LinkedHashMap<>();
+		for (Q q : questions) {
+			grouped.computeIfAbsent(q.sectionKey, key -> new ArrayList<>()).add(q);
+		}
+		Map<String, List<String>> kpPoints = loadKpPoints(questions);
+		int total = 0;
+		for (List<Q> group : grouped.values()) {
+			Q first = group.get(0);
+			EnglishUnitPaperView.Section section = new EnglishUnitPaperView.Section();
+			section.setSectionKey(first.sectionKey);
+			section.setKind(first.skillKind);
+			section.setOrder(first.sectionOrder);
+			section.setTitle(first.sectionTitle);
+			section.setInstruction(first.sectionInstruction);
+			section.setWordBank(first.wordBank);
+			section.setPassage(first.passage);
+			section.setPassageTitle(first.passageTitle);
+			section.setQuestionCount(group.size());
+			section.setQuestions(group.stream().map(q -> toViewWithKp(q, kpPoints))
+					.collect(Collectors.toList()));
+			paper.getSections().add(section);
+			total += group.size();
+		}
+		paper.setTotal(total);
+		return paper;
+	}
+
+	/**
+	 * 加载初中单元测评技能题库中当前单元的题目。
+	 */
+	private List<Q> loadSkillQuestions(String version, String grade, String term, String unit) {
+		List<Q> result = new ArrayList<>();
+		JsonNode book = readSkillBank(grade, term);
+		if (book == null || !book.path("units").isArray()) {
+			return result;
+		}
+		for (JsonNode unitNode : book.path("units")) {
+			if (!unit.equals(unitNode.path("unit").asText())) {
+				continue;
+			}
+			for (JsonNode sectionNode : unitNode.path("sections")) {
+				String sectionKey = sectionNode.path("sectionKey").asText("");
+				String sectionTitle = sectionNode.path("title").asText("");
+				String sectionInstruction = sectionNode.path("instruction").asText("");
+				String skillKind = sectionNode.path("kind").asText("");
+				int sectionOrder = sectionNode.path("order").asInt(result.size() + 1);
+				List<String> wordBank = toStringList(sectionNode.path("wordBank"));
+				String passage = sectionNode.path("passage").asText(null);
+				String passageTitle = sectionNode.path("passageTitle").asText(null);
+				JsonNode questionNodes = sectionNode.path("questions");
+				int sectionQuestionCount = questionNodes.isArray() ? questionNodes.size() : 0;
+				int index = 0;
+				for (JsonNode qNode : questionNodes) {
+					index++;
+					Q q = toSkillQuestion(qNode, skillKind, version, grade, term, unit, sectionKey,
+							sectionTitle, sectionInstruction, sectionOrder, index, sectionQuestionCount,
+							wordBank, passage, passageTitle);
+					if (q != null) {
+						result.add(q);
+					}
+				}
+			}
+			break;
+		}
+		return result;
+	}
+
+	/**
+	 * 读取技能题库文件：七年级上册 7a、七年级下册 7b、八年级上册 8a、八年级下册 8b、九年级上册 9a。
+	 */
+	private JsonNode readSkillBank(String grade, String term) {
+		String file;
+		if ("七年级".equals(grade) && "上册".equals(term)) {
+			file = "7a";
+		}
+		else if ("七年级".equals(grade) && "下册".equals(term)) {
+			file = "7b";
+		}
+		else if ("八年级".equals(grade) && "上册".equals(term)) {
+			file = "8a";
+		}
+		else if ("八年级".equals(grade) && "下册".equals(term)) {
+			file = "8b";
+		}
+		else if ("九年级".equals(grade) && "上册".equals(term)) {
+			file = "9a";
+		}
+		else {
+			return null;
+		}
+		JsonNode cached = skillBankCache.get(file);
+		if (cached != null) {
+			return cached;
+		}
+		try (java.io.InputStream in = new org.springframework.core.io.ClassPathResource(
+				"english/skill-questions/" + file + ".json").getInputStream()) {
+			JsonNode bank = objectMapper.readTree(in);
+			skillBankCache.put(file, bank);
+			return bank;
+		}
+		catch (Exception e) {
+			log.warn("英语技能题库加载失败: {}", file, e);
+			return null;
+		}
+	}
+
+	/**
+	 * 把技能题库中的一道小题转换为统一组卷结构。
+	 */
+	private Q toSkillQuestion(JsonNode qNode, String skillKind, String version, String grade, String term,
+			String unit, String sectionKey, String sectionTitle, String sectionInstruction, int sectionOrder,
+			int sectionQuestionIndex, int sectionQuestionCount, List<String> wordBank, String passage,
+			String passageTitle) {
+		String rawId = qNode.path("id").asText("");
+		if (!StringUtils.hasText(rawId)) {
+			return null;
+		}
+		String key = rawId.startsWith("skill:") ? rawId : "skill:" + rawId;
+		int no = qNode.path("no").asInt(sectionQuestionIndex);
+		List<String> options = toStringList(qNode.path("options"));
+		List<String> underlines = toStringList(qNode.path("underlines"));
+		List<String> blanks = toStringList(qNode.path("blanks"));
+		List<String> accepts = toStringList(qNode.path("accepts"));
+		String answer = qNode.path("answer").asText("");
+		if (blanks.isEmpty() && StringUtils.hasText(answer)) {
+			blanks = new ArrayList<>(List.of(answer));
+		}
+		Q q = new Q();
+		q.skillKind = skillKind;
+		q.sectionKey = sectionKey;
+		q.sectionTitle = sectionTitle;
+		q.sectionInstruction = sectionInstruction;
+		q.sectionOrder = sectionOrder;
+		q.sectionQuestionIndex = sectionQuestionIndex;
+		q.sectionQuestionCount = sectionQuestionCount;
+		q.questionOrder = no;
+		q.wordBank = wordBank;
+		q.passage = passage;
+		q.passageTitle = passageTitle;
+		q.optionUnderlines = underlines;
+		if ("wordform".equals(skillKind) || "translation".equals(skillKind) || "wordbank".equals(skillKind)) {
+			q.blankLabels = blankLabels(qNode, no, blanks.size());
+		}
+		q.kind = skillKind;
+		q.options = options;
+		q.answer = answer;
+		q.answers = blanks;
+		q.analysis = qNode.path("analysis").asText("");
+		if ("pronunciation".equals(skillKind)) {
+			q.type = SurveySchema.QuestionType.Radio;
+		}
+		else if ("rewrite".equals(skillKind)) {
+			// 句型转换按单词逐个方框作答，交卷仍按整句比较。
+			q.type = SurveySchema.QuestionType.FillBlank;
+			q.answers = accepts;
+		}
+		else if ("translation".equals(skillKind)) {
+			q.type = SurveySchema.QuestionType.MultipleBlank;
+		}
+		else if ("wordform".equals(skillKind) || "wordbank".equals(skillKind)) {
+			q.type = blanks.size() > 1 ? SurveySchema.QuestionType.MultipleBlank
+					: SurveySchema.QuestionType.FillBlank;
+		}
+		else {
+			q.type = SurveySchema.QuestionType.FillBlank;
+		}
+		if (SurveySchema.QuestionType.FillBlank.equals(q.type)) {
+			q.answer = blanks.isEmpty() ? "" : blanks.get(0);
+		}
+		String stem = qNode.path("stem").asText("");
+		if ("rewrite".equals(skillKind)) {
+			String requirement = qNode.path("requirement").asText("");
+			q.title = (StringUtils.hasText(requirement) ? "（" + requirement + "）\n" : "") + stem;
+		}
+		else if ("translation".equals(skillKind)) {
+			String stemZh = qNode.path("stemZh").asText("");
+			q.title = (StringUtils.hasText(stemZh) ? stemZh + "\n" : "") + stem;
+		}
+		else {
+			q.title = StringUtils.hasText(stem) ? stem : "第 " + no + " 题";
+		}
+		EnglishContentTag tag = new EnglishContentTag();
+		tag.setContentKey(key);
+		tag.setVersion(version);
+		tag.setGrade(grade);
+		tag.setTerm(term);
+		tag.setUnit(unit);
+		tag.setModule(moduleOf(skillKind));
+		tag.setQuestionType(questionTypeLabel(skillKind));
+		tag.setKnowledgePoint(qNode.path("knowledgePoint").asText(sectionTitle));
+		tag.setLanguageSkill(languageSkillOf(skillKind));
+		tag.setCognitiveLevel("应用");
+		tag.setDistractorStrength("无");
+		tag.setDifficultySeed(qNode.path("difficulty").asText("D2"));
+		tag.setIsExamQuestion(1);
+		q.tag = tag;
+		q.module = tag.getModule();
+		return q;
+	}
+
+	private List<Integer> blankLabels(JsonNode qNode, int no, int blankCount) {
+		List<Integer> labels = new ArrayList<>();
+		JsonNode node = qNode.path("blankLabels");
+		if (node.isArray()) {
+			for (JsonNode item : node) {
+				labels.add(item.asInt());
+			}
+			return labels;
+		}
+		for (int i = 0; i < Math.max(1, blankCount); i++) {
+			labels.add(no + i);
+		}
+		return labels;
+	}
+
+	private String moduleOf(String skillKind) {
+		if ("pronunciation".equals(skillKind) || "wordbank".equals(skillKind)) {
+			return "单词";
+		}
+		if ("wordform".equals(skillKind)) {
+			return "语法";
+		}
+		return "句式";
+	}
+
+	private String questionTypeLabel(String skillKind) {
+		if ("pronunciation".equals(skillKind)) {
+			return "语音辨析";
+		}
+		if ("wordform".equals(skillKind)) {
+			return "词形填空";
+		}
+		if ("rewrite".equals(skillKind)) {
+			return "句型转换";
+		}
+		if ("translation".equals(skillKind)) {
+			return "汉译英";
+		}
+		if ("wordbank".equals(skillKind)) {
+			return "选词填空";
+		}
+		return "单元测评";
+	}
+
+	private String languageSkillOf(String skillKind) {
+		if ("pronunciation".equals(skillKind)) {
+			return "语音";
+		}
+		if ("rewrite".equals(skillKind)) {
+			return "语法";
+		}
+		if ("translation".equals(skillKind)) {
+			return "翻译";
+		}
+		return "词汇";
+	}
+
+	private List<String> toStringList(JsonNode node) {
+		List<String> result = new ArrayList<>();
+		if (node != null && node.isArray()) {
+			for (JsonNode item : node) {
+				String text = item.asText("");
+				if (StringUtils.hasText(text)) {
+					result.add(text.trim());
+				}
+			}
+		}
+		return result;
+	}
+
 
 	/** 批量加载题目涉及知识点的要点（按名称匹配，缺失时为空 Map）。 */
 	private Map<String, List<String>> loadKpPoints(Collection<Q> questions) {
@@ -237,8 +570,13 @@ public class EnglishUnitPaperServiceImpl implements EnglishUnitPaperService {
 				|| request.getItems() == null || request.getItems().isEmpty()) {
 			return new DetectReportView();
 		}
-		Map<String, Q> questions = loadQuestions(request.getVersion(), request.getGrade(), request.getTerm(),
-				request.getUnit()).stream().collect(Collectors.toMap(q -> q.tag.getContentKey(), q -> q, (a, b) -> a));
+		boolean skillPaper = request.getItems().stream()
+				.anyMatch(item -> item.getContentKey() != null && item.getContentKey().startsWith("skill:"));
+		List<Q> loaded = skillPaper
+				? loadSkillQuestions(request.getVersion(), request.getGrade(), request.getTerm(), request.getUnit())
+				: loadQuestions(request.getVersion(), request.getGrade(), request.getTerm(), request.getUnit());
+		Map<String, Q> questions = loaded.stream()
+				.collect(Collectors.toMap(q -> q.tag.getContentKey(), q -> q, (a, b) -> a));
 		DetectReportView report = buildReport(request.getVersion(), request.getGrade(), request.getTerm(), questions,
 				request.getItems(), Collections.emptyMap(), request.getUnit(), true);
 		// 练习结果另存一份：保留最高分、上次答题与错题本；诊断报告仍由学习诊断单独产出
@@ -751,6 +1089,11 @@ public class EnglishUnitPaperServiceImpl implements EnglishUnitPaperService {
 				result.add(q);
 			}
 		}
+		if (result.size() > MAX_EXAM_PER_UNIT) {
+			// 必须按稳定顺序截断：交卷会重新读取同一单元真题，随机子集会导致部分题目找不到而漏判。
+			result.sort(Comparator.comparing(q -> q.tag.getContentKey()));
+			return new ArrayList<>(result.subList(0, MAX_EXAM_PER_UNIT));
+		}
 		return result;
 	}
 
@@ -793,8 +1136,37 @@ public class EnglishUnitPaperServiceImpl implements EnglishUnitPaperService {
 			options.add(option.asText());
 		}
 		String answer = node.path("answer").asText("");
+		boolean fill = "FillBlank".equals(node.path("type").asText("Radio"));
 		String contentKey = "exam:" + node.path("id").asText();
-		if (options.size() < 2 || !StringUtils.hasText(answer) || !options.contains(answer)) {
+		String title = node.path("title").asText("");
+		int blankCount = countBlanks(title);
+		List<String> answers = new ArrayList<>();
+		if (fill) {
+			if (!StringUtils.hasText(answer) || !answer.matches(".*[A-Za-z].*") || answer.contains("【")) {
+				return null;
+			}
+			// 汉译英等题用 ; 分空；单个空内有 / 时取第一个可接受答案，避免练习端无法判分。
+			for (String part : answer.split(";")) {
+				String value = firstAlternative(part);
+				if (StringUtils.hasText(value)) {
+					answers.add(value);
+				}
+			}
+			if (answers.isEmpty()) {
+				return null;
+			}
+			if (blankCount > 1 && answers.size() == blankCount) {
+				answer = answers.get(0);
+			}
+			else if (blankCount == 1) {
+				answer = answers.get(0);
+				answers.clear();
+			}
+			else {
+				return null;
+			}
+		}
+		else if (options.size() < 2 || !StringUtils.hasText(answer) || !options.contains(answer)) {
 			return null;
 		}
 		String unit = node.path("unit").asText("");
@@ -808,7 +1180,7 @@ public class EnglishUnitPaperServiceImpl implements EnglishUnitPaperService {
 		tag.setGrade(node.path("grade").asText(""));
 		tag.setTerm(node.path("term").asText(""));
 		tag.setUnit(unit);
-		tag.setQuestionType("单项选择");
+		tag.setQuestionType(fill ? "填空题" : "单项选择");
 		tag.setKnowledgePoint(node.path("knowledgePoint").asText(unit + "·真题"));
 		tag.setLanguageSkill(node.path("languageSkill").asText("语法"));
 		tag.setCognitiveLevel(node.path("cognitiveLevel").asText("应用"));
@@ -819,15 +1191,34 @@ public class EnglishUnitPaperServiceImpl implements EnglishUnitPaperService {
 		q.tag = tag;
 		q.module = tag.getModule();
 		String source = node.path("source").asText("");
-		String title = node.path("title").asText("");
 		// 题干前缀如实反映来源：明确标注为模拟卷的不能冒充真题。
 		String label = source.contains("模拟") ? "【中考模拟】" : "【真题】";
 		q.title = StringUtils.hasText(source) ? label + source + "\n" + title : label + title;
-		q.type = SurveySchema.QuestionType.Radio;
+		q.type = !fill ? SurveySchema.QuestionType.Radio
+				: answers.size() > 1 ? SurveySchema.QuestionType.MultipleBlank : SurveySchema.QuestionType.FillBlank;
 		q.options = options;
 		q.answer = answer;
+		q.answers = answers;
 		q.analysis = node.path("analysis").asText("");
 		return q;
+	}
+
+	private int countBlanks(String title) {
+		Matcher matcher = java.util.regex.Pattern.compile("_{2,}").matcher(title == null ? "" : title);
+		int count = 0;
+		while (matcher.find()) {
+			count++;
+		}
+		return count;
+	}
+
+	private String firstAlternative(String value) {
+		String text = value == null ? "" : value.trim();
+		if (!StringUtils.hasText(text)) {
+			return "";
+		}
+		// big/large company -> big company；win/get -> win
+		return text.replaceAll("([A-Za-z]+)/[A-Za-z]+", "$1");
 	}
 
 
@@ -1255,16 +1646,29 @@ public class EnglishUnitPaperServiceImpl implements EnglishUnitPaperService {
 		view.setName(q.title);
 		view.setQuestionType(q.type);
 		view.setTag(new String[] { q.tag.getKnowledgePoint(), q.tag.getDifficultySeed() });
+		view.setSectionKey(q.sectionKey);
+		view.setSectionTitle(q.sectionTitle);
+		view.setSectionInstruction(q.sectionInstruction);
+		view.setSectionOrder(q.sectionOrder);
+		view.setQuestionOrder(q.questionOrder);
+		view.setSectionQuestionCount(q.sectionQuestionCount);
+		view.setSectionQuestionIndex(q.sectionQuestionIndex);
+		view.setOptionUnderlines(q.optionUnderlines);
 		SurveySchema schema = new SurveySchema();
 		schema.setId(q.tag.getContentKey());
 		schema.setTitle(q.title);
 		schema.setType(q.type);
+		if (q.blankLabels != null && !q.blankLabels.isEmpty()) {
+			schema.getAttribute().setBlankLabels(q.blankLabels);
+		}
 		if (SurveySchema.QuestionType.MultipleBlank.equals(q.type) && q.answers != null) {
 			schema.getAttribute().setBlankCount(q.answers.size());
 		}
 		else if (SurveySchema.QuestionType.FillBlank.equals(q.type) && StringUtils.hasText(q.answer)) {
 			// 句子填空（默写/连词成句等）按答案单词数下发空位数，练习端逐词给一个输入框。
-			int words = q.answer.trim().split("\\s+").length;
+			// 真题句子填空按题干真实空位数下发，一个空只给一个输入框（答案可能是一个短语）。
+			int words = q.tag.getContentKey().startsWith("exam:") ? countBlanks(q.title)
+					: q.answer.trim().split("\\s+").length;
 			if (words > 1) {
 				schema.getAttribute().setBlankCount(words);
 			}
@@ -1299,6 +1703,9 @@ public class EnglishUnitPaperServiceImpl implements EnglishUnitPaperService {
 			return EnglishBehaviorJudge.judgeChoice(correct, item.getChanges());
 		}
 		String text = answer.get("text") == null ? "" : String.valueOf(answer.get("text"));
+		if ("rewrite".equals(q.kind)) {
+			return EnglishBehaviorJudge.judgeRewrite(q.answer, q.answers, text);
+		}
 		if (SurveySchema.QuestionType.MultipleBlank.equals(q.type)) {
 			return EnglishBehaviorJudge.judgeBlanks(q.answers, text, item.getHintUsed());
 		}
@@ -1452,6 +1859,33 @@ public class EnglishUnitPaperServiceImpl implements EnglishUnitPaperService {
 		private String answer;
 
 		private String analysis;
+
+		/** 整卷大题信息（旧题源为 null） */
+		private String skillKind;
+
+		private String sectionKey;
+
+		private String sectionTitle;
+
+		private String sectionInstruction;
+
+		private Integer sectionOrder;
+
+		private Integer sectionQuestionIndex;
+
+		private Integer sectionQuestionCount;
+
+		private Integer questionOrder;
+
+		private List<Integer> blankLabels;
+
+		private List<String> optionUnderlines;
+
+		private List<String> wordBank;
+
+		private String passage;
+
+		private String passageTitle;
 
 		private List<String> correctAnswers() {
 			if (SurveySchema.QuestionType.MultipleBlank.equals(type)) {

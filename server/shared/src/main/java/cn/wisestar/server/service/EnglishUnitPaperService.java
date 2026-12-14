@@ -6,6 +6,7 @@ import cn.wisestar.server.domain.dto.english.EnglishDiagnoseRequest;
 import cn.wisestar.server.domain.dto.english.EnglishDiagnoseSubmitRequest;
 import cn.wisestar.server.domain.dto.english.EnglishUnitPaperRequest;
 import cn.wisestar.server.domain.dto.english.EnglishUnitPaperSubmitRequest;
+import cn.wisestar.server.domain.dto.english.EnglishUnitPaperView;
 import cn.wisestar.server.domain.dto.student.StudentQuestionView;
 
 import java.util.List;
@@ -29,6 +30,14 @@ public interface EnglishUnitPaperService {
 	 * @return 题目列表（按知识点阶梯顺序）
 	 */
 	List<StudentQuestionView> generate(EnglishUnitPaperRequest request);
+
+	/**
+	 * 初中单元测评整卷组卷：按五类题型、每类 2 道大题返回 sections。
+	 *
+	 * @param request 组卷请求
+	 * @return 整卷（剥离答案）
+	 */
+	EnglishUnitPaperView generatePaper(EnglishUnitPaperRequest request);
 
 	/**
 	 * 交卷判分并生成诊断报告。

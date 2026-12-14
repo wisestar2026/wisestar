@@ -199,6 +199,13 @@ export function getEnglishUnitPaper(data) {
 }
 
 /**
+ * 初中英语单元测评整卷（五类题型各 2 道大题，按大题区块返回）
+ */
+export function getEnglishUnitPaperView(data) {
+  return request.post('/english/student/unit-paper/paper', data);
+}
+
+/**
  * 英语单元练习交卷（按内容键回读题库判分，返回诊断报告）
  */
 export function submitEnglishUnitPaper(data) {

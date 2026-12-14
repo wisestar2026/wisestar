@@ -85,11 +85,14 @@ public class EnglishClozeSeeder implements ApplicationRunner {
 					packMapper.insert(pack);
 					updated++;
 				}
-				// 只补齐从未初始化的单元；空串代表后台已清空，也不再回填
-				else if (pack.getClozeContent() == null) {
-					pack.setClozeContent(json);
-					packMapper.updateById(pack);
-					updated++;
+				else {
+					// 已有内容只追加带 exam 标记的真题篇目，保留后台人工维护的完形内容
+					String merged = mergeExamArticles(pack.getClozeContent(), group);
+					if (!merged.equals(pack.getClozeContent())) {
+						pack.setClozeContent(merged);
+						packMapper.updateById(pack);
+						updated++;
+					}
 				}
 			}
 			if (updated > 0) {
@@ -99,6 +102,52 @@ public class EnglishClozeSeeder implements ApplicationRunner {
 		catch (Exception e) {
 			log.warn("英语完形填空内容初始化失败：{}", e.getMessage());
 		}
+	}
+
+	private String mergeExamArticles(String existingJson, List<JsonNode> group) throws Exception {
+		List<JsonNode> merged = new ArrayList<>();
+		if (existingJson != null && !existingJson.isBlank()) {
+			JsonNode root = objectMapper.readTree(existingJson);
+			if (root != null && root.path("articles").isArray()) {
+				root.path("articles").forEach(merged::add);
+			}
+		}
+		java.util.Set<String> examSignatures = new java.util.HashSet<>();
+		for (JsonNode article : group) {
+			if (article.path("exam").asBoolean()) {
+				examSignatures.add(signature(article));
+			}
+		}
+		// 真题以 classpath 资源为准：资源中已删除的真题从库内移除，非真题内容保持不动
+		boolean changed = merged.removeIf(node -> node.path("exam").asBoolean()
+				&& !examSignatures.contains(signature(node)));
+		java.util.Set<String> signatures = new java.util.HashSet<>();
+		for (JsonNode node : merged) {
+			signatures.add(signature(node));
+		}
+		for (JsonNode article : group) {
+			if (!article.path("exam").asBoolean()) {
+				continue;
+			}
+			if (signatures.add(signature(article))) {
+				merged.add(article);
+				changed = true;
+			}
+		}
+		if (!changed && existingJson != null && !existingJson.isBlank()) {
+			return existingJson;
+		}
+		merged.sort(Comparator.comparingInt(node -> node.path("articleNo").asInt()));
+		ObjectNode wrapper = objectMapper.createObjectNode();
+		ArrayNode array = wrapper.putArray("articles");
+		for (JsonNode node : merged) {
+			array.add(node);
+		}
+		return objectMapper.writeValueAsString(wrapper);
+	}
+
+	private String signature(JsonNode node) {
+		return node.toString();
 	}
 
 	private List<JsonNode> loadArticles() throws Exception {

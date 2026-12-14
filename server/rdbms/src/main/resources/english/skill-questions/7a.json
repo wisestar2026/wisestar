@@ -1,0 +1,6374 @@
+{
+  "version": "人教版",
+  "grade": "七年级",
+  "term": "上册",
+  "units": [
+    {
+      "unit": "Starter Unit 1 Hello!",
+      "sections": [
+        {
+          "sectionKey": "pronunciation-1",
+          "kind": "pronunciation",
+          "title": "一、语音辨析（第 1 大题）",
+          "instruction": "找出画线部分读音与其他三个不同的选项。",
+          "order": 1,
+          "questions": [
+            {
+              "id": "pronunciation-7a-1-01",
+              "no": 1,
+              "options": [
+                "each",
+                "already",
+                "mean",
+                "really"
+              ],
+              "underlines": [
+                "ea",
+                "ea",
+                "ea",
+                "ea"
+              ],
+              "answer": "already",
+              "analysis": "already 中 ea 读 /e/；其余三项中 ea 读 /iː/。",
+              "knowledgePoint": "字母组合 ea 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-1-02",
+              "no": 2,
+              "options": [
+                "break",
+                "reason",
+                "seat",
+                "meaningful"
+              ],
+              "underlines": [
+                "ea",
+                "ea",
+                "ea",
+                "ea"
+              ],
+              "answer": "break",
+              "analysis": "break 中 ea 读 /eɪ/；其余三项中 ea 读 /iː/。",
+              "knowledgePoint": "字母组合 ea 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-1-03",
+              "no": 3,
+              "options": [
+                "tooth",
+                "bookcase",
+                "soon",
+                "balloon"
+              ],
+              "underlines": [
+                "oo",
+                "oo",
+                "oo",
+                "oo"
+              ],
+              "answer": "bookcase",
+              "analysis": "bookcase 中 oo 读 /ʊ/；其余三项中 oo 读 /uː/。",
+              "knowledgePoint": "字母组合 oo 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-1-04",
+              "no": 4,
+              "options": [
+                "blow",
+                "grow",
+                "shower",
+                "own"
+              ],
+              "underlines": [
+                "ow",
+                "ow",
+                "ow",
+                "ow"
+              ],
+              "answer": "shower",
+              "analysis": "shower 中 ow 读 /aʊ/；其余三项中 ow 读 /əʊ/。",
+              "knowledgePoint": "字母组合 ow 的发音",
+              "difficulty": "D1"
+            }
+          ]
+        },
+        {
+          "sectionKey": "pronunciation-2",
+          "kind": "pronunciation",
+          "title": "一、语音辨析（第 2 大题）",
+          "instruction": "找出画线部分读音与其他三个不同的选项。",
+          "order": 2,
+          "questions": [
+            {
+              "id": "pronunciation-7a-1-05",
+              "no": 5,
+              "options": [
+                "around",
+                "found",
+                "outside",
+                "country"
+              ],
+              "underlines": [
+                "ou",
+                "ou",
+                "ou",
+                "ou"
+              ],
+              "answer": "country",
+              "analysis": "country 中 ou 读 /ʌ/；其余三项中 ou 读 /aʊ/。",
+              "knowledgePoint": "字母组合 ou 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-1-06",
+              "no": 6,
+              "options": [
+                "routine",
+                "sound",
+                "housework",
+                "count"
+              ],
+              "underlines": [
+                "ou",
+                "ou",
+                "ou",
+                "ou"
+              ],
+              "answer": "routine",
+              "analysis": "routine 中 ou 读 /uː/；其余三项中 ou 读 /aʊ/。",
+              "knowledgePoint": "字母组合 ou 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-1-07",
+              "no": 7,
+              "options": [
+                "grandparent",
+                "dark",
+                "yard",
+                "large"
+              ],
+              "underlines": [
+                "ar",
+                "ar",
+                "ar",
+                "ar"
+              ],
+              "answer": "grandparent",
+              "analysis": "grandparent 中 ar 读 /ə/；其余三项中 ar 读 /ɑː/。",
+              "knowledgePoint": "字母组合 ar 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-1-08",
+              "no": 8,
+              "options": [
+                "smart",
+                "whiteboard",
+                "part",
+                "guitar"
+              ],
+              "underlines": [
+                "ar",
+                "ar",
+                "ar",
+                "ar"
+              ],
+              "answer": "whiteboard",
+              "analysis": "whiteboard 中 ar 读 /ɔː/；其余三项中 ar 读 /ɑː/。",
+              "knowledgePoint": "字母组合 ar 的发音",
+              "difficulty": "D1"
+            }
+          ]
+        },
+        {
+          "sectionKey": "wordform-1",
+          "kind": "wordform",
+          "title": "二、词形填空（第 1 大题）",
+          "instruction": "用括号内所给词的适当形式填空。",
+          "order": 3,
+          "questions": [
+            {
+              "id": "wordform-7a-1-09",
+              "no": 9,
+              "stem": "There are some ________ (bell) in the box.",
+              "blanks": [
+                "bells"
+              ],
+              "analysis": "此处表示复数，应填名词的复数形式。",
+              "knowledgePoint": "名词复数",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-1-10",
+              "no": 10,
+              "stem": "I can see many ________ (conversation) in the picture.",
+              "blanks": [
+                "conversations"
+              ],
+              "analysis": "此处表示复数，应填名词的复数形式。",
+              "knowledgePoint": "名词复数",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-1-11",
+              "no": 11,
+              "stem": "These ________ (section) are very useful.",
+              "blanks": [
+                "sections"
+              ],
+              "analysis": "此处表示复数，应填名词的复数形式。",
+              "knowledgePoint": "名词复数",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-1-12",
+              "no": 12,
+              "stem": "He usually ________ (start) after school.",
+              "blanks": [
+                "starts"
+              ],
+              "analysis": "主语为第三人称单数，动词用三单形式。",
+              "knowledgePoint": "动词三单",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "wordform-2",
+          "kind": "wordform",
+          "title": "二、词形填空（第 2 大题）",
+          "instruction": "用括号内所给词的适当形式填空。",
+          "order": 4,
+          "questions": [
+            {
+              "id": "wordform-7a-1-13",
+              "no": 13,
+              "stem": "They ________ (start) last Sunday.",
+              "blanks": [
+                "started"
+              ],
+              "analysis": "此处表示过去，动词用过去式。",
+              "knowledgePoint": "动词过去式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-1-14",
+              "no": 14,
+              "stem": "This game is very ________ (fun).",
+              "blanks": [
+                "funny"
+              ],
+              "analysis": "作定语或表语，用形容词/副词形式。",
+              "knowledgePoint": "词形变化",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-1-15",
+              "no": 15,
+              "stem": "This one is ________ (full) than that one.",
+              "blanks": [
+                "fuller"
+              ],
+              "analysis": "有 than 提示比较，用形容词比较级。",
+              "knowledgePoint": "形容词比较级",
+              "difficulty": "D3"
+            },
+            {
+              "id": "wordform-7a-1-16",
+              "no": 16,
+              "stem": "She did it very ________ (full).",
+              "blanks": [
+                "fully"
+              ],
+              "analysis": "修饰动词用副词形式。",
+              "knowledgePoint": "形容词变副词",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "rewrite-1",
+          "kind": "rewrite",
+          "title": "三、句型转换（第 1 大题）",
+          "instruction": "根据括号内的要求完成句子。",
+          "order": 5,
+          "questions": [
+            {
+              "id": "rewrite-7a-1-17",
+              "no": 17,
+              "stem": "My name is Helen.",
+              "requirement": "改为否定句",
+              "answer": "My name is not Helen.",
+              "accepts": [],
+              "analysis": "在 be 动词 is 后加 not。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-1-18",
+              "no": 18,
+              "stem": "I am a new student here.",
+              "requirement": "改为否定句",
+              "answer": "I am not a new student here.",
+              "accepts": [],
+              "analysis": "在 be 动词 am 后加 not。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-1-19",
+              "no": 19,
+              "stem": "She is my English teacher.",
+              "requirement": "改为否定句",
+              "answer": "She is not my English teacher.",
+              "accepts": [],
+              "analysis": "在 be 动词 is 后加 not。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-1-20",
+              "no": 20,
+              "stem": "They are in the same class.",
+              "requirement": "改为否定句",
+              "answer": "They are not in the same class.",
+              "accepts": [],
+              "analysis": "在 be 动词 are 后加 not。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "rewrite-2",
+          "kind": "rewrite",
+          "title": "三、句型转换（第 2 大题）",
+          "instruction": "根据括号内的要求完成句子。",
+          "order": 6,
+          "questions": [
+            {
+              "id": "rewrite-7a-1-21",
+              "no": 21,
+              "stem": "We are good friends.",
+              "requirement": "改为否定句",
+              "answer": "We are not good friends.",
+              "accepts": [],
+              "analysis": "在 be 动词 are 后加 not。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-1-22",
+              "no": 22,
+              "stem": "This is a bell.",
+              "requirement": "改为否定句",
+              "answer": "This is not a bell.",
+              "accepts": [],
+              "analysis": "在 be 动词 is 后加 not。",
+              "knowledgePoint": "be 动词否定与疑问",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-1-23",
+              "no": 23,
+              "stem": "This is a conversation.",
+              "requirement": "改为否定句",
+              "answer": "This is not a conversation.",
+              "accepts": [],
+              "analysis": "在 be 动词 is 后加 not。",
+              "knowledgePoint": "be 动词否定与疑问",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-1-24",
+              "no": 24,
+              "stem": "This is a section.",
+              "requirement": "改为否定句",
+              "answer": "This is not a section.",
+              "accepts": [],
+              "analysis": "在 be 动词 is 后加 not。",
+              "knowledgePoint": "be 动词否定与疑问",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "translation-1",
+          "kind": "translation",
+          "title": "四、汉译英（第 1 大题）",
+          "instruction": "根据汉语意思补全句子，每空一词。",
+          "order": 7,
+          "questions": [
+            {
+              "id": "translation-7a-1-25",
+              "no": 25,
+              "stemZh": "你的名字怎么拼写？",
+              "stem": "How do you ________ ________ ________",
+              "blanks": [
+                "spell",
+                "your",
+                "name"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 spell、your、name。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "translation-7a-1-26",
+              "no": 26,
+              "stemZh": "她是我的英语老师。",
+              "stem": "She is ________ English ________",
+              "blanks": [
+                "my",
+                "teacher"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 my、teacher。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "translation-7a-1-27",
+              "no": 27,
+              "stemZh": "我也很高兴见到你。",
+              "stem": "Nice to ________ you ________",
+              "blanks": [
+                "meet",
+                "too"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 meet、too。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "translation-7a-1-28",
+              "no": 28,
+              "stemZh": "我叫海伦。",
+              "stem": "My ________ is Helen.",
+              "blanks": [
+                "name"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 name。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "translation-2",
+          "kind": "translation",
+          "title": "四、汉译英（第 2 大题）",
+          "instruction": "根据汉语意思补全句子，每空一词。",
+          "order": 8,
+          "questions": [
+            {
+              "id": "translation-7a-1-29",
+              "no": 29,
+              "stemZh": "你叫什么名字？",
+              "stem": "What's ________ ________",
+              "blanks": [
+                "your",
+                "name"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 your、name。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "translation-7a-1-30",
+              "no": 30,
+              "stemZh": "我很好，谢谢你。",
+              "stem": "________ ________ ________ you.",
+              "blanks": [
+                "I'm",
+                "fine",
+                "thank"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 I'm、fine、thank。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "translation-7a-1-31",
+              "no": 31,
+              "stemZh": "我们是好朋友。",
+              "stem": "We are ________ ________",
+              "blanks": [
+                "good",
+                "friends"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 good、friends。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "translation-7a-1-32",
+              "no": 32,
+              "stemZh": "我是这里的一名新生。",
+              "stem": "I am a ________ ________ ________",
+              "blanks": [
+                "new",
+                "student",
+                "here"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 new、student、here。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "wordbank-1",
+          "kind": "wordbank",
+          "title": "五、选词填空（第 1 大题）",
+          "instruction": "从方框中选择合适的词填空，每词限用一次。",
+          "order": 9,
+          "wordBank": [
+            "shower",
+            "building",
+            "kilo",
+            "hobby",
+            "name",
+            "thank",
+            "meet",
+            "spell",
+            "information",
+            "geography"
+          ],
+          "questions": [
+            {
+              "id": "wordbank-7a-1-33",
+              "no": 33,
+              "stem": "I'm fine, ________ you.",
+              "answer": "thank",
+              "analysis": "根据句意，应填入 thank。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-1-34",
+              "no": 34,
+              "stem": "Nice to ________ you.",
+              "answer": "meet",
+              "analysis": "根据句意，应填入 meet。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-1-35",
+              "no": 35,
+              "stem": "How do you ________ your name?",
+              "answer": "spell",
+              "analysis": "根据句意，应填入 spell。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-1-36",
+              "no": 36,
+              "stem": "My ________ is Helen.",
+              "answer": "name",
+              "analysis": "根据句意，应填入 name。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "wordbank-2",
+          "kind": "wordbank",
+          "title": "五、选词填空（第 2 大题）",
+          "instruction": "从方框中选择合适的词填空，每词限用一次。",
+          "order": 10,
+          "wordBank": [
+            "pot",
+            "special",
+            "than",
+            "class",
+            "building",
+            "modern",
+            "teacher",
+            "friends",
+            "really",
+            "student"
+          ],
+          "questions": [
+            {
+              "id": "wordbank-7a-1-37",
+              "no": 37,
+              "stem": "I am a new ________ here.",
+              "answer": "student",
+              "analysis": "根据句意，应填入 student。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-1-38",
+              "no": 38,
+              "stem": "She is my English ________",
+              "answer": "teacher",
+              "analysis": "根据句意，应填入 teacher。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-1-39",
+              "no": 39,
+              "stem": "They are in the same ________",
+              "answer": "class",
+              "analysis": "根据句意，应填入 class。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-1-40",
+              "no": 40,
+              "stem": "We are good ________",
+              "answer": "friends",
+              "analysis": "根据句意，应填入 friends。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "unit": "Starter Unit 2 Keep Tidy!",
+      "sections": [
+        {
+          "sectionKey": "pronunciation-1",
+          "kind": "pronunciation",
+          "title": "一、语音辨析（第 1 大题）",
+          "instruction": "找出画线部分读音与其他三个不同的选项。",
+          "order": 1,
+          "questions": [
+            {
+              "id": "pronunciation-7a-2-01",
+              "no": 1,
+              "options": [
+                "already",
+                "meaningful",
+                "really",
+                "reason"
+              ],
+              "underlines": [
+                "ea",
+                "ea",
+                "ea",
+                "ea"
+              ],
+              "answer": "already",
+              "analysis": "already 中 ea 读 /e/；其余三项中 ea 读 /iː/。",
+              "knowledgePoint": "字母组合 ea 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-2-02",
+              "no": 2,
+              "options": [
+                "seat",
+                "mean",
+                "break",
+                "each"
+              ],
+              "underlines": [
+                "ea",
+                "ea",
+                "ea",
+                "ea"
+              ],
+              "answer": "break",
+              "analysis": "break 中 ea 读 /eɪ/；其余三项中 ea 读 /iː/。",
+              "knowledgePoint": "字母组合 ea 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-2-03",
+              "no": 3,
+              "options": [
+                "bookcase",
+                "tooth",
+                "soon",
+                "balloon"
+              ],
+              "underlines": [
+                "oo",
+                "oo",
+                "oo",
+                "oo"
+              ],
+              "answer": "bookcase",
+              "analysis": "bookcase 中 oo 读 /ʊ/；其余三项中 oo 读 /uː/。",
+              "knowledgePoint": "字母组合 oo 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-2-04",
+              "no": 4,
+              "options": [
+                "grow",
+                "blow",
+                "shower",
+                "own"
+              ],
+              "underlines": [
+                "ow",
+                "ow",
+                "ow",
+                "ow"
+              ],
+              "answer": "shower",
+              "analysis": "shower 中 ow 读 /aʊ/；其余三项中 ow 读 /əʊ/。",
+              "knowledgePoint": "字母组合 ow 的发音",
+              "difficulty": "D1"
+            }
+          ]
+        },
+        {
+          "sectionKey": "pronunciation-2",
+          "kind": "pronunciation",
+          "title": "一、语音辨析（第 2 大题）",
+          "instruction": "找出画线部分读音与其他三个不同的选项。",
+          "order": 2,
+          "questions": [
+            {
+              "id": "pronunciation-7a-2-05",
+              "no": 5,
+              "options": [
+                "around",
+                "housework",
+                "count",
+                "country"
+              ],
+              "underlines": [
+                "ou",
+                "ou",
+                "ou",
+                "ou"
+              ],
+              "answer": "country",
+              "analysis": "country 中 ou 读 /ʌ/；其余三项中 ou 读 /aʊ/。",
+              "knowledgePoint": "字母组合 ou 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-2-06",
+              "no": 6,
+              "options": [
+                "outside",
+                "routine",
+                "found",
+                "sound"
+              ],
+              "underlines": [
+                "ou",
+                "ou",
+                "ou",
+                "ou"
+              ],
+              "answer": "routine",
+              "analysis": "routine 中 ou 读 /uː/；其余三项中 ou 读 /aʊ/。",
+              "knowledgePoint": "字母组合 ou 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-2-07",
+              "no": 7,
+              "options": [
+                "yard",
+                "dark",
+                "large",
+                "carrot"
+              ],
+              "underlines": [
+                "ar",
+                "ar",
+                "ar",
+                "ar"
+              ],
+              "answer": "carrot",
+              "analysis": "carrot 中 ar 读 /ə/；其余三项中 ar 读 /ɑː/。",
+              "knowledgePoint": "字母组合 ar 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-2-08",
+              "no": 8,
+              "options": [
+                "part",
+                "smart",
+                "guitar",
+                "whiteboard"
+              ],
+              "underlines": [
+                "ar",
+                "ar",
+                "ar",
+                "ar"
+              ],
+              "answer": "whiteboard",
+              "analysis": "whiteboard 中 ar 读 /ɔː/；其余三项中 ar 读 /ɑː/。",
+              "knowledgePoint": "字母组合 ar 的发音",
+              "difficulty": "D1"
+            }
+          ]
+        },
+        {
+          "sectionKey": "wordform-1",
+          "kind": "wordform",
+          "title": "二、词形填空（第 1 大题）",
+          "instruction": "用括号内所给词的适当形式填空。",
+          "order": 3,
+          "questions": [
+            {
+              "id": "wordform-7a-2-09",
+              "no": 9,
+              "stem": "There are some ________ (bottle) in the box.",
+              "blanks": [
+                "bottles"
+              ],
+              "analysis": "此处表示复数，应填名词的复数形式。",
+              "knowledgePoint": "名词复数",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-2-10",
+              "no": 10,
+              "stem": "I can see many ________ (eraser) in the picture.",
+              "blanks": [
+                "erasers"
+              ],
+              "analysis": "此处表示复数，应填名词的复数形式。",
+              "knowledgePoint": "名词复数",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-2-11",
+              "no": 11,
+              "stem": "These ________ (key) are very useful.",
+              "blanks": [
+                "keys"
+              ],
+              "analysis": "此处表示复数，应填名词的复数形式。",
+              "knowledgePoint": "名词复数",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-2-12",
+              "no": 12,
+              "stem": "He usually ________ (start) after school.",
+              "blanks": [
+                "starts"
+              ],
+              "analysis": "主语为第三人称单数，动词用三单形式。",
+              "knowledgePoint": "动词三单",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "wordform-2",
+          "kind": "wordform",
+          "title": "二、词形填空（第 2 大题）",
+          "instruction": "用括号内所给词的适当形式填空。",
+          "order": 4,
+          "questions": [
+            {
+              "id": "wordform-7a-2-13",
+              "no": 13,
+              "stem": "They ________ (start) last Sunday.",
+              "blanks": [
+                "started"
+              ],
+              "analysis": "此处表示过去，动词用过去式。",
+              "knowledgePoint": "动词过去式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-2-14",
+              "no": 14,
+              "stem": "This game is very ________ (fun).",
+              "blanks": [
+                "funny"
+              ],
+              "analysis": "作定语或表语，用形容词/副词形式。",
+              "knowledgePoint": "词形变化",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-2-15",
+              "no": 15,
+              "stem": "This one is ________ (full) than that one.",
+              "blanks": [
+                "fuller"
+              ],
+              "analysis": "有 than 提示比较，用形容词比较级。",
+              "knowledgePoint": "形容词比较级",
+              "difficulty": "D3"
+            },
+            {
+              "id": "wordform-7a-2-16",
+              "no": 16,
+              "stem": "She did it very ________ (full).",
+              "blanks": [
+                "fully"
+              ],
+              "analysis": "修饰动词用副词形式。",
+              "knowledgePoint": "形容词变副词",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "rewrite-1",
+          "kind": "rewrite",
+          "title": "三、句型转换（第 1 大题）",
+          "instruction": "根据括号内的要求完成句子。",
+          "order": 5,
+          "questions": [
+            {
+              "id": "rewrite-7a-2-17",
+              "no": 17,
+              "stem": "Some books are in the box.",
+              "requirement": "改为否定句",
+              "answer": "Some books are not in the box.",
+              "accepts": [],
+              "analysis": "在 be 动词 are 后加 not。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-2-18",
+              "no": 18,
+              "stem": "The cap is blue.",
+              "requirement": "改为否定句",
+              "answer": "The cap is not blue.",
+              "accepts": [],
+              "analysis": "在 be 动词 is 后加 not。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-2-19",
+              "no": 19,
+              "stem": "The rulers are on the desk.",
+              "requirement": "改为否定句",
+              "answer": "The rulers are not on the desk.",
+              "accepts": [],
+              "analysis": "在 be 动词 are 后加 not。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-2-20",
+              "no": 20,
+              "stem": "The ball is under the chair.",
+              "requirement": "改为否定句",
+              "answer": "The ball is not under the chair.",
+              "accepts": [],
+              "analysis": "在 be 动词 is 后加 not。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "rewrite-2",
+          "kind": "rewrite",
+          "title": "三、句型转换（第 2 大题）",
+          "instruction": "根据括号内的要求完成句子。",
+          "order": 6,
+          "questions": [
+            {
+              "id": "rewrite-7a-2-21",
+              "no": 21,
+              "stem": "This is a bottle.",
+              "requirement": "改为否定句",
+              "answer": "This is not a bottle.",
+              "accepts": [],
+              "analysis": "在 be 动词 is 后加 not。",
+              "knowledgePoint": "be 动词否定与疑问",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-2-22",
+              "no": 22,
+              "stem": "This is an eraser.",
+              "requirement": "改为否定句",
+              "answer": "This is not an eraser.",
+              "accepts": [],
+              "analysis": "在 be 动词 is 后加 not。",
+              "knowledgePoint": "be 动词否定与疑问",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-2-23",
+              "no": 23,
+              "stem": "This is a key.",
+              "requirement": "改为否定句",
+              "answer": "This is not a key.",
+              "accepts": [],
+              "analysis": "在 be 动词 is 后加 not。",
+              "knowledgePoint": "be 动词否定与疑问",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-2-24",
+              "no": 24,
+              "stem": "This is a thing.",
+              "requirement": "改为否定句",
+              "answer": "This is not a thing.",
+              "accepts": [],
+              "analysis": "在 be 动词 is 后加 not。",
+              "knowledgePoint": "be 动词否定与疑问",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "translation-1",
+          "kind": "translation",
+          "title": "四、汉译英（第 1 大题）",
+          "instruction": "根据汉语意思补全句子，每空一词。",
+          "order": 7,
+          "questions": [
+            {
+              "id": "translation-7a-2-25",
+              "no": 25,
+              "stemZh": "哦，爸爸，它们在你的头上！",
+              "stem": "Oh, Dad, ________ on ________ ________",
+              "blanks": [
+                "they're",
+                "your",
+                "head"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 they're、your、head。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "translation-7a-2-26",
+              "no": 26,
+              "stemZh": "爸爸，它们是什么颜色的？",
+              "stem": "What ________ are they, Dad?",
+              "blanks": [
+                "colour"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 colour。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "translation-7a-2-27",
+              "no": 27,
+              "stemZh": "艾玛，你看见它们了吗？",
+              "stem": "Do you ________ ________ Emma?",
+              "blanks": [
+                "see",
+                "them"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 see、them。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "translation-7a-2-28",
+              "no": 28,
+              "stemZh": "你书包里有什么？",
+              "stem": "What do you ________ in ________ ________",
+              "blanks": [
+                "have",
+                "your",
+                "schoolbag"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 have、your、schoolbag。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "translation-2",
+          "kind": "translation",
+          "title": "四、汉译英（第 2 大题）",
+          "instruction": "根据汉语意思补全句子，每空一词。",
+          "order": 8,
+          "questions": [
+            {
+              "id": "translation-7a-2-29",
+              "no": 29,
+              "stemZh": "我找不到我的新眼镜了。",
+              "stem": "I ________ ________ my ________ ________",
+              "blanks": [
+                "can't",
+                "find",
+                "new",
+                "glasses"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 can't、find、new、glasses。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D3"
+            },
+            {
+              "id": "translation-7a-2-30",
+              "no": 30,
+              "stemZh": "这些尺子是什么颜色？",
+              "stem": "What ________ are the ________",
+              "blanks": [
+                "colour",
+                "rulers"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 colour、rulers。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "translation-7a-2-31",
+              "no": 31,
+              "stemZh": "这顶帽子是蓝色的。",
+              "stem": "The ________ is ________",
+              "blanks": [
+                "cap",
+                "blue"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 cap、blue。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "translation-7a-2-32",
+              "no": 32,
+              "stemZh": "妈妈，我找不到我的新帽子了。",
+              "stem": "Mum, I ________ ________ my ________ ________",
+              "blanks": [
+                "can't",
+                "find",
+                "new",
+                "cap"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 can't、find、new、cap。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D3"
+            }
+          ]
+        },
+        {
+          "sectionKey": "wordbank-1",
+          "kind": "wordbank",
+          "title": "五、选词填空（第 1 大题）",
+          "instruction": "从方框中选择合适的词填空，每词限用一次。",
+          "order": 9,
+          "wordBank": [
+            "history",
+            "spend",
+            "hockey",
+            "books",
+            "colour",
+            "can't",
+            "news",
+            "homework",
+            "future",
+            "schoolbag"
+          ],
+          "questions": [
+            {
+              "id": "wordbank-7a-2-33",
+              "no": 33,
+              "stem": "What do you have in your ________",
+              "answer": "schoolbag",
+              "analysis": "根据句意，应填入 schoolbag。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-2-34",
+              "no": 34,
+              "stem": "What ________ is the cap?",
+              "answer": "colour",
+              "analysis": "根据句意，应填入 colour。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-2-35",
+              "no": 35,
+              "stem": "Some ________ are in the box.",
+              "answer": "books",
+              "analysis": "根据句意，应填入 books。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-2-36",
+              "no": 36,
+              "stem": "Mum, I ________ find my new cap.",
+              "answer": "can't",
+              "analysis": "根据句意，应填入 can't。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "wordbank-2",
+          "kind": "wordbank",
+          "title": "五、选词填空（第 2 大题）",
+          "instruction": "从方框中选择合适的词填空，每词限用一次。",
+          "order": 10,
+          "wordBank": [
+            "hike",
+            "your",
+            "together",
+            "change",
+            "even",
+            "choose",
+            "them",
+            "classmate",
+            "under",
+            "glasses"
+          ],
+          "questions": [
+            {
+              "id": "wordbank-7a-2-37",
+              "no": 37,
+              "stem": "Oh, it's ________ your desk.",
+              "answer": "under",
+              "analysis": "根据句意，应填入 under。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-2-38",
+              "no": 38,
+              "stem": "Keep ________ room tidy, Ella.",
+              "answer": "your",
+              "analysis": "根据句意，应填入 your。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-2-39",
+              "no": 39,
+              "stem": "I can't find my new ________",
+              "answer": "glasses",
+              "analysis": "根据句意，应填入 glasses。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-2-40",
+              "no": 40,
+              "stem": "Do you see ________ Emma?",
+              "answer": "them",
+              "analysis": "根据句意，应填入 them。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "unit": "Starter Unit 3 Welcome!",
+      "sections": [
+        {
+          "sectionKey": "pronunciation-1",
+          "kind": "pronunciation",
+          "title": "一、语音辨析（第 1 大题）",
+          "instruction": "找出画线部分读音与其他三个不同的选项。",
+          "order": 1,
+          "questions": [
+            {
+              "id": "pronunciation-7a-3-01",
+              "no": 1,
+              "options": [
+                "seat",
+                "already",
+                "meaningful",
+                "really"
+              ],
+              "underlines": [
+                "ea",
+                "ea",
+                "ea",
+                "ea"
+              ],
+              "answer": "already",
+              "analysis": "already 中 ea 读 /e/；其余三项中 ea 读 /iː/。",
+              "knowledgePoint": "字母组合 ea 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-3-02",
+              "no": 2,
+              "options": [
+                "break",
+                "reason",
+                "mean",
+                "each"
+              ],
+              "underlines": [
+                "ea",
+                "ea",
+                "ea",
+                "ea"
+              ],
+              "answer": "break",
+              "analysis": "break 中 ea 读 /eɪ/；其余三项中 ea 读 /iː/。",
+              "knowledgePoint": "字母组合 ea 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-3-03",
+              "no": 3,
+              "options": [
+                "bookcase",
+                "choose",
+                "balloon",
+                "goose"
+              ],
+              "underlines": [
+                "oo",
+                "oo",
+                "oo",
+                "oo"
+              ],
+              "answer": "bookcase",
+              "analysis": "bookcase 中 oo 读 /ʊ/；其余三项中 oo 读 /uː/。",
+              "knowledgePoint": "字母组合 oo 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-3-04",
+              "no": 4,
+              "options": [
+                "grow",
+                "shower",
+                "blow",
+                "own"
+              ],
+              "underlines": [
+                "ow",
+                "ow",
+                "ow",
+                "ow"
+              ],
+              "answer": "shower",
+              "analysis": "shower 中 ow 读 /aʊ/；其余三项中 ow 读 /əʊ/。",
+              "knowledgePoint": "字母组合 ow 的发音",
+              "difficulty": "D1"
+            }
+          ]
+        },
+        {
+          "sectionKey": "pronunciation-2",
+          "kind": "pronunciation",
+          "title": "一、语音辨析（第 2 大题）",
+          "instruction": "找出画线部分读音与其他三个不同的选项。",
+          "order": 2,
+          "questions": [
+            {
+              "id": "pronunciation-7a-3-05",
+              "no": 5,
+              "options": [
+                "housework",
+                "count",
+                "around",
+                "country"
+              ],
+              "underlines": [
+                "ou",
+                "ou",
+                "ou",
+                "ou"
+              ],
+              "answer": "country",
+              "analysis": "country 中 ou 读 /ʌ/；其余三项中 ou 读 /aʊ/。",
+              "knowledgePoint": "字母组合 ou 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-3-06",
+              "no": 6,
+              "options": [
+                "found",
+                "routine",
+                "sound",
+                "outside"
+              ],
+              "underlines": [
+                "ou",
+                "ou",
+                "ou",
+                "ou"
+              ],
+              "answer": "routine",
+              "analysis": "routine 中 ou 读 /uː/；其余三项中 ou 读 /aʊ/。",
+              "knowledgePoint": "字母组合 ou 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-3-07",
+              "no": 7,
+              "options": [
+                "smart",
+                "mark",
+                "prepare",
+                "part"
+              ],
+              "underlines": [
+                "ar",
+                "ar",
+                "ar",
+                "ar"
+              ],
+              "answer": "prepare",
+              "analysis": "prepare 中 ar 读 /ə/；其余三项中 ar 读 /ɑː/。",
+              "knowledgePoint": "字母组合 ar 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-3-08",
+              "no": 8,
+              "options": [
+                "guitar",
+                "yard",
+                "dark",
+                "quarter"
+              ],
+              "underlines": [
+                "ar",
+                "ar",
+                "ar",
+                "ar"
+              ],
+              "answer": "quarter",
+              "analysis": "quarter 中 ar 读 /ɔː/；其余三项中 ar 读 /ɑː/。",
+              "knowledgePoint": "字母组合 ar 的发音",
+              "difficulty": "D1"
+            }
+          ]
+        },
+        {
+          "sectionKey": "wordform-1",
+          "kind": "wordform",
+          "title": "二、词形填空（第 1 大题）",
+          "instruction": "用括号内所给词的适当形式填空。",
+          "order": 3,
+          "questions": [
+            {
+              "id": "wordform-7a-3-09",
+              "no": 9,
+              "stem": "These are ________ (carrot).",
+              "blanks": [
+                "carrots"
+              ],
+              "analysis": "此处表示复数，应填名词的复数形式。",
+              "knowledgePoint": "名词复数",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-3-10",
+              "no": 10,
+              "stem": "These ________ (circle) are very useful.",
+              "blanks": [
+                "circles"
+              ],
+              "analysis": "此处表示复数，应填名词的复数形式。",
+              "knowledgePoint": "名词复数",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-3-11",
+              "no": 11,
+              "stem": "This game is very ________ (fun).",
+              "blanks": [
+                "funny"
+              ],
+              "analysis": "作定语或表语，用形容词/副词形式。",
+              "knowledgePoint": "词形变化",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-3-12",
+              "no": 12,
+              "stem": "There are some ________ (goose) in the box.",
+              "blanks": [
+                "gooses"
+              ],
+              "analysis": "此处表示复数，应填名词的复数形式。",
+              "knowledgePoint": "名词复数",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "wordform-2",
+          "kind": "wordform",
+          "title": "二、词形填空（第 2 大题）",
+          "instruction": "用括号内所给词的适当形式填空。",
+          "order": 4,
+          "questions": [
+            {
+              "id": "wordform-7a-3-13",
+              "no": 13,
+              "stem": "He usually ________ (start) after school.",
+              "blanks": [
+                "starts"
+              ],
+              "analysis": "主语为第三人称单数，动词用三单形式。",
+              "knowledgePoint": "动词三单",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-3-14",
+              "no": 14,
+              "stem": "They ________ (start) last Sunday.",
+              "blanks": [
+                "started"
+              ],
+              "analysis": "此处表示过去，动词用过去式。",
+              "knowledgePoint": "动词过去式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-3-15",
+              "no": 15,
+              "stem": "This one is ________ (full) than that one.",
+              "blanks": [
+                "fuller"
+              ],
+              "analysis": "有 than 提示比较，用形容词比较级。",
+              "knowledgePoint": "形容词比较级",
+              "difficulty": "D3"
+            },
+            {
+              "id": "wordform-7a-3-16",
+              "no": 16,
+              "stem": "She did it very ________ (full).",
+              "blanks": [
+                "fully"
+              ],
+              "analysis": "修饰动词用副词形式。",
+              "knowledgePoint": "形容词变副词",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "rewrite-1",
+          "kind": "rewrite",
+          "title": "三、句型转换（第 1 大题）",
+          "instruction": "根据括号内的要求完成句子。",
+          "order": 5,
+          "questions": [
+            {
+              "id": "rewrite-7a-3-17",
+              "no": 17,
+              "stem": "It's a carrot.",
+              "requirement": "改为否定句",
+              "answer": "It is not a carrot.",
+              "accepts": [],
+              "analysis": "在 be 动词 is 后加 not。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-3-18",
+              "no": 18,
+              "stem": "It's beautiful.",
+              "requirement": "改为否定句",
+              "answer": "It is not beautiful.",
+              "accepts": [],
+              "analysis": "在 be 动词 is 后加 not。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-3-19",
+              "no": 19,
+              "stem": "There are many animals in the yard.",
+              "requirement": "改为否定句",
+              "answer": "There are not many animals in the yard.",
+              "accepts": [],
+              "analysis": "在 be 动词 are 后加 not。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-3-20",
+              "no": 20,
+              "stem": "This is a yard.",
+              "requirement": "改为否定句",
+              "answer": "This is not a yard.",
+              "accepts": [],
+              "analysis": "在 be 动词 is 后加 not。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "rewrite-2",
+          "kind": "rewrite",
+          "title": "三、句型转换（第 2 大题）",
+          "instruction": "根据括号内的要求完成句子。",
+          "order": 6,
+          "questions": [
+            {
+              "id": "rewrite-7a-3-21",
+              "no": 21,
+              "stem": "These are carrots.",
+              "requirement": "改为否定句",
+              "answer": "These are not carrots.",
+              "accepts": [],
+              "analysis": "在 be 动词 are 后加 not。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-3-22",
+              "no": 22,
+              "stem": "They have three geese.",
+              "requirement": "改为否定句",
+              "answer": "They don't have three geese.",
+              "accepts": [],
+              "analysis": "实义动词 have 的否定句借助 don't/doesn't/didn't。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-3-23",
+              "no": 23,
+              "stem": "Those are apple trees.",
+              "requirement": "改为否定句",
+              "answer": "Those are not apple trees.",
+              "accepts": [],
+              "analysis": "在 be 动词 are 后加 not。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-3-24",
+              "no": 24,
+              "stem": "That is my new bike.",
+              "requirement": "改为否定句",
+              "answer": "That is not my new bike.",
+              "accepts": [],
+              "analysis": "在 be 动词 is 后加 not。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "translation-1",
+          "kind": "translation",
+          "title": "四、汉译英（第 1 大题）",
+          "instruction": "根据汉语意思补全句子，每空一词。",
+          "order": 7,
+          "questions": [
+            {
+              "id": "translation-7a-3-25",
+              "no": 25,
+              "stemZh": "他们有多少只兔子？",
+              "stem": "How ________ ________ do they ________",
+              "blanks": [
+                "many",
+                "rabbits",
+                "have"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 many、rabbits、have。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "translation-7a-3-26",
+              "no": 26,
+              "stemZh": "院子里有许多动物。",
+              "stem": "There are ________ ________ in the ________",
+              "blanks": [
+                "many",
+                "animals",
+                "yard"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 many、animals、yard。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "translation-7a-3-27",
+              "no": 27,
+              "stemZh": "这些是我最喜欢的书。",
+              "stem": "These are ________ ________ ________",
+              "blanks": [
+                "my",
+                "favourite",
+                "books"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 my、favourite、books。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "translation-7a-3-28",
+              "no": 28,
+              "stemZh": "这是一个院子。",
+              "stem": "This is a ________",
+              "blanks": [
+                "yard"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 yard。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "translation-2",
+          "kind": "translation",
+          "title": "四、汉译英（第 2 大题）",
+          "instruction": "根据汉语意思补全句子，每空一词。",
+          "order": 8,
+          "questions": [
+            {
+              "id": "translation-7a-3-29",
+              "no": 29,
+              "stemZh": "他们有三只鹅。",
+              "stem": "They ________ ________ ________",
+              "blanks": [
+                "have",
+                "three",
+                "geese"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 have、three、geese。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "translation-7a-3-30",
+              "no": 30,
+              "stemZh": "那是我叔叔的家。",
+              "stem": "That's ________ ________ ________",
+              "blanks": [
+                "my",
+                "uncle's",
+                "home"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 my、uncle's、home。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "translation-7a-3-31",
+              "no": 31,
+              "stemZh": "那是我的新自行车。",
+              "stem": "That is ________ ________ ________",
+              "blanks": [
+                "my",
+                "new",
+                "bike"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 my、new、bike。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "translation-7a-3-32",
+              "no": 32,
+              "stemZh": "那里有多少只鹅？",
+              "stem": "How ________ ________ are ________",
+              "blanks": [
+                "many",
+                "geese",
+                "there"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 many、geese、there。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "wordbank-1",
+          "kind": "wordbank",
+          "title": "五、选词填空（第 1 大题）",
+          "instruction": "从方框中选择合适的词填空，每词限用一次。",
+          "order": 9,
+          "wordBank": [
+            "guitar",
+            "another",
+            "own",
+            "animals",
+            "drawer",
+            "instrument",
+            "uncle's",
+            "full",
+            "rabbits",
+            "house"
+          ],
+          "questions": [
+            {
+              "id": "wordbank-7a-3-33",
+              "no": 33,
+              "stem": "How many ________ do they have?",
+              "answer": "rabbits",
+              "analysis": "根据句意，应填入 rabbits。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-3-34",
+              "no": 34,
+              "stem": "Do you see that ________",
+              "answer": "house",
+              "analysis": "根据句意，应填入 house。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-3-35",
+              "no": 35,
+              "stem": "That's my ________ home.",
+              "answer": "uncle's",
+              "analysis": "根据句意，应填入 uncle's。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-3-36",
+              "no": 36,
+              "stem": "There are many ________ in the yard.",
+              "answer": "animals",
+              "analysis": "根据句意，应填入 animals。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "wordbank-2",
+          "kind": "wordbank",
+          "title": "五、选词填空（第 2 大题）",
+          "instruction": "从方框中选择合适的词填空，每词限用一次。",
+          "order": 10,
+          "wordBank": [
+            "tennis",
+            "apple",
+            "geese",
+            "three",
+            "sale",
+            "yard",
+            "oh",
+            "past",
+            "need",
+            "funny"
+          ],
+          "questions": [
+            {
+              "id": "wordbank-7a-3-37",
+              "no": 37,
+              "stem": "How many ________ are there?",
+              "answer": "geese",
+              "analysis": "根据句意，应填入 geese。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-3-38",
+              "no": 38,
+              "stem": "This is a ________",
+              "answer": "yard",
+              "analysis": "根据句意，应填入 yard。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-3-39",
+              "no": 39,
+              "stem": "They have ________ geese.",
+              "answer": "three",
+              "analysis": "根据句意，应填入 three。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-3-40",
+              "no": 40,
+              "stem": "Those are ________ trees.",
+              "answer": "apple",
+              "analysis": "根据句意，应填入 apple。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "unit": "Unit 1 You and Me",
+      "sections": [
+        {
+          "sectionKey": "pronunciation-1",
+          "kind": "pronunciation",
+          "title": "一、语音辨析（第 1 大题）",
+          "instruction": "找出画线部分读音与其他三个不同的选项。",
+          "order": 1,
+          "questions": [
+            {
+              "id": "pronunciation-7a-104-01",
+              "no": 1,
+              "options": [
+                "meaningful",
+                "already",
+                "really",
+                "mean"
+              ],
+              "underlines": [
+                "ea",
+                "ea",
+                "ea",
+                "ea"
+              ],
+              "answer": "already",
+              "analysis": "already 中 ea 读 /e/；其余三项中 ea 读 /iː/。",
+              "knowledgePoint": "字母组合 ea 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-104-02",
+              "no": 2,
+              "options": [
+                "reason",
+                "each",
+                "seat",
+                "break"
+              ],
+              "underlines": [
+                "ea",
+                "ea",
+                "ea",
+                "ea"
+              ],
+              "answer": "break",
+              "analysis": "break 中 ea 读 /eɪ/；其余三项中 ea 读 /iː/。",
+              "knowledgePoint": "字母组合 ea 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-104-03",
+              "no": 3,
+              "options": [
+                "bookcase",
+                "tooth",
+                "choose",
+                "balloon"
+              ],
+              "underlines": [
+                "oo",
+                "oo",
+                "oo",
+                "oo"
+              ],
+              "answer": "bookcase",
+              "analysis": "bookcase 中 oo 读 /ʊ/；其余三项中 oo 读 /uː/。",
+              "knowledgePoint": "字母组合 oo 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-104-04",
+              "no": 4,
+              "options": [
+                "own",
+                "grow",
+                "blow",
+                "shower"
+              ],
+              "underlines": [
+                "ow",
+                "ow",
+                "ow",
+                "ow"
+              ],
+              "answer": "shower",
+              "analysis": "shower 中 ow 读 /aʊ/；其余三项中 ow 读 /əʊ/。",
+              "knowledgePoint": "字母组合 ow 的发音",
+              "difficulty": "D1"
+            }
+          ]
+        },
+        {
+          "sectionKey": "pronunciation-2",
+          "kind": "pronunciation",
+          "title": "一、语音辨析（第 2 大题）",
+          "instruction": "找出画线部分读音与其他三个不同的选项。",
+          "order": 2,
+          "questions": [
+            {
+              "id": "pronunciation-7a-104-05",
+              "no": 5,
+              "options": [
+                "around",
+                "sound",
+                "outside",
+                "country"
+              ],
+              "underlines": [
+                "ou",
+                "ou",
+                "ou",
+                "ou"
+              ],
+              "answer": "country",
+              "analysis": "country 中 ou 读 /ʌ/；其余三项中 ou 读 /aʊ/。",
+              "knowledgePoint": "字母组合 ou 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-104-06",
+              "no": 6,
+              "options": [
+                "found",
+                "count",
+                "housework",
+                "routine"
+              ],
+              "underlines": [
+                "ou",
+                "ou",
+                "ou",
+                "ou"
+              ],
+              "answer": "routine",
+              "analysis": "routine 中 ou 读 /uː/；其余三项中 ou 读 /aʊ/。",
+              "knowledgePoint": "字母组合 ou 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-104-07",
+              "no": 7,
+              "options": [
+                "similar",
+                "part",
+                "yard",
+                "smart"
+              ],
+              "underlines": [
+                "ar",
+                "ar",
+                "ar",
+                "ar"
+              ],
+              "answer": "similar",
+              "analysis": "similar 中 ar 读 /ə/；其余三项中 ar 读 /ɑː/。",
+              "knowledgePoint": "字母组合 ar 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-104-08",
+              "no": 8,
+              "options": [
+                "quarter",
+                "dark",
+                "mark",
+                "guitar"
+              ],
+              "underlines": [
+                "ar",
+                "ar",
+                "ar",
+                "ar"
+              ],
+              "answer": "quarter",
+              "analysis": "quarter 中 ar 读 /ɔː/；其余三项中 ar 读 /ɑː/。",
+              "knowledgePoint": "字母组合 ar 的发音",
+              "difficulty": "D1"
+            }
+          ]
+        },
+        {
+          "sectionKey": "wordform-1",
+          "kind": "wordform",
+          "title": "二、词形填空（第 1 大题）",
+          "instruction": "用括号内所给词的适当形式填空。",
+          "order": 3,
+          "questions": [
+            {
+              "id": "wordform-7a-104-09",
+              "no": 9,
+              "stem": "This one is ________ (full) than that one.",
+              "blanks": [
+                "fuller"
+              ],
+              "analysis": "有 than 提示比较，用形容词比较级。",
+              "knowledgePoint": "形容词比较级",
+              "difficulty": "D3"
+            },
+            {
+              "id": "wordform-7a-104-10",
+              "no": 10,
+              "stem": "She did it very ________ (full).",
+              "blanks": [
+                "fully"
+              ],
+              "analysis": "修饰动词用副词形式。",
+              "knowledgePoint": "形容词变副词",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-104-11",
+              "no": 11,
+              "stem": "These ________ (classmate) are very useful.",
+              "blanks": [
+                "classmates"
+              ],
+              "analysis": "此处表示复数，应填名词的复数形式。",
+              "knowledgePoint": "名词复数",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-104-12",
+              "no": 12,
+              "stem": "We talked about two ________ (country) today.",
+              "blanks": [
+                "countries"
+              ],
+              "analysis": "此处表示复数，应填名词的复数形式。",
+              "knowledgePoint": "名词复数",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "wordform-2",
+          "kind": "wordform",
+          "title": "二、词形填空（第 2 大题）",
+          "instruction": "用括号内所给词的适当形式填空。",
+          "order": 4,
+          "questions": [
+            {
+              "id": "wordform-7a-104-13",
+              "no": 13,
+              "stem": "There are some ________ (grade) in the box.",
+              "blanks": [
+                "grades"
+              ],
+              "analysis": "此处表示复数，应填名词的复数形式。",
+              "knowledgePoint": "名词复数",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-104-14",
+              "no": 14,
+              "stem": "He usually ________ (start) after school.",
+              "blanks": [
+                "starts"
+              ],
+              "analysis": "主语为第三人称单数，动词用三单形式。",
+              "knowledgePoint": "动词三单",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-104-15",
+              "no": 15,
+              "stem": "They ________ (start) last Sunday.",
+              "blanks": [
+                "started"
+              ],
+              "analysis": "此处表示过去，动词用过去式。",
+              "knowledgePoint": "动词过去式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-104-16",
+              "no": 16,
+              "stem": "This game is very ________ (fun).",
+              "blanks": [
+                "funny"
+              ],
+              "analysis": "作定语或表语，用形容词/副词形式。",
+              "knowledgePoint": "词形变化",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "rewrite-1",
+          "kind": "rewrite",
+          "title": "三、句型转换（第 1 大题）",
+          "instruction": "根据括号内的要求完成句子。",
+          "order": 5,
+          "questions": [
+            {
+              "id": "rewrite-7a-104-17",
+              "no": 17,
+              "stem": "He's from the US.",
+              "requirement": "改为否定句",
+              "answer": "He is not from the US.",
+              "accepts": [],
+              "analysis": "在 be 动词 is 后加 not。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-104-18",
+              "no": 18,
+              "stem": "It's Ms Gao.",
+              "requirement": "改为否定句",
+              "answer": "It is not Ms Gao.",
+              "accepts": [],
+              "analysis": "在 be 动词 is 后加 not。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-104-19",
+              "no": 19,
+              "stem": "I'm 13 years old.",
+              "requirement": "改为否定句",
+              "answer": "I am not 13 years old.",
+              "accepts": [],
+              "analysis": "在 be 动词 am 后加 not。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-104-20",
+              "no": 20,
+              "stem": "My favourite animal is the panda.",
+              "requirement": "改为否定句",
+              "answer": "My favourite animal is not the panda.",
+              "accepts": [],
+              "analysis": "在 be 动词 is 后加 not。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "rewrite-2",
+          "kind": "rewrite",
+          "title": "三、句型转换（第 2 大题）",
+          "instruction": "根据括号内的要求完成句子。",
+          "order": 6,
+          "questions": [
+            {
+              "id": "rewrite-7a-104-21",
+              "no": 21,
+              "stem": "She likes Chinese food.",
+              "requirement": "改为否定句",
+              "answer": "She doesn't like Chinese food.",
+              "accepts": [],
+              "analysis": "第三人称单数否定句用 doesn't，动词还原为 like。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-104-22",
+              "no": 22,
+              "stem": "Her favourite food is Mapo tofu.",
+              "requirement": "改为否定句",
+              "answer": "Her favourite food is not Mapo tofu.",
+              "accepts": [],
+              "analysis": "在 be 动词 is 后加 not。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-104-23",
+              "no": 23,
+              "stem": "She looks very full.",
+              "requirement": "改为否定句",
+              "answer": "She doesn't look very full.",
+              "accepts": [],
+              "analysis": "第三人称单数否定句用 doesn't，动词还原为 look。",
+              "knowledgePoint": "形容词作表语",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-104-24",
+              "no": 24,
+              "stem": "This is a classmate.",
+              "requirement": "改为否定句",
+              "answer": "This is not a classmate.",
+              "accepts": [],
+              "analysis": "在 be 动词 is 后加 not。",
+              "knowledgePoint": "be 动词否定与疑问",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "translation-1",
+          "kind": "translation",
+          "title": "四、汉译英（第 1 大题）",
+          "instruction": "根据汉语意思补全句子，每空一词。",
+          "order": 7,
+          "questions": [
+            {
+              "id": "translation-7a-104-25",
+              "no": 25,
+              "stemZh": "史密斯先生来自哪里？",
+              "stem": "Where is Mr Smith ________",
+              "blanks": [
+                "from"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 from。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "translation-7a-104-26",
+              "no": 26,
+              "stemZh": "很高兴见到你。",
+              "stem": "Nice to ________ you.",
+              "blanks": [
+                "meet"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 meet。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "translation-7a-104-27",
+              "no": 27,
+              "stemZh": "这是我的新同学，彼得。",
+              "stem": "This is ________ ________ ________ Peter.",
+              "blanks": [
+                "my",
+                "new",
+                "classmate"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 my、new、classmate。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "translation-7a-104-28",
+              "no": 28,
+              "stemZh": "我十三岁。",
+              "stem": "________ 13 ________ ________",
+              "blanks": [
+                "I'm",
+                "years",
+                "old"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 I'm、years、old。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "translation-2",
+          "kind": "translation",
+          "title": "四、汉译英（第 2 大题）",
+          "instruction": "根据汉语意思补全句子，每空一词。",
+          "order": 8,
+          "questions": [
+            {
+              "id": "translation-7a-104-29",
+              "no": 29,
+              "stemZh": "梅梅和彼得在同一个班吗？",
+              "stem": "Are Meimei and Peter in the ________ ________",
+              "blanks": [
+                "same",
+                "class"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 same、class。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "translation-7a-104-30",
+              "no": 30,
+              "stemZh": "她喜欢中国食物。",
+              "stem": "She ________ Chinese ________",
+              "blanks": [
+                "likes",
+                "food"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 likes、food。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "translation-7a-104-31",
+              "no": 31,
+              "stemZh": "他来自美国。",
+              "stem": "He's ________ the US.",
+              "blanks": [
+                "from"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 from。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "translation-7a-104-32",
+              "no": 32,
+              "stemZh": "是的，我是。/不，我不是。",
+              "stem": "Yes, I am. / No, ________ ________",
+              "blanks": [
+                "I'm",
+                "not"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 I'm、not。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "wordbank-1",
+          "kind": "wordbank",
+          "title": "五、选词填空（第 1 大题）",
+          "instruction": "从方框中选择合适的词填空，每词限用一次。",
+          "order": 9,
+          "wordBank": [
+            "post",
+            "soon",
+            "news",
+            "past",
+            "classmate",
+            "similar",
+            "class",
+            "national",
+            "from",
+            "teacher"
+          ],
+          "questions": [
+            {
+              "id": "wordbank-7a-104-33",
+              "no": 33,
+              "stem": "Are Meimei and Peter in the same ________",
+              "answer": "class",
+              "analysis": "根据句意，应填入 class。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-104-34",
+              "no": 34,
+              "stem": "Where is Mr Smith ________",
+              "answer": "from",
+              "analysis": "根据句意，应填入 from。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-104-35",
+              "no": 35,
+              "stem": "Who's your class ________",
+              "answer": "teacher",
+              "analysis": "根据句意，应填入 teacher。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-104-36",
+              "no": 36,
+              "stem": "This is my new ________ Peter.",
+              "answer": "classmate",
+              "analysis": "根据句意，应填入 classmate。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "wordbank-2",
+          "kind": "wordbank",
+          "title": "五、选词填空（第 2 大题）",
+          "instruction": "从方框中选择合适的词填空，每词限用一次。",
+          "order": 10,
+          "wordBank": [
+            "years",
+            "centre",
+            "outside",
+            "meet",
+            "favourite",
+            "climb",
+            "pot",
+            "circle",
+            "likes",
+            "problem"
+          ],
+          "questions": [
+            {
+              "id": "wordbank-7a-104-37",
+              "no": 37,
+              "stem": "Nice to ________ you.",
+              "answer": "meet",
+              "analysis": "根据句意，应填入 meet。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-104-38",
+              "no": 38,
+              "stem": "I'm 13 ________ old.",
+              "answer": "years",
+              "analysis": "根据句意，应填入 years。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-104-39",
+              "no": 39,
+              "stem": "My ________ animal is the panda.",
+              "answer": "favourite",
+              "analysis": "根据句意，应填入 favourite。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-104-40",
+              "no": 40,
+              "stem": "She ________ Chinese food.",
+              "answer": "likes",
+              "analysis": "根据句意，应填入 likes。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "unit": "Unit 2 We're Family!",
+      "sections": [
+        {
+          "sectionKey": "pronunciation-1",
+          "kind": "pronunciation",
+          "title": "一、语音辨析（第 1 大题）",
+          "instruction": "找出画线部分读音与其他三个不同的选项。",
+          "order": 1,
+          "questions": [
+            {
+              "id": "pronunciation-7a-105-01",
+              "no": 1,
+              "options": [
+                "mean",
+                "really",
+                "reason",
+                "already"
+              ],
+              "underlines": [
+                "ea",
+                "ea",
+                "ea",
+                "ea"
+              ],
+              "answer": "already",
+              "analysis": "already 中 ea 读 /e/；其余三项中 ea 读 /iː/。",
+              "knowledgePoint": "字母组合 ea 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-105-02",
+              "no": 2,
+              "options": [
+                "seat",
+                "each",
+                "meaningful",
+                "break"
+              ],
+              "underlines": [
+                "ea",
+                "ea",
+                "ea",
+                "ea"
+              ],
+              "answer": "break",
+              "analysis": "break 中 ea 读 /eɪ/；其余三项中 ea 读 /iː/。",
+              "knowledgePoint": "字母组合 ea 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-105-03",
+              "no": 3,
+              "options": [
+                "bookcase",
+                "choose",
+                "goose",
+                "soon"
+              ],
+              "underlines": [
+                "oo",
+                "oo",
+                "oo",
+                "oo"
+              ],
+              "answer": "bookcase",
+              "analysis": "bookcase 中 oo 读 /ʊ/；其余三项中 oo 读 /uː/。",
+              "knowledgePoint": "字母组合 oo 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-105-04",
+              "no": 4,
+              "options": [
+                "blow",
+                "shower",
+                "own",
+                "grow"
+              ],
+              "underlines": [
+                "ow",
+                "ow",
+                "ow",
+                "ow"
+              ],
+              "answer": "shower",
+              "analysis": "shower 中 ow 读 /aʊ/；其余三项中 ow 读 /əʊ/。",
+              "knowledgePoint": "字母组合 ow 的发音",
+              "difficulty": "D1"
+            }
+          ]
+        },
+        {
+          "sectionKey": "pronunciation-2",
+          "kind": "pronunciation",
+          "title": "一、语音辨析（第 2 大题）",
+          "instruction": "找出画线部分读音与其他三个不同的选项。",
+          "order": 2,
+          "questions": [
+            {
+              "id": "pronunciation-7a-105-05",
+              "no": 5,
+              "options": [
+                "found",
+                "country",
+                "outside",
+                "around"
+              ],
+              "underlines": [
+                "ou",
+                "ou",
+                "ou",
+                "ou"
+              ],
+              "answer": "country",
+              "analysis": "country 中 ou 读 /ʌ/；其余三项中 ou 读 /aʊ/。",
+              "knowledgePoint": "字母组合 ou 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-105-06",
+              "no": 6,
+              "options": [
+                "housework",
+                "count",
+                "sound",
+                "routine"
+              ],
+              "underlines": [
+                "ou",
+                "ou",
+                "ou",
+                "ou"
+              ],
+              "answer": "routine",
+              "analysis": "routine 中 ou 读 /uː/；其余三项中 ou 读 /aʊ/。",
+              "knowledgePoint": "字母组合 ou 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-105-07",
+              "no": 7,
+              "options": [
+                "yard",
+                "mark",
+                "smart",
+                "prepare"
+              ],
+              "underlines": [
+                "ar",
+                "ar",
+                "ar",
+                "ar"
+              ],
+              "answer": "prepare",
+              "analysis": "prepare 中 ar 读 /ə/；其余三项中 ar 读 /ɑː/。",
+              "knowledgePoint": "字母组合 ar 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-105-08",
+              "no": 8,
+              "options": [
+                "guitar",
+                "part",
+                "quarter",
+                "large"
+              ],
+              "underlines": [
+                "ar",
+                "ar",
+                "ar",
+                "ar"
+              ],
+              "answer": "quarter",
+              "analysis": "quarter 中 ar 读 /ɔː/；其余三项中 ar 读 /ɑː/。",
+              "knowledgePoint": "字母组合 ar 的发音",
+              "difficulty": "D1"
+            }
+          ]
+        },
+        {
+          "sectionKey": "wordform-1",
+          "kind": "wordform",
+          "title": "二、词形填空（第 1 大题）",
+          "instruction": "用括号内所给词的适当形式填空。",
+          "order": 3,
+          "questions": [
+            {
+              "id": "wordform-7a-105-09",
+              "no": 9,
+              "stem": "They have some nice ping-pong ________ (bat).",
+              "blanks": [
+                "bats"
+              ],
+              "analysis": "此处表示复数，应填名词的复数形式。",
+              "knowledgePoint": "名词复数",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-105-10",
+              "no": 10,
+              "stem": "He ________ (spend) a lot of time reading.",
+              "blanks": [
+                "spends"
+              ],
+              "analysis": "此处表示复数，应填名词的复数形式。",
+              "knowledgePoint": "名词复数",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-105-11",
+              "no": 11,
+              "stem": "We talked about two ________ (husband) today.",
+              "blanks": [
+                "husbands"
+              ],
+              "analysis": "此处表示复数，应填名词的复数形式。",
+              "knowledgePoint": "名词复数",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-105-12",
+              "no": 12,
+              "stem": "This one is ________ (funny) than that one.",
+              "blanks": [
+                "funnier"
+              ],
+              "analysis": "有 than 提示比较，用形容词比较级。",
+              "knowledgePoint": "形容词比较级",
+              "difficulty": "D3"
+            }
+          ]
+        },
+        {
+          "sectionKey": "wordform-2",
+          "kind": "wordform",
+          "title": "二、词形填空（第 2 大题）",
+          "instruction": "用括号内所给词的适当形式填空。",
+          "order": 4,
+          "questions": [
+            {
+              "id": "wordform-7a-105-13",
+              "no": 13,
+              "stem": "He usually ________ (laugh) after school.",
+              "blanks": [
+                "laughs"
+              ],
+              "analysis": "主语为第三人称单数，动词用三单形式。",
+              "knowledgePoint": "动词三单",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-105-14",
+              "no": 14,
+              "stem": "They ________ (laugh) last Sunday.",
+              "blanks": [
+                "laughed"
+              ],
+              "analysis": "此处表示过去，动词用过去式。",
+              "knowledgePoint": "动词过去式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-105-15",
+              "no": 15,
+              "stem": "He usually ________ (start) after school.",
+              "blanks": [
+                "starts"
+              ],
+              "analysis": "主语为第三人称单数，动词用三单形式。",
+              "knowledgePoint": "动词三单",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-105-16",
+              "no": 16,
+              "stem": "They ________ (start) last Sunday.",
+              "blanks": [
+                "started"
+              ],
+              "analysis": "此处表示过去，动词用过去式。",
+              "knowledgePoint": "动词过去式",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "rewrite-1",
+          "kind": "rewrite",
+          "title": "三、句型转换（第 1 大题）",
+          "instruction": "根据括号内的要求完成句子。",
+          "order": 5,
+          "questions": [
+            {
+              "id": "rewrite-7a-105-17",
+              "no": 17,
+              "stem": "They have some nice ping-pong bats.",
+              "requirement": "改为否定句",
+              "answer": "They don't have any nice ping-pong bats.",
+              "accepts": [],
+              "analysis": "实义动词 have 的否定句借助 don't/doesn't/didn't。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-105-18",
+              "no": 18,
+              "stem": "This is my ping-pong bat.",
+              "requirement": "改为否定句",
+              "answer": "This is not my ping-pong bat.",
+              "accepts": [],
+              "analysis": "在 be 动词 is 后加 not。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-105-19",
+              "no": 19,
+              "stem": "He spends a lot of time reading.",
+              "requirement": "改为否定句",
+              "answer": "He doesn't spend a lot of time reading.",
+              "accepts": [],
+              "analysis": "第三人称单数否定句用 doesn't，动词还原为 spend。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-105-20",
+              "no": 20,
+              "stem": "I love my big family.",
+              "requirement": "改为否定句",
+              "answer": "I don't love my big family.",
+              "accepts": [],
+              "analysis": "一般现在时否定句用 don't，动词用原形。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "rewrite-2",
+          "kind": "rewrite",
+          "title": "三、句型转换（第 2 大题）",
+          "instruction": "根据括号内的要求完成句子。",
+          "order": 6,
+          "questions": [
+            {
+              "id": "rewrite-7a-105-21",
+              "no": 21,
+              "stem": "He often plays tennis with me.",
+              "requirement": "改为否定句",
+              "answer": "He doesn't often play tennis with me.",
+              "accepts": [],
+              "analysis": "第三人称单数否定句用 doesn't，动词还原为 play。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-105-22",
+              "no": 22,
+              "stem": "She always reads with me at night.",
+              "requirement": "改为否定句",
+              "answer": "She don't always reads with me at night.",
+              "accepts": [],
+              "analysis": "一般现在时否定句用 don't，动词用原形。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-105-23",
+              "no": 23,
+              "stem": "This is a bat.",
+              "requirement": "改为否定句",
+              "answer": "This is not a bat.",
+              "accepts": [],
+              "analysis": "在 be 动词 is 后加 not。",
+              "knowledgePoint": "be 动词否定与疑问",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-105-24",
+              "no": 24,
+              "stem": "This is a husband.",
+              "requirement": "改为否定句",
+              "answer": "This is not a husband.",
+              "accepts": [],
+              "analysis": "在 be 动词 is 后加 not。",
+              "knowledgePoint": "be 动词否定与疑问",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "translation-1",
+          "kind": "translation",
+          "title": "四、汉译英（第 1 大题）",
+          "instruction": "根据汉语意思补全句子，每空一词。",
+          "order": 7,
+          "questions": [
+            {
+              "id": "translation-7a-105-25",
+              "no": 25,
+              "stemZh": "是的，我们每天都打。",
+              "stem": "Yes, we ________ ________ ________",
+              "blanks": [
+                "play",
+                "every",
+                "day"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 play、every、day。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "translation-7a-105-26",
+              "no": 26,
+              "stemZh": "这是我妈妈的钢琴。",
+              "stem": "It's ________ ________ ________",
+              "blanks": [
+                "my",
+                "mother's",
+                "piano"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 my、mother's、piano。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "translation-7a-105-27",
+              "no": 27,
+              "stemZh": "这是我爸爸，弗雷德。",
+              "stem": "This is ________ ________ Fred.",
+              "blanks": [
+                "my",
+                "dad"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 my、dad。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "translation-7a-105-28",
+              "no": 28,
+              "stemZh": "不，它们是我父亲的。",
+              "stem": "No, ________ ________ ________",
+              "blanks": [
+                "they're",
+                "my",
+                "father's"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 they're、my、father's。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "translation-2",
+          "kind": "translation",
+          "title": "四、汉译英（第 2 大题）",
+          "instruction": "根据汉语意思补全句子，每空一词。",
+          "order": 8,
+          "questions": [
+            {
+              "id": "translation-7a-105-29",
+              "no": 29,
+              "stemZh": "他花很多时间读书。",
+              "stem": "He ________ a ________ of ________ ________",
+              "blanks": [
+                "spends",
+                "lot",
+                "time",
+                "reading"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 spends、lot、time、reading。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D3"
+            },
+            {
+              "id": "translation-7a-105-30",
+              "no": 30,
+              "stemZh": "是的，我有。/不，我没有。",
+              "stem": "Yes, I do. / No, I ________",
+              "blanks": [
+                "don't"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 don't。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "translation-7a-105-31",
+              "no": 31,
+              "stemZh": "这些是你的书吗？",
+              "stem": "Are ________ ________ ________",
+              "blanks": [
+                "these",
+                "your",
+                "books"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 these、your、books。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "translation-7a-105-32",
+              "no": 32,
+              "stemZh": "你们经常一起打乒乓球吗？",
+              "stem": "Do you ________ ________ ________ ________",
+              "blanks": [
+                "often",
+                "play",
+                "pingpong",
+                "together"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 often、play、pingpong、together。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D3"
+            }
+          ]
+        },
+        {
+          "sectionKey": "wordbank-1",
+          "kind": "wordbank",
+          "title": "五、选词填空（第 1 大题）",
+          "instruction": "从方框中选择合适的词填空，每词限用一次。",
+          "order": 9,
+          "wordBank": [
+            "ability",
+            "number",
+            "piano",
+            "re",
+            "pingpong",
+            "father",
+            "grandpa",
+            "yogurt",
+            "outside",
+            "whom"
+          ],
+          "questions": [
+            {
+              "id": "wordbank-7a-105-33",
+              "no": 33,
+              "stem": "Teng Fei and his grandpa play ________ every week.",
+              "answer": "pingpong",
+              "analysis": "根据句意，应填入 pingpong。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-105-34",
+              "no": 34,
+              "stem": "Teng Fei's ________ loves sport.",
+              "answer": "grandpa",
+              "analysis": "根据句意，应填入 grandpa。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-105-35",
+              "no": 35,
+              "stem": "Teng Fei's ________ has many books.",
+              "answer": "father",
+              "analysis": "根据句意，应填入 father。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-105-36",
+              "no": 36,
+              "stem": "Do you play the ________",
+              "answer": "piano",
+              "analysis": "根据句意，应填入 piano。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "wordbank-2",
+          "kind": "wordbank",
+          "title": "五、选词填空（第 2 大题）",
+          "instruction": "从方框中选择合适的词填空，每词限用一次。",
+          "order": 10,
+          "wordBank": [
+            "conversation",
+            "father's",
+            "join",
+            "hobby",
+            "reading",
+            "fun",
+            "would",
+            "these",
+            "every",
+            "as"
+          ],
+          "questions": [
+            {
+              "id": "wordbank-7a-105-37",
+              "no": 37,
+              "stem": "Does your father spend a lot of time ________",
+              "answer": "reading",
+              "analysis": "根据句意，应填入 reading。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-105-38",
+              "no": 38,
+              "stem": "Yes, we play ________ day.",
+              "answer": "every",
+              "analysis": "根据句意，应填入 every。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-105-39",
+              "no": 39,
+              "stem": "Are ________ your books?",
+              "answer": "these",
+              "analysis": "根据句意，应填入 these。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-105-40",
+              "no": 40,
+              "stem": "No, they're my ________",
+              "answer": "father's",
+              "analysis": "根据句意，应填入 father's。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "unit": "Unit 3 My School",
+      "sections": [
+        {
+          "sectionKey": "pronunciation-1",
+          "kind": "pronunciation",
+          "title": "一、语音辨析（第 1 大题）",
+          "instruction": "找出画线部分读音与其他三个不同的选项。",
+          "order": 1,
+          "questions": [
+            {
+              "id": "pronunciation-7a-106-01",
+              "no": 1,
+              "options": [
+                "each",
+                "already",
+                "reason",
+                "seat"
+              ],
+              "underlines": [
+                "ea",
+                "ea",
+                "ea",
+                "ea"
+              ],
+              "answer": "already",
+              "analysis": "already 中 ea 读 /e/；其余三项中 ea 读 /iː/。",
+              "knowledgePoint": "字母组合 ea 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-106-02",
+              "no": 2,
+              "options": [
+                "really",
+                "break",
+                "meaningful",
+                "mean"
+              ],
+              "underlines": [
+                "ea",
+                "ea",
+                "ea",
+                "ea"
+              ],
+              "answer": "break",
+              "analysis": "break 中 ea 读 /eɪ/；其余三项中 ea 读 /iː/。",
+              "knowledgePoint": "字母组合 ea 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-106-03",
+              "no": 3,
+              "options": [
+                "soon",
+                "goose",
+                "tooth",
+                "bookcase"
+              ],
+              "underlines": [
+                "oo",
+                "oo",
+                "oo",
+                "oo"
+              ],
+              "answer": "bookcase",
+              "analysis": "bookcase 中 oo 读 /ʊ/；其余三项中 oo 读 /uː/。",
+              "knowledgePoint": "字母组合 oo 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-106-04",
+              "no": 4,
+              "options": [
+                "blow",
+                "shower",
+                "grow",
+                "own"
+              ],
+              "underlines": [
+                "ow",
+                "ow",
+                "ow",
+                "ow"
+              ],
+              "answer": "shower",
+              "analysis": "shower 中 ow 读 /aʊ/；其余三项中 ow 读 /əʊ/。",
+              "knowledgePoint": "字母组合 ow 的发音",
+              "difficulty": "D1"
+            }
+          ]
+        },
+        {
+          "sectionKey": "pronunciation-2",
+          "kind": "pronunciation",
+          "title": "一、语音辨析（第 2 大题）",
+          "instruction": "找出画线部分读音与其他三个不同的选项。",
+          "order": 2,
+          "questions": [
+            {
+              "id": "pronunciation-7a-106-05",
+              "no": 5,
+              "options": [
+                "housework",
+                "yours",
+                "around",
+                "outside"
+              ],
+              "underlines": [
+                "ou",
+                "ou",
+                "ou",
+                "ou"
+              ],
+              "answer": "yours",
+              "analysis": "yours 中 ou 读 /ɔː/；其余三项中 ou 读 /aʊ/。",
+              "knowledgePoint": "字母组合 ou 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-106-06",
+              "no": 6,
+              "options": [
+                "count",
+                "found",
+                "sound",
+                "country"
+              ],
+              "underlines": [
+                "ou",
+                "ou",
+                "ou",
+                "ou"
+              ],
+              "answer": "country",
+              "analysis": "country 中 ou 读 /ʌ/；其余三项中 ou 读 /aʊ/。",
+              "knowledgePoint": "字母组合 ou 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-106-07",
+              "no": 7,
+              "options": [
+                "mark",
+                "grandparent",
+                "part",
+                "yard"
+              ],
+              "underlines": [
+                "ar",
+                "ar",
+                "ar",
+                "ar"
+              ],
+              "answer": "grandparent",
+              "analysis": "grandparent 中 ar 读 /ə/；其余三项中 ar 读 /ɑː/。",
+              "knowledgePoint": "字母组合 ar 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-106-08",
+              "no": 8,
+              "options": [
+                "quarter",
+                "dark",
+                "large",
+                "smart"
+              ],
+              "underlines": [
+                "ar",
+                "ar",
+                "ar",
+                "ar"
+              ],
+              "answer": "quarter",
+              "analysis": "quarter 中 ar 读 /ɔː/；其余三项中 ar 读 /ɑː/。",
+              "knowledgePoint": "字母组合 ar 的发音",
+              "difficulty": "D1"
+            }
+          ]
+        },
+        {
+          "sectionKey": "wordform-1",
+          "kind": "wordform",
+          "title": "二、词形填空（第 1 大题）",
+          "instruction": "用括号内所给词的适当形式填空。",
+          "order": 3,
+          "questions": [
+            {
+              "id": "wordform-7a-106-09",
+              "no": 9,
+              "stem": "Where are the ________ (bookcase)?",
+              "blanks": [
+                "bookcases"
+              ],
+              "analysis": "此处表示复数，应填名词的复数形式。",
+              "knowledgePoint": "名词复数",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-106-10",
+              "no": 10,
+              "stem": "Are there any ________ (locker)?",
+              "blanks": [
+                "lockers"
+              ],
+              "analysis": "此处表示复数，应填名词的复数形式。",
+              "knowledgePoint": "名词复数",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-106-11",
+              "no": 11,
+              "stem": "There are many modern ________ (building).",
+              "blanks": [
+                "buildings"
+              ],
+              "analysis": "此处表示复数，应填名词的复数形式。",
+              "knowledgePoint": "名词复数",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-106-12",
+              "no": 12,
+              "stem": "This one is ________ (large) than that one.",
+              "blanks": [
+                "larger"
+              ],
+              "analysis": "有 than 提示比较，用形容词比较级。",
+              "knowledgePoint": "形容词比较级",
+              "difficulty": "D3"
+            }
+          ]
+        },
+        {
+          "sectionKey": "wordform-2",
+          "kind": "wordform",
+          "title": "二、词形填空（第 2 大题）",
+          "instruction": "用括号内所给词的适当形式填空。",
+          "order": 4,
+          "questions": [
+            {
+              "id": "wordform-7a-106-13",
+              "no": 13,
+              "stem": "He usually ________ (start) after school.",
+              "blanks": [
+                "starts"
+              ],
+              "analysis": "主语为第三人称单数，动词用三单形式。",
+              "knowledgePoint": "动词三单",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-106-14",
+              "no": 14,
+              "stem": "They ________ (start) last Sunday.",
+              "blanks": [
+                "started"
+              ],
+              "analysis": "此处表示过去，动词用过去式。",
+              "knowledgePoint": "动词过去式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-106-15",
+              "no": 15,
+              "stem": "This game is very ________ (fun).",
+              "blanks": [
+                "funny"
+              ],
+              "analysis": "作定语或表语，用形容词/副词形式。",
+              "knowledgePoint": "词形变化",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-106-16",
+              "no": 16,
+              "stem": "She did it very ________ (full).",
+              "blanks": [
+                "fully"
+              ],
+              "analysis": "修饰动词用副词形式。",
+              "knowledgePoint": "形容词变副词",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "rewrite-1",
+          "kind": "rewrite",
+          "title": "三、句型转换（第 1 大题）",
+          "instruction": "根据括号内的要求完成句子。",
+          "order": 5,
+          "questions": [
+            {
+              "id": "rewrite-7a-106-17",
+              "no": 17,
+              "stem": "It is behind the classroom building.",
+              "requirement": "改为否定句",
+              "answer": "It is not behind the classroom building.",
+              "accepts": [],
+              "analysis": "在 be 动词 is 后加 not。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-106-18",
+              "no": 18,
+              "stem": "They are next to the window.",
+              "requirement": "改为否定句",
+              "answer": "They are not next to the window.",
+              "accepts": [],
+              "analysis": "在 be 动词 are 后加 not。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-106-19",
+              "no": 19,
+              "stem": "There is a teachers' building across from the school hall.",
+              "requirement": "改为否定句",
+              "answer": "There is not a teachers' building across from the school hall.",
+              "accepts": [],
+              "analysis": "在 be 动词 is 后加 not。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-106-20",
+              "no": 20,
+              "stem": "There is a student centre between the library and the gym.",
+              "requirement": "改为否定句",
+              "answer": "There is not a student centre between the library and the gym.",
+              "accepts": [],
+              "analysis": "在 be 动词 is 后加 not。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "rewrite-2",
+          "kind": "rewrite",
+          "title": "三、句型转换（第 2 大题）",
+          "instruction": "根据括号内的要求完成句子。",
+          "order": 6,
+          "questions": [
+            {
+              "id": "rewrite-7a-106-21",
+              "no": 21,
+              "stem": "There are some trees in front of the sports field.",
+              "requirement": "改为否定句",
+              "answer": "There are not any trees in front of the sports field.",
+              "accepts": [],
+              "analysis": "在 be 动词 are 后加 not。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-106-22",
+              "no": 22,
+              "stem": "It's large.",
+              "requirement": "改为否定句",
+              "answer": "It is not large.",
+              "accepts": [],
+              "analysis": "在 be 动词 is 后加 not。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-106-23",
+              "no": 23,
+              "stem": "There are 40 student desks in the room.",
+              "requirement": "改为否定句",
+              "answer": "There are not 40 student desks in the room.",
+              "accepts": [],
+              "analysis": "在 be 动词 are 后加 not。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-106-24",
+              "no": 24,
+              "stem": "It's very beautiful.",
+              "requirement": "改为否定句",
+              "answer": "It is not very beautiful.",
+              "accepts": [],
+              "analysis": "在 be 动词 is 后加 not。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "translation-1",
+          "kind": "translation",
+          "title": "四、汉译英（第 1 大题）",
+          "instruction": "根据汉语意思补全句子，每空一词。",
+          "order": 7,
+          "questions": [
+            {
+              "id": "translation-7a-106-25",
+              "no": 25,
+              "stemZh": "它在教学楼后面。",
+              "stem": "It is ________ the ________ ________",
+              "blanks": [
+                "behind",
+                "classroom",
+                "building"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 behind、classroom、building。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "translation-7a-106-26",
+              "no": 26,
+              "stemZh": "图书馆在哪里？",
+              "stem": "Where is the ________",
+              "blanks": [
+                "library"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 library。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "translation-7a-106-27",
+              "no": 27,
+              "stemZh": "我的新学校很棒！",
+              "stem": "My ________ ________ is ________",
+              "blanks": [
+                "new",
+                "school",
+                "great"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 new、school、great。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "translation-7a-106-28",
+              "no": 28,
+              "stemZh": "学校礼堂对面有一栋教师楼。",
+              "stem": "There is a ________ ________ across ________ the ________ hall.",
+              "blanks": [
+                "teachers'",
+                "building",
+                "from",
+                "school"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 teachers'、building、from、school。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D3"
+            }
+          ]
+        },
+        {
+          "sectionKey": "translation-2",
+          "kind": "translation",
+          "title": "四、汉译英（第 2 大题）",
+          "instruction": "根据汉语意思补全句子，每空一词。",
+          "order": 8,
+          "questions": [
+            {
+              "id": "translation-7a-106-29",
+              "no": 29,
+              "stemZh": "你坐在哪里？",
+              "stem": "Where do you ________",
+              "blanks": [
+                "sit"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 sit。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "translation-7a-106-30",
+              "no": 30,
+              "stemZh": "图书馆在哪里？书柜在哪里？",
+              "stem": "Where is the ________ are the ________",
+              "blanks": [
+                "libraryWhere",
+                "bookcases"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 libraryWhere、bookcases。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "translation-7a-106-31",
+              "no": 31,
+              "stemZh": "彼得，你的新教室是什么样的？",
+              "stem": "What's ________ ________ ________ ________ Peter?",
+              "blanks": [
+                "your",
+                "new",
+                "classroom",
+                "like"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 your、new、classroom、like。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D3"
+            },
+            {
+              "id": "translation-7a-106-32",
+              "no": 32,
+              "stemZh": "你的教室里有什么特别的东西？",
+              "stem": "What's ________ in ________ ________",
+              "blanks": [
+                "special",
+                "your",
+                "classroom"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 special、your、classroom。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "wordbank-1",
+          "kind": "wordbank",
+          "title": "五、选词填空（第 1 大题）",
+          "instruction": "从方框中选择合适的词填空，每词限用一次。",
+          "order": 9,
+          "wordBank": [
+            "important",
+            "different",
+            "library",
+            "bookcases",
+            "total",
+            "grade",
+            "part",
+            "window",
+            "grandparent",
+            "classroom"
+          ],
+          "questions": [
+            {
+              "id": "wordbank-7a-106-33",
+              "no": 33,
+              "stem": "Where is the ________",
+              "answer": "library",
+              "analysis": "根据句意，应填入 library。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-106-34",
+              "no": 34,
+              "stem": "It is behind the ________ building.",
+              "answer": "classroom",
+              "analysis": "根据句意，应填入 classroom。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-106-35",
+              "no": 35,
+              "stem": "Where are the ________",
+              "answer": "bookcases",
+              "analysis": "根据句意，应填入 bookcases。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-106-36",
+              "no": 36,
+              "stem": "They are next to the ________",
+              "answer": "window",
+              "analysis": "根据句意，应填入 window。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "wordbank-2",
+          "kind": "wordbank",
+          "title": "五、选词填空（第 2 大题）",
+          "instruction": "从方框中选择合适的词填空，每词限用一次。",
+          "order": 10,
+          "wordBank": [
+            "enjoy",
+            "locker",
+            "language",
+            "whiteboard",
+            "history",
+            "lockers",
+            "student",
+            "teachers'",
+            "musical",
+            "whom"
+          ],
+          "questions": [
+            {
+              "id": "wordbank-7a-106-37",
+              "no": 37,
+              "stem": "Is there a ________ in your classroom?",
+              "answer": "whiteboard",
+              "analysis": "根据句意，应填入 whiteboard。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-106-38",
+              "no": 38,
+              "stem": "Are there any ________",
+              "answer": "lockers",
+              "analysis": "根据句意，应填入 lockers。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-106-39",
+              "no": 39,
+              "stem": "There is a ________ building across from the school hall.",
+              "answer": "teachers'",
+              "analysis": "根据句意，应填入 teachers'。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-106-40",
+              "no": 40,
+              "stem": "There is a ________ centre between the library and the gym.",
+              "answer": "student",
+              "analysis": "根据句意，应填入 student。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "unit": "Unit 4 My Favourite Subject",
+      "sections": [
+        {
+          "sectionKey": "pronunciation-1",
+          "kind": "pronunciation",
+          "title": "一、语音辨析（第 1 大题）",
+          "instruction": "找出画线部分读音与其他三个不同的选项。",
+          "order": 1,
+          "questions": [
+            {
+              "id": "pronunciation-7a-107-01",
+              "no": 1,
+              "options": [
+                "seat",
+                "reason",
+                "mean",
+                "already"
+              ],
+              "underlines": [
+                "ea",
+                "ea",
+                "ea",
+                "ea"
+              ],
+              "answer": "already",
+              "analysis": "already 中 ea 读 /e/；其余三项中 ea 读 /iː/。",
+              "knowledgePoint": "字母组合 ea 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-107-02",
+              "no": 2,
+              "options": [
+                "really",
+                "meaningful",
+                "break",
+                "each"
+              ],
+              "underlines": [
+                "ea",
+                "ea",
+                "ea",
+                "ea"
+              ],
+              "answer": "break",
+              "analysis": "break 中 ea 读 /eɪ/；其余三项中 ea 读 /iː/。",
+              "knowledgePoint": "字母组合 ea 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-107-03",
+              "no": 3,
+              "options": [
+                "bookcase",
+                "soon",
+                "balloon",
+                "choose"
+              ],
+              "underlines": [
+                "oo",
+                "oo",
+                "oo",
+                "oo"
+              ],
+              "answer": "bookcase",
+              "analysis": "bookcase 中 oo 读 /ʊ/；其余三项中 oo 读 /uː/。",
+              "knowledgePoint": "字母组合 oo 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-107-04",
+              "no": 4,
+              "options": [
+                "grow",
+                "blow",
+                "own",
+                "shower"
+              ],
+              "underlines": [
+                "ow",
+                "ow",
+                "ow",
+                "ow"
+              ],
+              "answer": "shower",
+              "analysis": "shower 中 ow 读 /aʊ/；其余三项中 ow 读 /əʊ/。",
+              "knowledgePoint": "字母组合 ow 的发音",
+              "difficulty": "D1"
+            }
+          ]
+        },
+        {
+          "sectionKey": "pronunciation-2",
+          "kind": "pronunciation",
+          "title": "一、语音辨析（第 2 大题）",
+          "instruction": "找出画线部分读音与其他三个不同的选项。",
+          "order": 2,
+          "questions": [
+            {
+              "id": "pronunciation-7a-107-05",
+              "no": 5,
+              "options": [
+                "sound",
+                "country",
+                "housework",
+                "found"
+              ],
+              "underlines": [
+                "ou",
+                "ou",
+                "ou",
+                "ou"
+              ],
+              "answer": "country",
+              "analysis": "country 中 ou 读 /ʌ/；其余三项中 ou 读 /aʊ/。",
+              "knowledgePoint": "字母组合 ou 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-107-06",
+              "no": 6,
+              "options": [
+                "around",
+                "count",
+                "routine",
+                "outside"
+              ],
+              "underlines": [
+                "ou",
+                "ou",
+                "ou",
+                "ou"
+              ],
+              "answer": "routine",
+              "analysis": "routine 中 ou 读 /uː/；其余三项中 ou 读 /aʊ/。",
+              "knowledgePoint": "字母组合 ou 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-107-07",
+              "no": 7,
+              "options": [
+                "large",
+                "parrot",
+                "smart",
+                "guitar"
+              ],
+              "underlines": [
+                "ar",
+                "ar",
+                "ar",
+                "ar"
+              ],
+              "answer": "parrot",
+              "analysis": "parrot 中 ar 读 /ə/；其余三项中 ar 读 /ɑː/。",
+              "knowledgePoint": "字母组合 ar 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-107-08",
+              "no": 8,
+              "options": [
+                "dark",
+                "quarter",
+                "mark",
+                "part"
+              ],
+              "underlines": [
+                "ar",
+                "ar",
+                "ar",
+                "ar"
+              ],
+              "answer": "quarter",
+              "analysis": "quarter 中 ar 读 /ɔː/；其余三项中 ar 读 /ɑː/。",
+              "knowledgePoint": "字母组合 ar 的发音",
+              "difficulty": "D1"
+            }
+          ]
+        },
+        {
+          "sectionKey": "wordform-1",
+          "kind": "wordform",
+          "title": "二、词形填空（第 1 大题）",
+          "instruction": "用括号内所给词的适当形式填空。",
+          "order": 3,
+          "questions": [
+            {
+              "id": "wordform-7a-107-09",
+              "no": 9,
+              "stem": "Because I'm good with ________ (number).",
+              "blanks": [
+                "numbers"
+              ],
+              "analysis": "此处表示复数，应填名词的复数形式。",
+              "knowledgePoint": "名词复数",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-107-10",
+              "no": 10,
+              "stem": "I can see many ________ (future) in the picture.",
+              "blanks": [
+                "futures"
+              ],
+              "analysis": "此处表示复数，应填名词的复数形式。",
+              "knowledgePoint": "名词复数",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-107-11",
+              "no": 11,
+              "stem": "These ________ (instrument) are very useful.",
+              "blanks": [
+                "instruments"
+              ],
+              "analysis": "此处表示复数，应填名词的复数形式。",
+              "knowledgePoint": "名词复数",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-107-12",
+              "no": 12,
+              "stem": "He usually ________ (start) after school.",
+              "blanks": [
+                "starts"
+              ],
+              "analysis": "主语为第三人称单数，动词用三单形式。",
+              "knowledgePoint": "动词三单",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "wordform-2",
+          "kind": "wordform",
+          "title": "二、词形填空（第 2 大题）",
+          "instruction": "用括号内所给词的适当形式填空。",
+          "order": 4,
+          "questions": [
+            {
+              "id": "wordform-7a-107-13",
+              "no": 13,
+              "stem": "They ________ (start) last Sunday.",
+              "blanks": [
+                "started"
+              ],
+              "analysis": "此处表示过去，动词用过去式。",
+              "knowledgePoint": "动词过去式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-107-14",
+              "no": 14,
+              "stem": "This game is very ________ (fun).",
+              "blanks": [
+                "funny"
+              ],
+              "analysis": "作定语或表语，用形容词/副词形式。",
+              "knowledgePoint": "词形变化",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-107-15",
+              "no": 15,
+              "stem": "This one is ________ (full) than that one.",
+              "blanks": [
+                "fuller"
+              ],
+              "analysis": "有 than 提示比较，用形容词比较级。",
+              "knowledgePoint": "形容词比较级",
+              "difficulty": "D3"
+            },
+            {
+              "id": "wordform-7a-107-16",
+              "no": 16,
+              "stem": "She did it very ________ (full).",
+              "blanks": [
+                "fully"
+              ],
+              "analysis": "修饰动词用副词形式。",
+              "knowledgePoint": "形容词变副词",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "rewrite-1",
+          "kind": "rewrite",
+          "title": "三、句型转换（第 1 大题）",
+          "instruction": "根据括号内的要求完成句子。",
+          "order": 5,
+          "questions": [
+            {
+              "id": "rewrite-7a-107-17",
+              "no": 17,
+              "stem": "It's my favourite subject.",
+              "requirement": "改为否定句",
+              "answer": "It is not my favourite subject.",
+              "accepts": [],
+              "analysis": "在 be 动词 is 后加 not。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-107-18",
+              "no": 18,
+              "stem": "It's interesting to learn about the past.",
+              "requirement": "改为否定句",
+              "answer": "It is not interesting to learn about the past.",
+              "accepts": [],
+              "analysis": "在 be 动词 is 后加 not。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-107-19",
+              "no": 19,
+              "stem": "My favourite subject is English.",
+              "requirement": "改为否定句",
+              "answer": "My favourite subject is not English.",
+              "accepts": [],
+              "analysis": "在 be 动词 is 后加 not。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-107-20",
+              "no": 20,
+              "stem": "My English teacher is really nice.",
+              "requirement": "改为否定句",
+              "answer": "My English teacher is not really nice.",
+              "accepts": [],
+              "analysis": "在 be 动词 is 后加 not。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "rewrite-2",
+          "kind": "rewrite",
+          "title": "三、句型转换（第 2 大题）",
+          "instruction": "根据括号内的要求完成句子。",
+          "order": 6,
+          "questions": [
+            {
+              "id": "rewrite-7a-107-21",
+              "no": 21,
+              "stem": "My favourite subject is music because the class is fun.",
+              "requirement": "改为否定句",
+              "answer": "My favourite subject is not music because the class is fun.",
+              "accepts": [],
+              "analysis": "在 be 动词 is 后加 not。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-107-22",
+              "no": 22,
+              "stem": "We learn a lot of new songs.",
+              "requirement": "改为否定句",
+              "answer": "We don't learn a lot of new songs.",
+              "accepts": [],
+              "analysis": "一般现在时否定句用 don't，动词用原形。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-107-23",
+              "no": 23,
+              "stem": "My music teacher is excellent.",
+              "requirement": "改为否定句",
+              "answer": "My music teacher is not excellent.",
+              "accepts": [],
+              "analysis": "在 be 动词 is 后加 not。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-107-24",
+              "no": 24,
+              "stem": "I want to be a singer in the future.",
+              "requirement": "改为否定句",
+              "answer": "I don't want to be a singer in the future.",
+              "accepts": [],
+              "analysis": "一般现在时否定句用 don't，动词用原形。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "translation-1",
+          "kind": "translation",
+          "title": "四、汉译英（第 1 大题）",
+          "instruction": "根据汉语意思补全句子，每空一词。",
+          "order": 7,
+          "questions": [
+            {
+              "id": "translation-7a-107-25",
+              "no": 25,
+              "stemZh": "梅梅，你最喜欢的科目是什么？",
+              "stem": "What's ________ ________ ________ Meimei?",
+              "blanks": [
+                "your",
+                "favourite",
+                "subject"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 your、favourite、subject。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "translation-7a-107-26",
+              "no": 26,
+              "stemZh": "我没去上学，因为我生病了。",
+              "stem": "I ________ go to ________ ________ I was ________",
+              "blanks": [
+                "didn't",
+                "school",
+                "because",
+                "ill"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 didn't、school、because、ill。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D3"
+            },
+            {
+              "id": "translation-7a-107-27",
+              "no": 27,
+              "stemZh": "我喜欢所有科目，但我最喜欢数学。",
+              "stem": "I ________ all the ________ but my ________ is ________",
+              "blanks": [
+                "like",
+                "subjects",
+                "favourite",
+                "maths"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 like、subjects、favourite、maths。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D3"
+            },
+            {
+              "id": "translation-7a-107-28",
+              "no": 28,
+              "stemZh": "彬彬，你呢？",
+              "stem": "How ________ you, Binbin?",
+              "blanks": [
+                "about"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 about。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "translation-2",
+          "kind": "translation",
+          "title": "四、汉译英（第 2 大题）",
+          "instruction": "根据汉语意思补全句子，每空一词。",
+          "order": 8,
+          "questions": [
+            {
+              "id": "translation-7a-107-29",
+              "no": 29,
+              "stemZh": "他擅长数学，但不喜欢历史。",
+              "stem": "He is ________ at ________ but he ________ ________ history.",
+              "blanks": [
+                "good",
+                "maths",
+                "doesn't",
+                "like"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 good、maths、doesn't、like。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D3"
+            },
+            {
+              "id": "translation-7a-107-30",
+              "no": 30,
+              "stemZh": "我最喜欢的科目是英语。",
+              "stem": "My ________ ________ is English.",
+              "blanks": [
+                "favourite",
+                "subject"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 favourite、subject。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "translation-7a-107-31",
+              "no": 31,
+              "stemZh": "她很累，但还是完成了作业。",
+              "stem": "She was ________ but she ________ ________ ________",
+              "blanks": [
+                "tired",
+                "finished",
+                "her",
+                "homework"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 tired、finished、her、homework。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D3"
+            },
+            {
+              "id": "translation-7a-107-32",
+              "no": 32,
+              "stemZh": "那是我最喜欢的科目。",
+              "stem": "It's ________ ________ ________",
+              "blanks": [
+                "my",
+                "favourite",
+                "subject"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 my、favourite、subject。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "wordbank-1",
+          "kind": "wordbank",
+          "title": "五、选词填空（第 1 大题）",
+          "instruction": "从方框中选择合适的词填空，每词限用一次。",
+          "order": 9,
+          "wordBank": [
+            "interesting",
+            "singer",
+            "seat",
+            "class",
+            "feeling",
+            "remember",
+            "stay",
+            "information",
+            "favourite",
+            "like"
+          ],
+          "questions": [
+            {
+              "id": "wordbank-7a-107-33",
+              "no": 33,
+              "stem": "What's your next ________",
+              "answer": "class",
+              "analysis": "根据句意，应填入 class。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-107-34",
+              "no": 34,
+              "stem": "It's my ________ subject.",
+              "answer": "favourite",
+              "analysis": "根据句意，应填入 favourite。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-107-35",
+              "no": 35,
+              "stem": "Why do you ________ it?",
+              "answer": "like",
+              "analysis": "根据句意，应填入 like。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-107-36",
+              "no": 36,
+              "stem": "It's ________ to learn about the past.",
+              "answer": "interesting",
+              "analysis": "根据句意，应填入 interesting。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "wordbank-2",
+          "kind": "wordbank",
+          "title": "五、选词填空（第 2 大题）",
+          "instruction": "从方框中选择合适的词填空，每词限用一次。",
+          "order": 10,
+          "wordBank": [
+            "numbers",
+            "feeling",
+            "pizza",
+            "subject",
+            "about",
+            "bat",
+            "teacher",
+            "handsome",
+            "mind",
+            "tooth"
+          ],
+          "questions": [
+            {
+              "id": "wordbank-7a-107-37",
+              "no": 37,
+              "stem": "My English ________ is really nice.",
+              "answer": "teacher",
+              "analysis": "根据句意，应填入 teacher。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-107-38",
+              "no": 38,
+              "stem": "How ________ you, Binbin?",
+              "answer": "about",
+              "analysis": "根据句意，应填入 about。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-107-39",
+              "no": 39,
+              "stem": "Because I'm good with ________",
+              "answer": "numbers",
+              "analysis": "根据句意，应填入 numbers。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-107-40",
+              "no": 40,
+              "stem": "Can you help me with this ________",
+              "answer": "subject",
+              "analysis": "根据句意，应填入 subject。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "unit": "Unit 5 Fun Clubs",
+      "sections": [
+        {
+          "sectionKey": "pronunciation-1",
+          "kind": "pronunciation",
+          "title": "一、语音辨析（第 1 大题）",
+          "instruction": "找出画线部分读音与其他三个不同的选项。",
+          "order": 1,
+          "questions": [
+            {
+              "id": "pronunciation-7a-108-01",
+              "no": 1,
+              "options": [
+                "really",
+                "seat",
+                "already",
+                "mean"
+              ],
+              "underlines": [
+                "ea",
+                "ea",
+                "ea",
+                "ea"
+              ],
+              "answer": "already",
+              "analysis": "already 中 ea 读 /e/；其余三项中 ea 读 /iː/。",
+              "knowledgePoint": "字母组合 ea 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-108-02",
+              "no": 2,
+              "options": [
+                "break",
+                "meaningful",
+                "each",
+                "reason"
+              ],
+              "underlines": [
+                "ea",
+                "ea",
+                "ea",
+                "ea"
+              ],
+              "answer": "break",
+              "analysis": "break 中 ea 读 /eɪ/；其余三项中 ea 读 /iː/。",
+              "knowledgePoint": "字母组合 ea 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-108-03",
+              "no": 3,
+              "options": [
+                "choose",
+                "balloon",
+                "tooth",
+                "bookcase"
+              ],
+              "underlines": [
+                "oo",
+                "oo",
+                "oo",
+                "oo"
+              ],
+              "answer": "bookcase",
+              "analysis": "bookcase 中 oo 读 /ʊ/；其余三项中 oo 读 /uː/。",
+              "knowledgePoint": "字母组合 oo 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-108-04",
+              "no": 4,
+              "options": [
+                "own",
+                "grow",
+                "blow",
+                "shower"
+              ],
+              "underlines": [
+                "ow",
+                "ow",
+                "ow",
+                "ow"
+              ],
+              "answer": "shower",
+              "analysis": "shower 中 ow 读 /aʊ/；其余三项中 ow 读 /əʊ/。",
+              "knowledgePoint": "字母组合 ow 的发音",
+              "difficulty": "D1"
+            }
+          ]
+        },
+        {
+          "sectionKey": "pronunciation-2",
+          "kind": "pronunciation",
+          "title": "一、语音辨析（第 2 大题）",
+          "instruction": "找出画线部分读音与其他三个不同的选项。",
+          "order": 2,
+          "questions": [
+            {
+              "id": "pronunciation-7a-108-05",
+              "no": 5,
+              "options": [
+                "outside",
+                "sound",
+                "country",
+                "around"
+              ],
+              "underlines": [
+                "ou",
+                "ou",
+                "ou",
+                "ou"
+              ],
+              "answer": "country",
+              "analysis": "country 中 ou 读 /ʌ/；其余三项中 ou 读 /aʊ/。",
+              "knowledgePoint": "字母组合 ou 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-108-06",
+              "no": 6,
+              "options": [
+                "housework",
+                "routine",
+                "found",
+                "count"
+              ],
+              "underlines": [
+                "ou",
+                "ou",
+                "ou",
+                "ou"
+              ],
+              "answer": "routine",
+              "analysis": "routine 中 ou 读 /uː/；其余三项中 ou 读 /aʊ/。",
+              "knowledgePoint": "字母组合 ou 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-108-07",
+              "no": 7,
+              "options": [
+                "carrot",
+                "part",
+                "guitar",
+                "smart"
+              ],
+              "underlines": [
+                "ar",
+                "ar",
+                "ar",
+                "ar"
+              ],
+              "answer": "carrot",
+              "analysis": "carrot 中 ar 读 /ə/；其余三项中 ar 读 /ɑː/。",
+              "knowledgePoint": "字母组合 ar 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-108-08",
+              "no": 8,
+              "options": [
+                "large",
+                "yard",
+                "quarter",
+                "mark"
+              ],
+              "underlines": [
+                "ar",
+                "ar",
+                "ar",
+                "ar"
+              ],
+              "answer": "quarter",
+              "analysis": "quarter 中 ar 读 /ɔː/；其余三项中 ar 读 /ɑː/。",
+              "knowledgePoint": "字母组合 ar 的发音",
+              "difficulty": "D1"
+            }
+          ]
+        },
+        {
+          "sectionKey": "wordform-1",
+          "kind": "wordform",
+          "title": "二、词形填空（第 1 大题）",
+          "instruction": "用括号内所给词的适当形式填空。",
+          "order": 3,
+          "questions": [
+            {
+              "id": "wordform-7a-108-09",
+              "no": 9,
+              "stem": "I can play the ________ (drum).",
+              "blanks": [
+                "drums"
+              ],
+              "analysis": "此处表示复数，应填名词的复数形式。",
+              "knowledgePoint": "名词复数",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-108-10",
+              "no": 10,
+              "stem": "I love ________ (hike), and I can read maps.",
+              "blanks": [
+                "hiking"
+              ],
+              "analysis": "此处用现在分词形式。",
+              "knowledgePoint": "动词现在分词",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-108-11",
+              "no": 11,
+              "stem": "These ________ (ability) are very useful.",
+              "blanks": [
+                "abilities"
+              ],
+              "analysis": "此处表示复数，应填名词的复数形式。",
+              "knowledgePoint": "名词复数",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-108-12",
+              "no": 12,
+              "stem": "We talked about two ________ (act) today.",
+              "blanks": [
+                "acts"
+              ],
+              "analysis": "此处表示复数，应填名词的复数形式。",
+              "knowledgePoint": "名词复数",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "wordform-2",
+          "kind": "wordform",
+          "title": "二、词形填空（第 2 大题）",
+          "instruction": "用括号内所给词的适当形式填空。",
+          "order": 4,
+          "questions": [
+            {
+              "id": "wordform-7a-108-13",
+              "no": 13,
+              "stem": "He is a ________ (act).",
+              "blanks": [
+                "actor"
+              ],
+              "analysis": "表示人的职业或身份，用名词形式。",
+              "knowledgePoint": "动词变名词",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-108-14",
+              "no": 14,
+              "stem": "He usually ________ (climb) after school.",
+              "blanks": [
+                "climbs"
+              ],
+              "analysis": "主语为第三人称单数，动词用三单形式。",
+              "knowledgePoint": "动词三单",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-108-15",
+              "no": 15,
+              "stem": "They ________ (climb) last Sunday.",
+              "blanks": [
+                "climbed"
+              ],
+              "analysis": "此处表示过去，动词用过去式。",
+              "knowledgePoint": "动词过去式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-108-16",
+              "no": 16,
+              "stem": "He usually ________ (fall) after school.",
+              "blanks": [
+                "falls"
+              ],
+              "analysis": "主语为第三人称单数，动词用三单形式。",
+              "knowledgePoint": "动词三单",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "rewrite-1",
+          "kind": "rewrite",
+          "title": "三、句型转换（第 1 大题）",
+          "instruction": "根据括号内的要求完成句子。",
+          "order": 5,
+          "questions": [
+            {
+              "id": "rewrite-7a-108-17",
+              "no": 17,
+              "stem": "Our school wants to start a music club.",
+              "requirement": "改为否定句",
+              "answer": "Our school doesn't want to start a music club.",
+              "accepts": [],
+              "analysis": "第三人称单数否定句用 doesn't，动词还原为 want。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-108-18",
+              "no": 18,
+              "stem": "I can play the guitar.",
+              "requirement": "改为否定句",
+              "answer": "I cannot play the guitar.",
+              "accepts": [],
+              "analysis": "在情态动词 can 后加 not。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-108-19",
+              "no": 19,
+              "stem": "You can sing well.",
+              "requirement": "改为否定句",
+              "answer": "You cannot sing well.",
+              "accepts": [],
+              "analysis": "在情态动词 can 后加 not。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-108-20",
+              "no": 20,
+              "stem": "I can play the drums.",
+              "requirement": "改为否定句",
+              "answer": "I cannot play the drums.",
+              "accepts": [],
+              "analysis": "在情态动词 can 后加 not。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "rewrite-2",
+          "kind": "rewrite",
+          "title": "三、句型转换（第 2 大题）",
+          "instruction": "根据括号内的要求完成句子。",
+          "order": 6,
+          "questions": [
+            {
+              "id": "rewrite-7a-108-21",
+              "no": 21,
+              "stem": "I'm good at telling stories.",
+              "requirement": "改为否定句",
+              "answer": "I am not good at telling stories.",
+              "accepts": [],
+              "analysis": "在 be 动词 am 后加 not。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-108-22",
+              "no": 22,
+              "stem": "I often act out stories with my brother at home.",
+              "requirement": "改为否定句",
+              "answer": "I don't often act out stories with my brother at home.",
+              "accepts": [],
+              "analysis": "一般现在时否定句用 don't，动词用原形。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-108-23",
+              "no": 23,
+              "stem": "I'm interested in nature.",
+              "requirement": "改为否定句",
+              "answer": "I am not interested in nature.",
+              "accepts": [],
+              "analysis": "在 be 动词 am 后加 not。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-108-24",
+              "no": 24,
+              "stem": "I want to cook for my family.",
+              "requirement": "改为否定句",
+              "answer": "I don't want to cook for my family.",
+              "accepts": [],
+              "analysis": "一般现在时否定句用 don't，动词用原形。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "translation-1",
+          "kind": "translation",
+          "title": "四、汉译英（第 1 大题）",
+          "instruction": "根据汉语意思补全句子，每空一词。",
+          "order": 7,
+          "questions": [
+            {
+              "id": "translation-7a-108-25",
+              "no": 25,
+              "stemZh": "他会拉小提琴吗？",
+              "stem": "Can he ________ the ________",
+              "blanks": [
+                "play",
+                "violin"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 play、violin。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "translation-7a-108-26",
+              "no": 26,
+              "stemZh": "她会拉小提琴，对吧？",
+              "stem": "She ________ ________ the ________ ________",
+              "blanks": [
+                "can",
+                "play",
+                "violin",
+                "right"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 can、play、violin、right。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D3"
+            },
+            {
+              "id": "translation-7a-108-27",
+              "no": 27,
+              "stemZh": "我们学校想成立一个音乐俱乐部。",
+              "stem": "Our ________ ________ to ________ a ________ club.",
+              "blanks": [
+                "school",
+                "wants",
+                "start",
+                "music"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 school、wants、start、music。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D3"
+            },
+            {
+              "id": "translation-7a-108-28",
+              "no": 28,
+              "stemZh": "你会打乒乓球吗？",
+              "stem": "Can you ________ ________",
+              "blanks": [
+                "play",
+                "pingpong"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 play、pingpong。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "translation-2",
+          "kind": "translation",
+          "title": "四、汉译英（第 2 大题）",
+          "instruction": "根据汉语意思补全句子，每空一词。",
+          "order": 8,
+          "questions": [
+            {
+              "id": "translation-7a-108-29",
+              "no": 29,
+              "stemZh": "艾玛唱歌很好，但她不会演奏任何乐器。",
+              "stem": "Emma can ________ ________ but she ________ play any musical ________",
+              "blanks": [
+                "sing",
+                "well",
+                "can't",
+                "instruments"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 sing、well、can't、instruments。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D3"
+            },
+            {
+              "id": "translation-7a-108-30",
+              "no": 30,
+              "stemZh": "你喜欢阅读吗？",
+              "stem": "Do you ________ ________",
+              "blanks": [
+                "like",
+                "reading"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 like、reading。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "translation-7a-108-31",
+              "no": 31,
+              "stemZh": "你唱歌很好。",
+              "stem": "You ________ ________ ________",
+              "blanks": [
+                "can",
+                "sing",
+                "well"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 can、sing、well。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "translation-7a-108-32",
+              "no": 32,
+              "stemZh": "你想加入什么俱乐部？",
+              "stem": "What ________ do you ________ to ________",
+              "blanks": [
+                "club",
+                "want",
+                "join"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 club、want、join。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "wordbank-1",
+          "kind": "wordbank",
+          "title": "五、选词填空（第 1 大题）",
+          "instruction": "从方框中选择合适的词填空，每词限用一次。",
+          "order": 9,
+          "wordBank": [
+            "only",
+            "can't",
+            "start",
+            "violin",
+            "pingpong",
+            "post",
+            "chess",
+            "grandchild",
+            "grade",
+            "news"
+          ],
+          "questions": [
+            {
+              "id": "wordbank-7a-108-33",
+              "no": 33,
+              "stem": "Can you play ________",
+              "answer": "pingpong",
+              "analysis": "根据句意，应填入 pingpong。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-108-34",
+              "no": 34,
+              "stem": "Can he play the ________",
+              "answer": "violin",
+              "analysis": "根据句意，应填入 violin。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-108-35",
+              "no": 35,
+              "stem": "Can they play ________",
+              "answer": "chess",
+              "analysis": "根据句意，应填入 chess。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-108-36",
+              "no": 36,
+              "stem": "I can run fast, but I ________ swim.",
+              "answer": "can't",
+              "analysis": "根据句意，应填入 can't。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "wordbank-2",
+          "kind": "wordbank",
+          "title": "五、选词填空（第 2 大题）",
+          "instruction": "从方框中选择合适的词填空，每词限用一次。",
+          "order": 10,
+          "wordBank": [
+            "feeling",
+            "different",
+            "restaurant",
+            "mind",
+            "club",
+            "some",
+            "already",
+            "instruments",
+            "son",
+            "school"
+          ],
+          "questions": [
+            {
+              "id": "wordbank-7a-108-37",
+              "no": 37,
+              "stem": "Emma can sing well, but she can't play any musical ________",
+              "answer": "instruments",
+              "analysis": "根据句意，应填入 instruments。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-108-38",
+              "no": 38,
+              "stem": "What ________ do you want to join?",
+              "answer": "club",
+              "analysis": "根据句意，应填入 club。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-108-39",
+              "no": 39,
+              "stem": "Here's ________ good news!",
+              "answer": "some",
+              "analysis": "根据句意，应填入 some。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-108-40",
+              "no": 40,
+              "stem": "Our ________ wants to start a music club.",
+              "answer": "school",
+              "analysis": "根据句意，应填入 school。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "unit": "Unit 6 A Day in the Life",
+      "sections": [
+        {
+          "sectionKey": "pronunciation-1",
+          "kind": "pronunciation",
+          "title": "一、语音辨析（第 1 大题）",
+          "instruction": "找出画线部分读音与其他三个不同的选项。",
+          "order": 1,
+          "questions": [
+            {
+              "id": "pronunciation-7a-109-01",
+              "no": 1,
+              "options": [
+                "reason",
+                "already",
+                "mean",
+                "seat"
+              ],
+              "underlines": [
+                "ea",
+                "ea",
+                "ea",
+                "ea"
+              ],
+              "answer": "already",
+              "analysis": "already 中 ea 读 /e/；其余三项中 ea 读 /iː/。",
+              "knowledgePoint": "字母组合 ea 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-109-02",
+              "no": 2,
+              "options": [
+                "really",
+                "meaningful",
+                "each",
+                "break"
+              ],
+              "underlines": [
+                "ea",
+                "ea",
+                "ea",
+                "ea"
+              ],
+              "answer": "break",
+              "analysis": "break 中 ea 读 /eɪ/；其余三项中 ea 读 /iː/。",
+              "knowledgePoint": "字母组合 ea 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-109-03",
+              "no": 3,
+              "options": [
+                "bookcase",
+                "balloon",
+                "soon",
+                "tooth"
+              ],
+              "underlines": [
+                "oo",
+                "oo",
+                "oo",
+                "oo"
+              ],
+              "answer": "bookcase",
+              "analysis": "bookcase 中 oo 读 /ʊ/；其余三项中 oo 读 /uː/。",
+              "knowledgePoint": "字母组合 oo 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-109-04",
+              "no": 4,
+              "options": [
+                "grow",
+                "own",
+                "shower",
+                "blow"
+              ],
+              "underlines": [
+                "ow",
+                "ow",
+                "ow",
+                "ow"
+              ],
+              "answer": "shower",
+              "analysis": "shower 中 ow 读 /aʊ/；其余三项中 ow 读 /əʊ/。",
+              "knowledgePoint": "字母组合 ow 的发音",
+              "difficulty": "D1"
+            }
+          ]
+        },
+        {
+          "sectionKey": "pronunciation-2",
+          "kind": "pronunciation",
+          "title": "一、语音辨析（第 2 大题）",
+          "instruction": "找出画线部分读音与其他三个不同的选项。",
+          "order": 2,
+          "questions": [
+            {
+              "id": "pronunciation-7a-109-05",
+              "no": 5,
+              "options": [
+                "found",
+                "around",
+                "housework",
+                "routine"
+              ],
+              "underlines": [
+                "ou",
+                "ou",
+                "ou",
+                "ou"
+              ],
+              "answer": "routine",
+              "analysis": "routine 中 ou 读 /uː/；其余三项中 ou 读 /aʊ/。",
+              "knowledgePoint": "字母组合 ou 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-109-06",
+              "no": 6,
+              "options": [
+                "country",
+                "sound",
+                "count",
+                "outside"
+              ],
+              "underlines": [
+                "ou",
+                "ou",
+                "ou",
+                "ou"
+              ],
+              "answer": "country",
+              "analysis": "country 中 ou 读 /ʌ/；其余三项中 ou 读 /aʊ/。",
+              "knowledgePoint": "字母组合 ou 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-109-07",
+              "no": 7,
+              "options": [
+                "yard",
+                "dark",
+                "grandparent",
+                "smart"
+              ],
+              "underlines": [
+                "ar",
+                "ar",
+                "ar",
+                "ar"
+              ],
+              "answer": "grandparent",
+              "analysis": "grandparent 中 ar 读 /ə/；其余三项中 ar 读 /ɑː/。",
+              "knowledgePoint": "字母组合 ar 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-109-08",
+              "no": 8,
+              "options": [
+                "guitar",
+                "large",
+                "whiteboard",
+                "part"
+              ],
+              "underlines": [
+                "ar",
+                "ar",
+                "ar",
+                "ar"
+              ],
+              "answer": "whiteboard",
+              "analysis": "whiteboard 中 ar 读 /ɔː/；其余三项中 ar 读 /ɑː/。",
+              "knowledgePoint": "字母组合 ar 的发音",
+              "difficulty": "D1"
+            }
+          ]
+        },
+        {
+          "sectionKey": "wordform-1",
+          "kind": "wordform",
+          "title": "二、词形填空（第 1 大题）",
+          "instruction": "用括号内所给词的适当形式填空。",
+          "order": 3,
+          "questions": [
+            {
+              "id": "wordform-7a-109-09",
+              "no": 9,
+              "stem": "He ________ (brush) his teeth and takes a shower.",
+              "blanks": [
+                "brushes"
+              ],
+              "analysis": "此处表示复数，应填名词的复数形式。",
+              "knowledgePoint": "名词复数",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-109-10",
+              "no": 10,
+              "stem": "These ________ (duty) are very useful.",
+              "blanks": [
+                "duties"
+              ],
+              "analysis": "此处表示复数，应填名词的复数形式。",
+              "knowledgePoint": "名词复数",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-109-11",
+              "no": 11,
+              "stem": "We talked about two ________ (quarter) today.",
+              "blanks": [
+                "quarters"
+              ],
+              "analysis": "此处表示复数，应填名词的复数形式。",
+              "knowledgePoint": "名词复数",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-109-12",
+              "no": 12,
+              "stem": "He usually ________ (rise) after school.",
+              "blanks": [
+                "rises"
+              ],
+              "analysis": "主语为第三人称单数，动词用三单形式。",
+              "knowledgePoint": "动词三单",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "wordform-2",
+          "kind": "wordform",
+          "title": "二、词形填空（第 2 大题）",
+          "instruction": "用括号内所给词的适当形式填空。",
+          "order": 4,
+          "questions": [
+            {
+              "id": "wordform-7a-109-13",
+              "no": 13,
+              "stem": "They ________ (rise) last Sunday.",
+              "blanks": [
+                "rose"
+              ],
+              "analysis": "此处表示过去，动词用过去式。",
+              "knowledgePoint": "动词过去式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-109-14",
+              "no": 14,
+              "stem": "He usually ________ (stay) after school.",
+              "blanks": [
+                "stays"
+              ],
+              "analysis": "主语为第三人称单数，动词用三单形式。",
+              "knowledgePoint": "动词三单",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-109-15",
+              "no": 15,
+              "stem": "They ________ (stay) last Sunday.",
+              "blanks": [
+                "stayed"
+              ],
+              "analysis": "此处表示过去，动词用过去式。",
+              "knowledgePoint": "动词过去式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-109-16",
+              "no": 16,
+              "stem": "This one is ________ (dark) than that one.",
+              "blanks": [
+                "darker"
+              ],
+              "analysis": "有 than 提示比较，用形容词比较级。",
+              "knowledgePoint": "形容词比较级",
+              "difficulty": "D3"
+            }
+          ]
+        },
+        {
+          "sectionKey": "rewrite-1",
+          "kind": "rewrite",
+          "title": "三、句型转换（第 1 大题）",
+          "instruction": "根据括号内的要求完成句子。",
+          "order": 5,
+          "questions": [
+            {
+              "id": "rewrite-7a-109-17",
+              "no": 17,
+              "stem": "I usually get up at 6:30 a.m.",
+              "requirement": "改为否定句",
+              "answer": "I don't usually get up at 6:30 a.m.",
+              "accepts": [],
+              "analysis": "一般现在时否定句用 don't，动词用原形。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-109-18",
+              "no": 18,
+              "stem": "He usually goes to bed at 9:30 p.m.",
+              "requirement": "改为否定句",
+              "answer": "He doesn't usually go to bed at 9:30 p.m.",
+              "accepts": [],
+              "analysis": "第三人称单数否定句用 doesn't，动词还原为 go。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-109-19",
+              "no": 19,
+              "stem": "They go on Monday afternoons.",
+              "requirement": "改为否定句",
+              "answer": "They don't go on Monday afternoons.",
+              "accepts": [],
+              "analysis": "一般现在时否定句用 don't，动词用原形。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-109-20",
+              "no": 20,
+              "stem": "He brushes his teeth and takes a shower.",
+              "requirement": "改为否定句",
+              "answer": "He doesn't brush his teeth and takes a shower.",
+              "accepts": [],
+              "analysis": "第三人称单数否定句用 doesn't，动词还原为 brush。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "rewrite-2",
+          "kind": "rewrite",
+          "title": "三、句型转换（第 2 大题）",
+          "instruction": "根据括号内的要求完成句子。",
+          "order": 6,
+          "questions": [
+            {
+              "id": "rewrite-7a-109-21",
+              "no": 21,
+              "stem": "My name is Timo Halla.",
+              "requirement": "改为否定句",
+              "answer": "My name is not Timo Halla.",
+              "accepts": [],
+              "analysis": "在 be 动词 is 后加 not。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-109-22",
+              "no": 22,
+              "stem": "I usually get up at 7:40.",
+              "requirement": "改为否定句",
+              "answer": "I don't usually get up at 7:40.",
+              "accepts": [],
+              "analysis": "一般现在时否定句用 don't，动词用原形。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-109-23",
+              "no": 23,
+              "stem": "I often listen to the news or music.",
+              "requirement": "改为否定句",
+              "answer": "I don't often listen to the news or music.",
+              "accepts": [],
+              "analysis": "一般现在时否定句用 don't，动词用原形。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-109-24",
+              "no": 24,
+              "stem": "It's only a 10-minute walk.",
+              "requirement": "改为否定句",
+              "answer": "It is not only a 10-minute walk.",
+              "accepts": [],
+              "analysis": "在 be 动词 is 后加 not。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "translation-1",
+          "kind": "translation",
+          "title": "四、汉译英（第 1 大题）",
+          "instruction": "根据汉语意思补全句子，每空一词。",
+          "order": 7,
+          "questions": [
+            {
+              "id": "translation-7a-109-25",
+              "no": 25,
+              "stemZh": "我经常六点吃晚饭。",
+              "stem": "I ________ ________ ________ at 6:00.",
+              "blanks": [
+                "often",
+                "have",
+                "dinner"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 often、have、dinner。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "translation-7a-109-26",
+              "no": 26,
+              "stemZh": "他通常晚上九点半睡觉。",
+              "stem": "He ________ ________ to ________ at 9:30 ________",
+              "blanks": [
+                "usually",
+                "goes",
+                "bed",
+                "pm"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 usually、goes、bed、pm。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D3"
+            },
+            {
+              "id": "translation-7a-109-27",
+              "no": 27,
+              "stemZh": "他们周一下午去。",
+              "stem": "They ________ on Monday ________",
+              "blanks": [
+                "go",
+                "afternoons"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 go、afternoons。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "translation-7a-109-28",
+              "no": 28,
+              "stemZh": "我通常四点左右到家。",
+              "stem": "I ________ ________ ________ ________ 4:00.",
+              "blanks": [
+                "usually",
+                "get",
+                "home",
+                "around"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 usually、get、home、around。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D3"
+            }
+          ]
+        },
+        {
+          "sectionKey": "translation-2",
+          "kind": "translation",
+          "title": "四、汉译英（第 2 大题）",
+          "instruction": "根据汉语意思补全句子，每空一词。",
+          "order": 8,
+          "questions": [
+            {
+              "id": "translation-7a-109-29",
+              "no": 29,
+              "stemZh": "Peter在早餐前做什么？",
+              "stem": "does Peter do ________ ________",
+              "blanks": [
+                "before",
+                "breakfast"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 before、breakfast。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "translation-7a-109-30",
+              "no": 30,
+              "stemZh": "汤姆通常几点上床睡觉？",
+              "stem": "does Tom ________ ________ to ________",
+              "blanks": [
+                "usually",
+                "go",
+                "bed"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 usually、go、bed。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "translation-7a-109-31",
+              "no": 31,
+              "stemZh": "他们去音乐俱乐部吗？",
+              "stem": "do they ________ to the ________ ________",
+              "blanks": [
+                "go",
+                "music",
+                "club"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 go、music、club。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "translation-7a-109-32",
+              "no": 32,
+              "stemZh": "九点半，我该睡觉了。",
+              "stem": "At 9:30, ________ ________ for ________ to go to ________",
+              "blanks": [
+                "it's",
+                "time",
+                "me",
+                "bed"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 it's、time、me、bed。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D3"
+            }
+          ]
+        },
+        {
+          "sectionKey": "wordbank-1",
+          "kind": "wordbank",
+          "title": "五、选词填空（第 1 大题）",
+          "instruction": "从方框中选择合适的词填空，每词限用一次。",
+          "order": 9,
+          "wordBank": [
+            "usually",
+            "music",
+            "notice",
+            "mark",
+            "knee",
+            "oh",
+            "hall",
+            "afternoons",
+            "useful",
+            "dinner"
+          ],
+          "questions": [
+            {
+              "id": "wordbank-7a-109-33",
+              "no": 33,
+              "stem": "What time do you ________ get up?",
+              "answer": "usually",
+              "analysis": "根据句意，应填入 usually。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-109-34",
+              "no": 34,
+              "stem": "When do they go to the ________ club?",
+              "answer": "music",
+              "analysis": "根据句意，应填入 music。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-109-35",
+              "no": 35,
+              "stem": "They go on Monday ________",
+              "answer": "afternoons",
+              "analysis": "根据句意，应填入 afternoons。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-109-36",
+              "no": 36,
+              "stem": "What do you do after ________",
+              "answer": "dinner",
+              "analysis": "根据句意，应填入 dinner。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "wordbank-2",
+          "kind": "wordbank",
+          "title": "五、选词填空（第 2 大题）",
+          "instruction": "从方框中选择合适的词填空，每词限用一次。",
+          "order": 10,
+          "wordBank": [
+            "meaningful",
+            "homework",
+            "climb",
+            "amazing",
+            "future",
+            "name",
+            "funny",
+            "brushes",
+            "breakfast",
+            "smart"
+          ],
+          "questions": [
+            {
+              "id": "wordbank-7a-109-37",
+              "no": 37,
+              "stem": "Sometimes I read books or do my ________",
+              "answer": "homework",
+              "analysis": "根据句意，应填入 homework。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-109-38",
+              "no": 38,
+              "stem": "What does Peter do before ________",
+              "answer": "breakfast",
+              "analysis": "根据句意，应填入 breakfast。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-109-39",
+              "no": 39,
+              "stem": "He ________ his teeth and takes a shower.",
+              "answer": "brushes",
+              "analysis": "根据句意，应填入 brushes。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-109-40",
+              "no": 40,
+              "stem": "My ________ is Timo Halla.",
+              "answer": "name",
+              "analysis": "根据句意，应填入 name。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "unit": "Unit 7 Happy Birthday!",
+      "sections": [
+        {
+          "sectionKey": "pronunciation-1",
+          "kind": "pronunciation",
+          "title": "一、语音辨析（第 1 大题）",
+          "instruction": "找出画线部分读音与其他三个不同的选项。",
+          "order": 1,
+          "questions": [
+            {
+              "id": "pronunciation-7a-110-01",
+              "no": 1,
+              "options": [
+                "each",
+                "already",
+                "meaningful",
+                "reason"
+              ],
+              "underlines": [
+                "ea",
+                "ea",
+                "ea",
+                "ea"
+              ],
+              "answer": "already",
+              "analysis": "already 中 ea 读 /e/；其余三项中 ea 读 /iː/。",
+              "knowledgePoint": "字母组合 ea 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-110-02",
+              "no": 2,
+              "options": [
+                "mean",
+                "really",
+                "break",
+                "seat"
+              ],
+              "underlines": [
+                "ea",
+                "ea",
+                "ea",
+                "ea"
+              ],
+              "answer": "break",
+              "analysis": "break 中 ea 读 /eɪ/；其余三项中 ea 读 /iː/。",
+              "knowledgePoint": "字母组合 ea 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-110-03",
+              "no": 3,
+              "options": [
+                "tooth",
+                "choose",
+                "soon",
+                "bookcase"
+              ],
+              "underlines": [
+                "oo",
+                "oo",
+                "oo",
+                "oo"
+              ],
+              "answer": "bookcase",
+              "analysis": "bookcase 中 oo 读 /ʊ/；其余三项中 oo 读 /uː/。",
+              "knowledgePoint": "字母组合 oo 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-110-04",
+              "no": 4,
+              "options": [
+                "own",
+                "shower",
+                "grow",
+                "blow"
+              ],
+              "underlines": [
+                "ow",
+                "ow",
+                "ow",
+                "ow"
+              ],
+              "answer": "shower",
+              "analysis": "shower 中 ow 读 /aʊ/；其余三项中 ow 读 /əʊ/。",
+              "knowledgePoint": "字母组合 ow 的发音",
+              "difficulty": "D1"
+            }
+          ]
+        },
+        {
+          "sectionKey": "pronunciation-2",
+          "kind": "pronunciation",
+          "title": "一、语音辨析（第 2 大题）",
+          "instruction": "找出画线部分读音与其他三个不同的选项。",
+          "order": 2,
+          "questions": [
+            {
+              "id": "pronunciation-7a-110-05",
+              "no": 5,
+              "options": [
+                "country",
+                "found",
+                "housework",
+                "outside"
+              ],
+              "underlines": [
+                "ou",
+                "ou",
+                "ou",
+                "ou"
+              ],
+              "answer": "country",
+              "analysis": "country 中 ou 读 /ʌ/；其余三项中 ou 读 /aʊ/。",
+              "knowledgePoint": "字母组合 ou 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-110-06",
+              "no": 6,
+              "options": [
+                "routine",
+                "count",
+                "around",
+                "sound"
+              ],
+              "underlines": [
+                "ou",
+                "ou",
+                "ou",
+                "ou"
+              ],
+              "answer": "routine",
+              "analysis": "routine 中 ou 读 /uː/；其余三项中 ou 读 /aʊ/。",
+              "knowledgePoint": "字母组合 ou 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-110-07",
+              "no": 7,
+              "options": [
+                "large",
+                "similar",
+                "part",
+                "dark"
+              ],
+              "underlines": [
+                "ar",
+                "ar",
+                "ar",
+                "ar"
+              ],
+              "answer": "similar",
+              "analysis": "similar 中 ar 读 /ə/；其余三项中 ar 读 /ɑː/。",
+              "knowledgePoint": "字母组合 ar 的发音",
+              "difficulty": "D1"
+            },
+            {
+              "id": "pronunciation-7a-110-08",
+              "no": 8,
+              "options": [
+                "guitar",
+                "smart",
+                "mark",
+                "quarter"
+              ],
+              "underlines": [
+                "ar",
+                "ar",
+                "ar",
+                "ar"
+              ],
+              "answer": "quarter",
+              "analysis": "quarter 中 ar 读 /ɔː/；其余三项中 ar 读 /ɑː/。",
+              "knowledgePoint": "字母组合 ar 的发音",
+              "difficulty": "D1"
+            }
+          ]
+        },
+        {
+          "sectionKey": "wordform-1",
+          "kind": "wordform",
+          "title": "二、词形填空（第 1 大题）",
+          "instruction": "用括号内所给词的适当形式填空。",
+          "order": 3,
+          "questions": [
+            {
+              "id": "wordform-7a-110-09",
+              "no": 9,
+              "stem": "There are some ________ (balloon) in the box.",
+              "blanks": [
+                "balloons"
+              ],
+              "analysis": "此处表示复数，应填名词的复数形式。",
+              "knowledgePoint": "名词复数",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-110-10",
+              "no": 10,
+              "stem": "I can see many ________ (example) in the picture.",
+              "blanks": [
+                "examples"
+              ],
+              "analysis": "此处表示复数，应填名词的复数形式。",
+              "knowledgePoint": "名词复数",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-110-11",
+              "no": 11,
+              "stem": "These ________ (kilo) are very useful.",
+              "blanks": [
+                "kiloes"
+              ],
+              "analysis": "此处表示复数，应填名词的复数形式。",
+              "knowledgePoint": "名词复数",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-110-12",
+              "no": 12,
+              "stem": "He usually ________ (grow) after school.",
+              "blanks": [
+                "grows"
+              ],
+              "analysis": "主语为第三人称单数，动词用三单形式。",
+              "knowledgePoint": "动词三单",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "wordform-2",
+          "kind": "wordform",
+          "title": "二、词形填空（第 2 大题）",
+          "instruction": "用括号内所给词的适当形式填空。",
+          "order": 4,
+          "questions": [
+            {
+              "id": "wordform-7a-110-13",
+              "no": 13,
+              "stem": "They ________ (grow) last Sunday.",
+              "blanks": [
+                "grew"
+              ],
+              "analysis": "此处表示过去，动词用过去式。",
+              "knowledgePoint": "动词过去式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-110-14",
+              "no": 14,
+              "stem": "He usually ________ (start) after school.",
+              "blanks": [
+                "starts"
+              ],
+              "analysis": "主语为第三人称单数，动词用三单形式。",
+              "knowledgePoint": "动词三单",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-110-15",
+              "no": 15,
+              "stem": "They ________ (start) last Sunday.",
+              "blanks": [
+                "started"
+              ],
+              "analysis": "此处表示过去，动词用过去式。",
+              "knowledgePoint": "动词过去式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordform-7a-110-16",
+              "no": 16,
+              "stem": "This game is very ________ (fun).",
+              "blanks": [
+                "funny"
+              ],
+              "analysis": "作定语或表语，用形容词/副词形式。",
+              "knowledgePoint": "词形变化",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "rewrite-1",
+          "kind": "rewrite",
+          "title": "三、句型转换（第 1 大题）",
+          "instruction": "根据括号内的要求完成句子。",
+          "order": 5,
+          "questions": [
+            {
+              "id": "rewrite-7a-110-17",
+              "no": 17,
+              "stem": "It's on 2nd August.",
+              "requirement": "改为否定句",
+              "answer": "It is not on 2nd August.",
+              "accepts": [],
+              "analysis": "在 be 动词 is 后加 not。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-110-18",
+              "no": 18,
+              "stem": "I'm 12.",
+              "requirement": "改为否定句",
+              "answer": "I am not 12.",
+              "accepts": [],
+              "analysis": "在 be 动词 am 后加 not。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-110-19",
+              "no": 19,
+              "stem": "I want to sing a song for her.",
+              "requirement": "改为否定句",
+              "answer": "I don't want to sing a song for her.",
+              "accepts": [],
+              "analysis": "一般现在时否定句用 don't，动词用原形。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-110-20",
+              "no": 20,
+              "stem": "I want five kilos.",
+              "requirement": "改为否定句",
+              "answer": "I don't want five kilos.",
+              "accepts": [],
+              "analysis": "一般现在时否定句用 don't，动词用原形。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "rewrite-2",
+          "kind": "rewrite",
+          "title": "三、句型转换（第 2 大题）",
+          "instruction": "根据括号内的要求完成句子。",
+          "order": 6,
+          "questions": [
+            {
+              "id": "rewrite-7a-110-21",
+              "no": 21,
+              "stem": "We have a sale today.",
+              "requirement": "改为否定句",
+              "answer": "We don't have a sale today.",
+              "accepts": [],
+              "analysis": "实义动词 have 的否定句借助 don't/doesn't/didn't。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-110-22",
+              "no": 22,
+              "stem": "My birthday is on 13th June.",
+              "requirement": "改为否定句",
+              "answer": "My birthday is not on 13th June.",
+              "accepts": [],
+              "analysis": "在 be 动词 is 后加 not。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-110-23",
+              "no": 23,
+              "stem": "I always eat birthday noodles with eggs.",
+              "requirement": "改为否定句",
+              "answer": "I don't always eat birthday noodles with eggs.",
+              "accepts": [],
+              "analysis": "一般现在时否定句用 don't，动词用原形。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            },
+            {
+              "id": "rewrite-7a-110-24",
+              "no": 24,
+              "stem": "I like taking photos because they help me remember fun times.",
+              "requirement": "改为否定句",
+              "answer": "I don't like taking photos because they help me remember fun times.",
+              "accepts": [],
+              "analysis": "一般现在时否定句用 don't，动词用原形。",
+              "knowledgePoint": "句型转换",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "translation-1",
+          "kind": "translation",
+          "title": "四、汉译英（第 1 大题）",
+          "instruction": "根据汉语意思补全句子，每空一词。",
+          "order": 7,
+          "questions": [
+            {
+              "id": "translation-7a-110-25",
+              "no": 25,
+              "stemZh": "我总是吃加鸡蛋的生日面。",
+              "stem": "I ________ eat ________ ________ with ________",
+              "blanks": [
+                "always",
+                "birthday",
+                "noodles",
+                "eggs"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 always、birthday、noodles、eggs。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D3"
+            },
+            {
+              "id": "translation-7a-110-26",
+              "no": 26,
+              "stemZh": "我想为她唱一首歌。",
+              "stem": "I ________ to ________ a ________ for ________",
+              "blanks": [
+                "want",
+                "sing",
+                "song",
+                "her"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 want、sing、song、her。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D3"
+            },
+            {
+              "id": "translation-7a-110-27",
+              "no": 27,
+              "stemZh": "我的生日是六月十三日。",
+              "stem": "My ________ is on ________ June.",
+              "blanks": [
+                "birthday",
+                "th"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 birthday、th。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "translation-7a-110-28",
+              "no": 28,
+              "stemZh": "六元一公斤。",
+              "stem": "Six ________ a ________",
+              "blanks": [
+                "yuan",
+                "kilo"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 yuan、kilo。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "translation-2",
+          "kind": "translation",
+          "title": "四、汉译英（第 2 大题）",
+          "instruction": "根据汉语意思补全句子，每空一词。",
+          "order": 8,
+          "questions": [
+            {
+              "id": "translation-7a-110-29",
+              "no": 29,
+              "stemZh": "今天是谁的生日？",
+              "stem": "Whose ________ is it ________",
+              "blanks": [
+                "birthday",
+                "today"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 birthday、today。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "translation-7a-110-30",
+              "no": 30,
+              "stemZh": "你的生日是什么时候？",
+              "stem": "When is ________ ________",
+              "blanks": [
+                "your",
+                "birthday"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 your、birthday。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            },
+            {
+              "id": "translation-7a-110-31",
+              "no": 31,
+              "stemZh": "我喜欢拍照，因为照片能帮我记住快乐时光。",
+              "stem": "I like ________ ________ ________ they help me ________ fun times.",
+              "blanks": [
+                "taking",
+                "photos",
+                "because",
+                "remember"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 taking、photos、because、remember。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D3"
+            },
+            {
+              "id": "translation-7a-110-32",
+              "no": 32,
+              "stemZh": "我要五公斤。",
+              "stem": "I ________ ________ ________",
+              "blanks": [
+                "want",
+                "five",
+                "kilos"
+              ],
+              "analysis": "根据汉语意思和句子结构，依次填入 want、five、kilos。",
+              "knowledgePoint": "单元重点句式",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "wordbank-1",
+          "kind": "wordbank",
+          "title": "五、选词填空（第 1 大题）",
+          "instruction": "从方框中选择合适的词填空，每词限用一次。",
+          "order": 9,
+          "wordBank": [
+            "old",
+            "enjoy",
+            "tofu",
+            "want",
+            "other",
+            "member",
+            "oranges",
+            "birthday",
+            "climb",
+            "everyone"
+          ],
+          "questions": [
+            {
+              "id": "wordbank-7a-110-33",
+              "no": 33,
+              "stem": "When is your ________",
+              "answer": "birthday",
+              "analysis": "根据句意，应填入 birthday。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-110-34",
+              "no": 34,
+              "stem": "How ________ are you?",
+              "answer": "old",
+              "analysis": "根据句意，应填入 old。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-110-35",
+              "no": 35,
+              "stem": "I ________ to sing a song for her.",
+              "answer": "want",
+              "analysis": "根据句意，应填入 want。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-110-36",
+              "no": 36,
+              "stem": "How much are those ________",
+              "answer": "oranges",
+              "analysis": "根据句意，应填入 oranges。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            }
+          ]
+        },
+        {
+          "sectionKey": "wordbank-2",
+          "kind": "wordbank",
+          "title": "五、选词填空（第 2 大题）",
+          "instruction": "从方框中选择合适的词填空，每词限用一次。",
+          "order": 10,
+          "wordBank": [
+            "surprise",
+            "exciting",
+            "hockey",
+            "international",
+            "yuan",
+            "housework",
+            "stay",
+            "kilos",
+            "drawer",
+            "today"
+          ],
+          "questions": [
+            {
+              "id": "wordbank-7a-110-37",
+              "no": 37,
+              "stem": "Six ________ a kilo.",
+              "answer": "yuan",
+              "analysis": "根据句意，应填入 yuan。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-110-38",
+              "no": 38,
+              "stem": "How many ________ do you want?",
+              "answer": "kilos",
+              "analysis": "根据句意，应填入 kilos。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-110-39",
+              "no": 39,
+              "stem": "How about a ________ party for them?",
+              "answer": "surprise",
+              "analysis": "根据句意，应填入 surprise。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            },
+            {
+              "id": "wordbank-7a-110-40",
+              "no": 40,
+              "stem": "We have a sale ________",
+              "answer": "today",
+              "analysis": "根据句意，应填入 today。",
+              "knowledgePoint": "单元词汇",
+              "difficulty": "D2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

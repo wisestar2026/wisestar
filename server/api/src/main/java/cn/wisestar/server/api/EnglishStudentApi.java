@@ -22,6 +22,7 @@ import cn.wisestar.server.domain.dto.english.EnglishSentenceExercise;
 import cn.wisestar.server.domain.dto.english.EnglishSentenceView;
 import cn.wisestar.server.domain.dto.english.EnglishUnitPaperRequest;
 import cn.wisestar.server.domain.dto.english.EnglishUnitPaperSubmitRequest;
+import cn.wisestar.server.domain.dto.english.EnglishUnitPaperView;
 import cn.wisestar.server.domain.dto.english.EnglishUnitProgressView;
 import cn.wisestar.server.domain.dto.english.EnglishWrongQuestionView;
 import cn.wisestar.server.domain.dto.english.EnglishWordReviewSummaryView;
@@ -391,6 +392,15 @@ public class EnglishStudentApi {
 	@PreAuthorize("isAuthenticated()")
 	public List<StudentQuestionView> unitPaper(@RequestBody EnglishUnitPaperRequest request) {
 		return unitPaperService.generate(request);
+	}
+
+	/**
+	 * 初中英语单元测评整卷（五类题型各 2 道大题，按大题区块返回）。
+	 */
+	@PostMapping("/unit-paper/paper")
+	@PreAuthorize("isAuthenticated()")
+	public EnglishUnitPaperView unitPaperView(@RequestBody EnglishUnitPaperRequest request) {
+		return unitPaperService.generatePaper(request);
 	}
 
 	/**
