@@ -17,6 +17,7 @@ import cn.wisestar.server.domain.model.DetectRecord;
 import cn.wisestar.server.domain.model.EnglishContentTag;
 import cn.wisestar.server.domain.model.EnglishScenarioPack;
 import cn.wisestar.server.domain.model.EnglishSentencePack;
+import cn.wisestar.server.domain.model.EnglishWord;
 import cn.wisestar.server.domain.model.KnowledgePoint;
 import cn.wisestar.server.domain.model.Subject;
 import cn.wisestar.server.domain.model.UserWeakKnowledge;
@@ -25,6 +26,7 @@ import cn.wisestar.server.mapper.DetectRecordMapper;
 import cn.wisestar.server.mapper.EnglishContentTagMapper;
 import cn.wisestar.server.mapper.EnglishScenarioPackMapper;
 import cn.wisestar.server.mapper.EnglishSentencePackMapper;
+import cn.wisestar.server.mapper.EnglishWordMapper;
 import cn.wisestar.server.mapper.KnowledgePointMapper;
 import cn.wisestar.server.mapper.SubjectMapper;
 import cn.wisestar.server.mapper.UserWeakKnowledgeMapper;
@@ -47,11 +49,13 @@ import java.util.Comparator;
 import java.util.Date;
 import java.util.Deque;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Random;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
@@ -96,6 +100,46 @@ public class EnglishUnitPaperServiceImpl implements EnglishUnitPaperService {
 
 	private static final List<String> MODULES = List.of("单词", "句式", "语法");
 
+	/** 小学（外研版三至六年级）章节练习追加语音辨析。 */
+	private static final List<String> PRIMARY_GRADES = List.of("三年级", "四年级", "五年级", "六年级");
+
+	/**
+	 * 小学语音辨析的字母组合与读音池：按音标从本册单词里挑「同组异音」的最小对立。
+	 * 读音按长度排序后做包含匹配，避免 /e/ 抢先命中 /eɪ/。
+	 */
+	private static final List<PronPattern> PRON_PATTERNS = List.of(
+			new PronPattern("ee", List.of("iː", "ɪə")),
+			new PronPattern("ea", List.of("iː", "eɪ", "e", "ɪə")),
+			new PronPattern("oo", List.of("uː", "ʊ", "ʌ")),
+			new PronPattern("ow", List.of("aʊ", "əʊ", "ɒ")),
+			new PronPattern("ou", List.of("aʊ", "uː", "əʊ", "ɔː", "ʌ", "ʊ", "ɒ")),
+			new PronPattern("ai", List.of("eɪ", "aɪ")),
+			new PronPattern("ay", List.of("eɪ", "aɪ")),
+			new PronPattern("oa", List.of("əʊ", "ɔː")),
+			new PronPattern("ar", List.of("ɑː", "ɔː")),
+			new PronPattern("er", List.of("ɜː", "ə", "ɪə")),
+			new PronPattern("ir", List.of("ɜː", "aɪ")),
+			new PronPattern("ur", List.of("ɜː", "ʌ", "ə")),
+			new PronPattern("or", List.of("ɔː", "ɜː", "ə")),
+			new PronPattern("au", List.of("ɔː", "aʊ", "ɒ")),
+			new PronPattern("ew", List.of("juː", "uː")),
+			new PronPattern("ie", List.of("iː", "aɪ")),
+			new PronPattern("oe", List.of("əʊ", "uː")),
+			new PronPattern("al", List.of("ɔː", "æ")),
+			new PronPattern("th", List.of("θ", "ð")),
+			new PronPattern("ch", List.of("tʃ", "k")),
+			new PronPattern("wh", List.of("w", "h")));
+
+	/** 音标切分用的音素表：按长度降序匹配，避免 /eɪ/ 被拆成 /e/ + /ɪ/。 */
+	private static final List<String> PHONEME_TOKENS = List.of(
+			"tʃ", "dʒ", "juː", "iː", "uː", "ɑː", "ɔː", "ɜː", "eɪ", "aɪ", "ɔɪ", "aʊ", "əʊ", "ɪə", "eə", "ʊə",
+			"ɪ", "e", "æ", "ɒ", "ʊ", "ʌ", "ə", "i", "u", "ɑ", "ɔ", "ɜ", "ɛ",
+			"p", "b", "t", "d", "k", "ɡ", "f", "v", "θ", "ð", "s", "z", "ʃ", "ʒ", "h",
+			"m", "n", "ŋ", "l", "r", "j", "w").stream()
+			.sorted(Comparator.comparingInt(String::length).reversed())
+			.collect(Collectors.toList());
+
+
 	private static final Pattern BLANK = Pattern.compile("_{3,}");
 
 	private final EnglishContentTagMapper tagMapper;
@@ -124,6 +168,8 @@ public class EnglishUnitPaperServiceImpl implements EnglishUnitPaperService {
 
 	private final EnglishVocabScope vocabScope;
 
+	private final EnglishWordMapper wordMapper;
+
 	/** 中考真题题库（classpath: english/exam-questions.json）首次加载后缓存。 */
 	private volatile JsonNode examBank;
 
@@ -136,39 +182,65 @@ public class EnglishUnitPaperServiceImpl implements EnglishUnitPaperService {
 			return Collections.emptyList();
 		}
 		List<Q> all = loadQuestions(request.getVersion(), request.getGrade(), request.getTerm(), request.getUnit());
-		// 真题单独追加，不参与普通题量的模块配额，也不因 base 选题被挤掉。
+		// 九年级章节练习只保留语法题：单词/句式通关不再进入章节练习，语法真题统一并入语法模块。
+		boolean grade9Chapter = "九年级".equals(request.getGrade())
+				&& (!StringUtils.hasText(request.getModule()) || "语法".equals(request.getModule()));
+		// 真题单独追加，不参与普通题量的模块配额，也不因 base 选题被挤掉；九年级章节练习例外，真题随语法题一起选。
 		List<Q> exams = new ArrayList<>();
-		all.removeIf(q -> {
-			if (q.tag != null && q.tag.getContentKey() != null && q.tag.getContentKey().startsWith("exam:")) {
-				exams.add(q);
-				return true;
-			}
-			return false;
-		});
+		if (grade9Chapter) {
+			all.removeIf(q -> !"语法".equals(q.module));
+		} else {
+			all.removeIf(q -> {
+				if (q.tag != null && q.tag.getContentKey() != null && q.tag.getContentKey().startsWith("exam:")) {
+					exams.add(q);
+					return true;
+				}
+				return false;
+			});
+		}
+		// 小学语音辨析单独追加：不占普通题量配额，也不参与单词/句式/语法模块配额。
+		boolean primary = isPrimary(request.getVersion(), request.getGrade());
+		boolean keepPron = primary
+				&& (!StringUtils.hasText(request.getModule()) || "单词".equals(request.getModule()));
+		List<Q> pronunciations = new ArrayList<>();
+		if (keepPron) {
+			all.removeIf(q -> {
+				if (q.tag != null && q.tag.getContentKey() != null
+						&& q.tag.getContentKey().startsWith("pron:")) {
+					pronunciations.add(q);
+					return true;
+				}
+				return false;
+			});
+		}
 		if (StringUtils.hasText(request.getModule())) {
 			all.removeIf(q -> !request.getModule().equals(q.module));
 			exams.removeIf(q -> !request.getModule().equals(q.module));
 		}
-		if (all.isEmpty() && exams.isEmpty()) {
+		if (all.isEmpty() && exams.isEmpty() && pronunciations.isEmpty()) {
 			return Collections.emptyList();
 		}
 		int limit = request.getQuestionCount() == null ? DEFAULT_COUNT
 				: Math.max(1, Math.min(request.getQuestionCount(), MAX_COUNT));
+		// 九年级章节练习累计约 30 题（语法普通题 + 语法真题），不再叠加 30 条真题。
+		if (grade9Chapter) {
+			limit = Math.min(30, limit);
+		}
 		Map<String, Integer> groupPriority = groupPriority(request, all);
 		Map<String, Deque<Group>> queues = groupQueues(all, groupPriority);
 		List<Q> paper = new ArrayList<>(limit);
 		// 单元测试按「单词 → 句式 → 语法」固定路径组卷；模块内部仍按薄弱点与 D1~D3 阶梯取题。
 		List<String> order = new ArrayList<>(MODULES);
 		order.retainAll(queues.keySet());
-		int base = order.isEmpty() ? 0 : limit / order.size();
-		int remainder = order.isEmpty() ? 0 : limit % order.size();
+		// 小学以单词、课本原句为主，语法只保留少量；初中三模块均分。
+		List<Integer> moduleSlots = allocateModuleSlots(order, limit, primary);
 		int carry = 0;
 		for (int i = 0; i < order.size() && paper.size() < limit; i++) {
 			Deque<Group> queue = queues.get(order.get(i));
 			if (queue == null || queue.isEmpty()) {
 				continue;
 			}
-			int slots = base + (i < remainder ? 1 : 0) + carry;
+			int slots = moduleSlots.get(i) + carry;
 			List<Q> picked = takeModule(queue, slots);
 			paper.addAll(picked);
 			carry = Math.max(0, slots - picked.size());
@@ -220,9 +292,18 @@ public class EnglishUnitPaperServiceImpl implements EnglishUnitPaperService {
 			paper = trimmed;
 		}
 		// 中考真题按单元追加，不占普通题量上限；阅读理解/完形填空走独立模块，不在此处追加。
-		for (Q exam : exams) {
-			if (paper.stream().noneMatch(q -> q.tag.getContentKey().equals(exam.tag.getContentKey()))) {
-				paper.add(exam);
+		// 九年级章节练习的语法真题已随普通题一起参与选择，避免总量超限。
+		if (!grade9Chapter) {
+			for (Q exam : exams) {
+				if (paper.stream().noneMatch(q -> q.tag.getContentKey().equals(exam.tag.getContentKey()))) {
+					paper.add(exam);
+				}
+			}
+		}
+		// 小学语音辨析追加在普通题之后，交卷按内容键回读同一批题目。
+		for (Q pron : pronunciations) {
+			if (paper.stream().noneMatch(q -> q.tag.getContentKey().equals(pron.tag.getContentKey()))) {
+				paper.add(pron);
 			}
 		}
 		Map<String, List<String>> kpPoints = loadKpPoints(paper);
@@ -1057,7 +1138,332 @@ public class EnglishUnitPaperServiceImpl implements EnglishUnitPaperService {
 				result.add(exam);
 			}
 		}
+		// 小学（外研版）章节练习追加语音辨析：题型池按本册单词音标即时生成，不落库。
+		if (isPrimary(version, grade)) {
+			result.addAll(buildPrimaryPronunciations(version, grade, term, unit));
+		}
 		return result;
+	}
+
+	/**
+	 * 模块题量配额：初中均分；小学按「单词 2 : 句式 2 : 语法 1」加权，突出单词与课本原句。
+	 */
+	private List<Integer> allocateModuleSlots(List<String> order, int limit, boolean primary) {
+		List<Integer> slots = new ArrayList<>(Collections.nCopies(order.size(), 0));
+		if (order.isEmpty()) {
+			return slots;
+		}
+		if (!primary) {
+			int base = limit / order.size();
+			int remainder = limit % order.size();
+			for (int i = 0; i < order.size(); i++) {
+				slots.set(i, base + (i < remainder ? 1 : 0));
+			}
+			return slots;
+		}
+		int totalWeight = 0;
+		for (String module : order) {
+			totalWeight += moduleWeight(module);
+		}
+		int assigned = 0;
+		for (int i = 0; i < order.size(); i++) {
+			int value = totalWeight == 0 ? 0
+					: (int) Math.floor(limit * (double) moduleWeight(order.get(i)) / totalWeight);
+			slots.set(i, value);
+			assigned += value;
+		}
+		for (int i = 0; assigned < limit; i = (i + 1) % order.size()) {
+			slots.set(i, slots.get(i) + 1);
+			assigned++;
+		}
+		return slots;
+	}
+
+	private int moduleWeight(String module) {
+		return "语法".equals(module) ? 1 : 2;
+	}
+
+	private static boolean isPrimary(String version, String grade) {
+		return "外研版".equals(version) && PRIMARY_GRADES.contains(grade);
+	}
+
+	/**
+	 * 小学语音辨析：从本册单词音标里按字母组合找「同组异音」，组成 3:1 的最小对立选择题。
+	 * 同一单元多次组卷/交卷必须得到同一批题，随机数固定用单元维度种子。
+	 */
+	private List<Q> buildPrimaryPronunciations(String version, String grade, String term, String unit) {
+		List<EnglishWord> words = wordMapper.selectList(Wrappers.<EnglishWord>lambdaQuery()
+				.eq(EnglishWord::getVersion, version)
+				.eq(EnglishWord::getGrade, grade)
+				.eq(EnglishWord::getTerm, term)
+				.orderByAsc(EnglishWord::getId));
+		if (words.isEmpty()) {
+			return Collections.emptyList();
+		}
+		Set<String> unitWords = new HashSet<>();
+		List<WordPhon> pool = new ArrayList<>();
+		Set<String> seen = new HashSet<>();
+		for (EnglishWord word : words) {
+			if (word == null) {
+				continue;
+			}
+			String spell = word.getSpell() == null ? "" : word.getSpell().trim();
+			// 只收纯小写单词：专有名词、缩写与短语不适合做语音辨析。
+			if (!spell.matches("[a-z]{2,}")) {
+				continue;
+			}
+			String phonetic = word.getPhonetic() == null ? "" : word.getPhonetic().trim();
+			if (phonetic.length() < 3) {
+				continue;
+			}
+			if (unit.equals(word.getUnit())) {
+				unitWords.add(spell);
+			}
+			if (seen.add(spell)) {
+				pool.add(new WordPhon(spell, phonetic));
+			}
+		}
+		if (pool.size() < 4) {
+			return Collections.emptyList();
+		}
+		List<Q> result = new ArrayList<>();
+		Set<String> used = new HashSet<>();
+		Set<String> usedOptionSets = new HashSet<>();
+		Random random = new Random(Objects.hash(version, grade, term, unit));
+		int index = 0;
+		for (int round = 0; round < 6 && result.size() < 6; round++) {
+			for (PronPattern pattern : PRON_PATTERNS) {
+				Map<String, List<String>> buckets = new LinkedHashMap<>();
+				for (WordPhon item : pool) {
+					if (countOccurrences(item.spell(), pattern.letters()) != 1) {
+						continue;
+					}
+					String symbol = matchedSound(item.spell(), item.phonetic(), pattern);
+					if (symbol != null) {
+						buckets.computeIfAbsent(symbol, key -> new ArrayList<>()).add(item.spell());
+					}
+				}
+				if (buckets.size() < 2) {
+					continue;
+				}
+				List<String> symbols = new ArrayList<>(buckets.keySet());
+				symbols.sort((a, b) -> Integer.compare(buckets.get(b).size(), buckets.get(a).size()));
+				String major = symbols.get(0);
+				if (buckets.get(major).size() < 3) {
+					continue;
+				}
+				for (int i = 1; i < symbols.size() && result.size() < 6; i++) {
+					String minor = symbols.get(i);
+					List<String> majorWords = pickUnused(buckets.get(major), used, unitWords, random, 3);
+					List<String> minorWords = pickUnused(buckets.get(minor), used, unitWords, random, 1);
+					if (majorWords.size() < 3 || minorWords.isEmpty()) {
+						continue;
+					}
+					List<String> chosen = new ArrayList<>(majorWords);
+					chosen.add(minorWords.get(0));
+					// 首轮优先本单元单词，保证章节练习跟当前单元强相关。
+					if (round == 0 && chosen.stream().filter(unitWords::contains).count() < 2) {
+						continue;
+					}
+					String answer = minorWords.get(0);
+					List<String> options = new ArrayList<>(chosen);
+					Collections.shuffle(options, random);
+					if (!usedOptionSets.add(String.join("|", options))) {
+						continue;
+					}
+					used.addAll(chosen);
+					result.add(pronQuestion(version, grade, term, unit, index++, pattern.letters(), major, minor,
+							options, answer));
+				}
+			}
+		}
+		return result;
+	}
+
+	private List<String> pickUnused(List<String> words, Set<String> used, Set<String> unitWords, Random random,
+			int count) {
+		List<String> candidates = words.stream().filter(word -> !used.contains(word))
+				.collect(Collectors.toCollection(ArrayList::new));
+		Collections.shuffle(candidates, random);
+		// 稳定排序会把本单元单词提前，同时保留同组内的随机顺序。
+		candidates.sort((a, b) -> Boolean.compare(unitWords.contains(b), unitWords.contains(a)));
+		return candidates.subList(0, Math.min(count, candidates.size()));
+	}
+
+	private int countOccurrences(String text, String letters) {
+		int first = text.indexOf(letters);
+		if (first < 0) {
+			return 0;
+		}
+		return text.indexOf(letters, first + letters.length()) >= 0 ? 2 : 1;
+	}
+
+	/**
+	 * 解析单词音标，按「字母组合恰好只对应一个允许读音」判定；出现多个读音说明该词不适合
+	 * 做辨析（如 with 的 /ð/ 与 /θ/、again 的 /e/），直接跳过，保证答案唯一。
+	 * 带 r 的字母组合只认「元音 + r」中的元音，避免 tomorrow 的 /ɑːr/ 被当成 or。
+	 */
+	private String matchedSound(String spell, String phonetic, PronPattern pattern) {
+		if (!spell.contains(pattern.letters())) {
+			return null;
+		}
+		if (!StringUtils.hasText(phonetic) || spell.equals(pattern.letters())
+				|| phonetic.contains(";") || phonetic.contains("/") || phonetic.contains(",")) {
+			return null;
+		}
+		if (!validPatternPosition(spell, pattern)) {
+			return null;
+		}
+		List<String> tokens = parsePhonemes(phonetic);
+		Set<String> found = new LinkedHashSet<>();
+		boolean rPattern = pattern.letters().endsWith("r");
+		for (int i = 0; i < tokens.size(); i++) {
+			String token = tokens.get(i);
+			if (!pattern.sounds().contains(token)) {
+				continue;
+			}
+			if (rPattern && !(i + 1 < tokens.size() && "r".equals(tokens.get(i + 1)))) {
+				continue;
+			}
+			// real 的 ea 是 /iːə/，跨两个音节，不按 /iː/ 归组。
+			if ("ea".equals(pattern.letters()) && "iː".equals(token)
+					&& i + 1 < tokens.size() && "ə".equals(tokens.get(i + 1))) {
+				continue;
+			}
+			found.add(token);
+		}
+		return found.size() == 1 ? found.iterator().next() : null;
+	}
+
+	/**
+	 * 只看字母组合独立成组的词：board 的 ar、colour 的 ur、door 的 or 是更大元音组合的一部分，
+	 * 画线会误导，直接跳过。
+	 */
+	private boolean validPatternPosition(String spell, PronPattern pattern) {
+		int pos = spell.indexOf(pattern.letters());
+		if (pos < 0) {
+			return false;
+		}
+		char prev = pos > 0 ? spell.charAt(pos - 1) : 0;
+		int after = pos + pattern.letters().length();
+		char next = after < spell.length() ? spell.charAt(after) : 0;
+		boolean rPattern = pattern.letters().endsWith("r");
+		// our/four 的 ur、board 的 ar、door 的 or 都是更大元音组合的尾巴，画线会误导。
+		if (rPattern && isVowelLetter(prev)) {
+			return false;
+		}
+		if ("ur".equals(pattern.letters()) && next == 'e') {
+			return false;
+		}
+		if ("oo".equals(pattern.letters()) && next == 'r') {
+			return false;
+		}
+		if ("ou".equals(pattern.letters()) && (next == 'r' || spell.startsWith("gh", after))) {
+			return false;
+		}
+		return true;
+	}
+
+	private boolean isVowelLetter(char ch) {
+		return ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u';
+	}
+
+	private List<String> parsePhonemes(String phonetic) {
+		List<String> result = new ArrayList<>();
+		int i = 0;
+		while (i < phonetic.length()) {
+			char ch = phonetic.charAt(i);
+			if (!Character.isLetter(ch)) {
+				i++;
+				continue;
+			}
+			String token = null;
+			for (String candidate : PHONEME_TOKENS) {
+				if (phonetic.startsWith(candidate, i)) {
+					token = candidate;
+					break;
+				}
+			}
+			if (token == null) {
+				i++;
+				continue;
+			}
+			result.add(token);
+			i += token.length();
+		}
+		return result;
+	}
+
+	private Q pronQuestion(String version, String grade, String term, String unit, int index, String letters,
+			String major, String minor, List<String> options, String answer) {
+		EnglishContentTag tag = new EnglishContentTag();
+		tag.setContentKey("pron:" + version + ":" + grade + ":" + term + ":" + unit + ":" + index);
+		tag.setModule("单词");
+		tag.setVersion(version);
+		tag.setGrade(grade);
+		tag.setTerm(term);
+		tag.setUnit(unit);
+		tag.setQuestionType("单项选择");
+		tag.setKnowledgePoint("语音·字母组合 " + letters + " 的发音");
+		tag.setLanguageSkill("语音");
+		tag.setCognitiveLevel("识记");
+		tag.setDistractorStrength("无");
+		tag.setDifficultySeed(letters.length() > 1 ? "D1" : "D2");
+		tag.setIsExamQuestion(1);
+		Q q = new Q();
+		q.tag = tag;
+		q.module = "单词";
+		q.title = "找出画线部分读音与其他三个不同的选项。";
+		q.type = SurveySchema.QuestionType.Radio;
+		q.options = options;
+		q.answer = answer;
+		q.optionUnderlines = new ArrayList<>(Collections.nCopies(options.size(), letters));
+		q.analysis = answer + " 中 " + letters + " 读 /" + minor + "/；其余三项中 " + letters + " 读 /" + major + "/。";
+		return q;
+	}
+
+	/** 字母组合 + 该组合的读音池。 */
+	private static final class PronPattern {
+
+		private final String letters;
+
+		private final List<String> sounds;
+
+		private PronPattern(String letters, List<String> sounds) {
+			this.letters = letters;
+			this.sounds = sounds;
+		}
+
+		private String letters() {
+			return letters;
+		}
+
+		private List<String> sounds() {
+			return sounds;
+		}
+
+	}
+
+	/** 单词 + 音标（小学语音辨析取词用）。 */
+	private static final class WordPhon {
+
+		private final String spell;
+
+		private final String phonetic;
+
+		private WordPhon(String spell, String phonetic) {
+			this.spell = spell;
+			this.phonetic = phonetic;
+		}
+
+		private String spell() {
+			return spell;
+		}
+
+		private String phonetic() {
+			return phonetic;
+		}
+
 	}
 
 	/** 读取 exam-questions.json 中命中当前单元的真题，首次访问后缓存。 */

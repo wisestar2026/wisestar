@@ -445,10 +445,16 @@ public class EnglishFusionQuestionFactory {
 			originals.addAll(splitSentences(sentence.getEn()));
 		}
 		for (EnglishSentence sentence : sentences) {
-			for (String part : splitSentences(sentence.getEn())) {
+			List<String> enParts = splitSentences(sentence.getEn());
+			List<String> zhParts = splitSentencesZh(sentence.getZh());
+			// 多句原文必须逐句对齐中文提示；对不上时退回整段中文，仅用于挖空题（空位唯一）。
+			boolean aligned = zhParts.size() == enParts.size();
+			for (int i = 0; i < enParts.size(); i++) {
+				String part = enParts.get(i);
+				String partZh = aligned ? zhParts.get(i) : sentence.getZh();
 				String key = contentKey("pattern-cloze", version, grade, term, unit, sentence.getId(), part);
 				if (keys.add(key)) {
-					DerivedQuestion cloze = phraseCloze(key, grade, unit, part, sentence.getZh());
+					DerivedQuestion cloze = phraseCloze(key, grade, unit, part, partZh);
 					if (cloze != null) {
 						result.add(cloze);
 					}
@@ -465,15 +471,25 @@ public class EnglishFusionQuestionFactory {
 		}
 		int choiceCount = 0;
 		for (EnglishSentence sentence : sentences) {
-			for (String part : splitSentences(sentence.getEn())) {
+			List<String> enParts = splitSentences(sentence.getEn());
+			List<String> zhParts = splitSentencesZh(sentence.getZh());
+			boolean aligned = zhParts.size() == enParts.size();
+			// 情景选句的选项都是单句，多句原文若中文没逐句对齐，一个中文提示会同时命中多个选项，
+			// 造成「怎么选都对」。对不齐就整段跳过，只保留单句原文的情景题。
+			if (!aligned && enParts.size() > 1) {
+				continue;
+			}
+			for (int i = 0; i < enParts.size(); i++) {
 				if (choiceCount >= 6) {
 					break;
 				}
+				String part = enParts.get(i);
+				String partZh = aligned ? zhParts.get(i) : sentence.getZh();
 				String key = contentKey("pattern-choose", version, grade, term, unit, sentence.getId(), part);
 				if (!keys.add(key)) {
 					continue;
 				}
-				DerivedQuestion choose = sceneChoice(key, grade, unit, part, sentence.getZh(), originals);
+				DerivedQuestion choose = sceneChoice(key, grade, unit, part, partZh, originals);
 				if (choose != null) {
 					result.add(choose);
 					choiceCount++;
@@ -580,17 +596,34 @@ public class EnglishFusionQuestionFactory {
 
 	private DerivedQuestion sceneChoice(String key, String grade, String unit, String sentence, String zh,
 			List<String> originals) {
+		// 课本种子把多个可选说法用斜杠压成一句（Are they pandas/elephants?），这种句子做情景题既不像
+		// 正常选项，也无法确定唯一中文对应，整题跳过。
+		if (sentence.contains("/")) {
+			return null;
+		}
 		List<String> options = new ArrayList<>();
 		options.add(sentence);
+		Set<String> seen = new HashSet<>();
+		seen.add(sceneSignature(sentence));
 		for (String other : originals) {
-			if (!other.equalsIgnoreCase(sentence) && !options.contains(other)) {
-				options.add(other);
-			}
 			if (options.size() >= 4) {
 				break;
 			}
+			if (other.equalsIgnoreCase(sentence) || !isCleanSceneOption(other)) {
+				continue;
+			}
+			// 只差形容词/数量/单复数的近义句（如 the balloons / the red balloon）都会满足同一个中文提示，
+			// 放进来必然一题多解；按词干集合判为互相包含时直接不作为干扰项。
+			if (isSceneParaphrase(sentence, other)) {
+				continue;
+			}
+			if (!seen.add(sceneSignature(other))) {
+				continue;
+			}
+			options.add(other);
 		}
-		if (options.size() < 2) {
+		// 干扰项不足两个时放弃该题，避免二三选一里出现「怎么选都对」。
+		if (options.size() < 3) {
 			return null;
 		}
 		Collections.shuffle(options, new Random(key.hashCode()));
@@ -1603,6 +1636,26 @@ public class EnglishFusionQuestionFactory {
 		return result;
 	}
 
+	/**
+	 * 按中文标点切句，用于把整段中文提示和英文逐句对齐。英文 splitSentences 只认
+	 * .!? + 空格，中文「。！？」之间没有空格，必须单独切分。
+	 */
+	private List<String> splitSentencesZh(String zh) {
+		if (!StringUtils.hasText(zh)) {
+			return Collections.emptyList();
+		}
+		List<String> result = new ArrayList<>();
+		for (String part : zh.trim().split("\\s+/\\s+")) {
+			for (String sentence : part.split("(?<=[。！？!?])")) {
+				String value = sentence.trim();
+				if (StringUtils.hasText(value)) {
+					result.add(value);
+				}
+			}
+		}
+		return result;
+	}
+
 	private List<String> contentWords(String sentence) {
 		List<String> result = new ArrayList<>();
 		Matcher matcher = WORD_TOKEN.matcher(sentence);
@@ -1617,6 +1670,123 @@ public class EnglishFusionQuestionFactory {
 			}
 		}
 		return result;
+	}
+
+	/** 情景选句的干扰项必须是完整句子，避免把「I go running」这类被斜杠/标点切碎的半句当选项。 */
+	private boolean isCleanSceneOption(String sentence) {
+		if (!StringUtils.hasText(sentence) || sentence.contains("/")) {
+			return false;
+		}
+		String value = sentence.trim();
+		if (value.isEmpty()) {
+			return false;
+		}
+		char first = value.charAt(0);
+		char last = value.charAt(value.length() - 1);
+		return !Character.isLowerCase(first) && (last == '.' || last == '!' || last == '?');
+	}
+
+	/** 词干集合指纹：去掉停用词并做最简词尾归并，用于判断两个选项是否只是同义改写。 */
+	private String sceneSignature(String sentence) {
+		List<String> tokens = new ArrayList<>(sceneTokens(sentence));
+		Collections.sort(tokens);
+		return String.join("|", tokens);
+	}
+
+	private Set<String> sceneTokens(String sentence) {
+		Set<String> tokens = new LinkedHashSet<>();
+		Matcher matcher = WORD_TOKEN.matcher(sentence == null ? "" : sentence);
+		while (matcher.find()) {
+			String lower = matcher.group().toLowerCase(Locale.ROOT).replace('’', '\'');
+			String base = lower.replaceAll("'s$", "");
+			if (base.length() < 3 || STOPWORDS.contains(base) || STOPWORDS.contains(lower)) {
+				continue;
+			}
+			tokens.add(stem(base));
+		}
+		return tokens;
+	}
+
+	private String stem(String word) {
+		if (word.length() > 4 && word.endsWith("ies")) {
+			return word.substring(0, word.length() - 3) + "y";
+		}
+		if (word.length() > 4 && word.endsWith("oes")) {
+			return word.substring(0, word.length() - 2);
+		}
+		if (word.length() > 4 && word.endsWith("es")) {
+			return word.substring(0, word.length() - 2);
+		}
+		if (word.length() > 3 && word.endsWith("s") && !word.endsWith("ss")) {
+			return word.substring(0, word.length() - 1);
+		}
+		if (word.length() > 5 && word.endsWith("ing")) {
+			return collapseDouble(word.substring(0, word.length() - 3));
+		}
+		if (word.length() > 4 && word.endsWith("ed")) {
+			return collapseDouble(word.substring(0, word.length() - 2));
+		}
+		return word;
+	}
+
+	private String collapseDouble(String word) {
+		int length = word.length();
+		if (length >= 2 && word.charAt(length - 1) == word.charAt(length - 2)) {
+			return word.substring(0, length - 1);
+		}
+		return word;
+	}
+
+	private boolean isSceneParaphrase(String correct, String candidate) {
+		// 否定、疑问、主语不同都属于明确不同的说法，不能当作同义句排除。
+		if (hasSceneNegation(correct) != hasSceneNegation(candidate)) {
+			return false;
+		}
+		if (isQuestionSentence(correct) != isQuestionSentence(candidate)) {
+			return false;
+		}
+		if (!scenePronoun(correct).equals(scenePronoun(candidate))) {
+			return false;
+		}
+		Set<String> mine = sceneTokens(correct);
+		Set<String> other = sceneTokens(candidate);
+		if (mine.isEmpty() || other.isEmpty()) {
+			return false;
+		}
+		return mine.containsAll(other) || other.containsAll(mine);
+	}
+
+	private boolean hasSceneNegation(String sentence) {
+		String lower = sentence == null ? "" : sentence.toLowerCase(Locale.ROOT);
+		return lower.contains("n't") || lower.matches(".*\\b(not|never|no)\\b.*");
+	}
+
+	private boolean isQuestionSentence(String sentence) {
+		return sentence != null && sentence.trim().endsWith("?");
+	}
+
+	/** 句首主语代词；非代词返回空串，避免把「The red balloon」和「The balloons」当成不同主语。 */
+	private String scenePronoun(String sentence) {
+		if (!StringUtils.hasText(sentence)) {
+			return "";
+		}
+		Matcher matcher = WORD_TOKEN.matcher(sentence);
+		if (!matcher.find()) {
+			return "";
+		}
+		String first = matcher.group().toLowerCase(Locale.ROOT).replaceAll("'s$|'re$|'m$", "");
+		switch (first) {
+			case "i":
+			case "you":
+			case "he":
+			case "she":
+			case "it":
+			case "we":
+			case "they":
+				return first;
+			default:
+				return "";
+		}
 	}
 
 	private boolean allStopwords(String phrase) {
