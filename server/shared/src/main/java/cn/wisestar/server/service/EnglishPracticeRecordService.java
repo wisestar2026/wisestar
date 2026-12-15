@@ -1,6 +1,7 @@
 package cn.wisestar.server.service;
 
 import cn.wisestar.server.domain.dto.detect.DetectReportView;
+import cn.wisestar.server.domain.dto.english.EnglishDailySummaryView;
 import cn.wisestar.server.domain.dto.english.EnglishPracticeHistoryView;
 import cn.wisestar.server.domain.dto.english.EnglishPracticeRecordRequest;
 import cn.wisestar.server.domain.dto.english.EnglishPracticeRecordView;
@@ -52,6 +53,17 @@ public interface EnglishPracticeRecordService {
 	 * @return 概览
 	 */
 	EnglishPracticeSummaryView summary(String userId, String module, String unit);
+
+	/**
+	 * 今日学习汇总（当前册别）。
+	 *
+	 * @param userId  学员账号 ID
+	 * @param version 教材版本
+	 * @param grade   年级
+	 * @param term    册别
+	 * @return 今日单词/句式/语法学习数与练习统计
+	 */
+	EnglishDailySummaryView todaySummary(String userId, String version, String grade, String term);
 
 	/**
 	 * 历史作答记录列表（按时间倒序，不含逐题明细）。

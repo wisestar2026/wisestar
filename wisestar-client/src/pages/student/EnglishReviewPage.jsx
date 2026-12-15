@@ -137,7 +137,7 @@ export default function EnglishReviewPage() {
       getEnglishWordReview({ version, grade }).catch(() => ({ data: [] })),
       getEnglishWordReviewSummary({ version, grade }).catch(() => ({ data: null })),
       getEnglishReviewCandidates({ version, grade, term }).catch(() => ({ data: [] })),
-      getEnglishWrongQuestions({ limit: 100 }).catch(() => ({ data: [] })),
+      getEnglishWrongQuestions({ limit: 100, version, grade, term }).catch(() => ({ data: [] })),
     ])
       .then(([wRes, sumRes, cRes, wqRes]) => {
         setWordPlan(wRes?.data || []);

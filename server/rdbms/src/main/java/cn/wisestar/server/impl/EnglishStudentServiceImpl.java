@@ -751,7 +751,8 @@ public class EnglishStudentServiceImpl implements EnglishStudentService {
 	}
 
 	@Override
-	public List<EnglishWrongQuestionView> wrongQuestions(String userId, Integer limit) {
+	public List<EnglishWrongQuestionView> wrongQuestions(String userId, Integer limit, String version, String grade,
+			String term) {
 		if (userId == null) {
 			return new ArrayList<>();
 		}
@@ -761,6 +762,9 @@ public class EnglishStudentServiceImpl implements EnglishStudentService {
 				Wrappers.<EnglishWrongQuestion>lambdaQuery()
 						.eq(EnglishWrongQuestion::getUserId, userId)
 						.eq(EnglishWrongQuestion::getEliminated, 0)
+						.eq(StringUtils.hasText(version), EnglishWrongQuestion::getVersion, version)
+						.eq(StringUtils.hasText(grade), EnglishWrongQuestion::getGrade, grade)
+						.eq(StringUtils.hasText(term), EnglishWrongQuestion::getTerm, term)
 						.orderByDesc(EnglishWrongQuestion::getLastWrongTime));
 		Map<String, EnglishWrongQuestionView> byQuestion = new LinkedHashMap<>();
 		for (EnglishWrongQuestion wrong : stored) {
@@ -813,7 +817,7 @@ public class EnglishStudentServiceImpl implements EnglishStudentService {
 			});
 		}
 		// 仅允许取本人英语错题，防越权取题
-		boolean isWrong = wrongQuestions(userId, null).stream()
+		boolean isWrong = wrongQuestions(userId, null, null, null, null).stream()
 				.anyMatch(view -> questionId.equals(view.getQuestionId()));
 		if (!isWrong) {
 			return null;
@@ -843,7 +847,7 @@ public class EnglishStudentServiceImpl implements EnglishStudentService {
 			return redoStoredWrong(userId, stored, request);
 		}
 		// 仅允许重做本人英语错题，防越权
-		boolean isWrong = wrongQuestions(userId, null).stream()
+		boolean isWrong = wrongQuestions(userId, null, null, null, null).stream()
 				.anyMatch(view -> questionId.equals(view.getQuestionId()));
 		if (!isWrong) {
 			throw new ValidationException("未找到该错题");

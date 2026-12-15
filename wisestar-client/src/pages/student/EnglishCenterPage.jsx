@@ -35,6 +35,7 @@ import useUserStore from '../../stores/useUserStore';
 import MasteryLegend from '../../components/common/MasteryLegend';
 import {
   getEnglishUnits,
+  getEnglishDailySummary,
   getEnglishReviewCandidates,
   getEnglishDrillWords,
   getEnglishDrillCompleted,
@@ -74,6 +75,7 @@ export default function EnglishCenterPage() {
   const [readingSummary, setReadingSummary] = useState(null);
   const [clozeSummary, setClozeSummary] = useState(null);
   const [unitSummary, setUnitSummary] = useState(null);
+  const [dailySummary, setDailySummary] = useState(null);
   const [historyModal, setHistoryModal] = useState({ open: false, module: 'unit', title: '' });
   // 强制巩固每个自然天只检查一次，避免切换单元反复请求/弹窗
   const drillChecked = useRef(false);
@@ -107,6 +109,19 @@ export default function EnglishCenterPage() {
       .then((res) => setReviewCount((res?.data || []).length))
       .catch(() => setReviewCount(0));
   }, [version, grade, term]);
+
+  // 今日学习汇报：按自然日统计当前册别学到的单词/句式/语法与练习量
+  useEffect(() => {
+    if (!userId || !version || !grade || !term) {
+      setDailySummary(null);
+      return undefined;
+    }
+    let cancelled = false;
+    getEnglishDailySummary({ version, grade, term })
+      .then((res) => { if (!cancelled) setDailySummary(res?.data || null); })
+      .catch(() => { if (!cancelled) setDailySummary(null); });
+    return () => { cancelled = true; };
+  }, [userId, version, grade, term]);
 
   // 进入本页时的强制巩固弹窗：以服务端记录为准（账号维度、跨设备），
   // 仅当当天尚未完成巩固时才拉取待巩固单词并弹出；当天完成后不再弹。
@@ -279,38 +294,30 @@ export default function EnglishCenterPage() {
           <div className="eng-daily-report">
             <div className="eng-daily-report-head">
               <span className="eng-daily-report-title">今日学习汇报</span>
-              <span className="eng-daily-report-unit">{active.unit}</span>
+              <span className="eng-daily-report-unit">{dailySummary?.date || '今天'}</span>
             </div>
             <div className="eng-daily-report-stats">
               <div className="eng-daily-report-item">
-                <b>{active.wordFullyMastered || 0}<small>/{active.wordCount || 0}</small></b>
-                <span>单词已掌握</span>
+                <b>{dailySummary?.wordCount || 0}<small>个</small></b>
+                <span>今日单词</span>
               </div>
               <div className="eng-daily-report-item">
-                <b>{active.sentenceFullyMastered || 0}<small>/{active.sentenceCount || 0}</small></b>
-                <span>句式已掌握</span>
+                <b>{dailySummary?.sentenceCount || 0}<small>句</small></b>
+                <span>今日句式</span>
               </div>
               <div className="eng-daily-report-item">
-                <b>{active.grammarCoverage || 0}<small>%</small></b>
-                <span>语法覆盖</span>
+                <b>{dailySummary?.grammarCount || 0}<small>点</small></b>
+                <span>今日语法</span>
               </div>
               <div className="eng-daily-report-item">
-                <b>{active.reviewDue || 0}<small>个</small></b>
-                <span>待复习</span>
+                <b>{dailySummary?.questionCount || 0}<small>题</small></b>
+                <span>今日答题</span>
               </div>
             </div>
             <div className="eng-daily-report-tip">
-              {(() => {
-                const weakest = [
-                  { name: '单词', value: active.wordCoverage || 0 },
-                  { name: '句式', value: active.sentenceCoverage || 0 },
-                  { name: '语法', value: active.grammarCoverage || 0 },
-                ].sort((a, b) => a.value - b.value)[0];
-                if ((active.reviewDue || 0) > 0) {
-                  return `今天先把 ${active.reviewDue} 个待复习内容过一遍，再回来补「${weakest.name}」，记忆最牢。`;
-                }
-                return `当前最需要补的是「${weakest.name}」（${weakest.value}%），点下面的入口练 10 分钟就能看到变化。`;
-              })()}
+              {dailySummary?.questionCount > 0
+                ? `今天答对 ${dailySummary.correctCount || 0} 题，正确率 ${dailySummary.accuracy || 0}%${dailySummary.units?.length ? ` · 涉及 ${dailySummary.units.slice(0, 2).join('、')}${dailySummary.units.length > 2 ? ' 等' : ''}` : ''}`
+                : '今天还没有开始英语学习，先从当前单元练 10 分钟吧。'}
             </div>
           </div>
         )}

@@ -180,7 +180,7 @@ public interface EnglishStudentService {
 	 * @param limit  数量上限（为空或非正数时不限制）
 	 * @return 错题列表（最近做错的在前）
 	 */
-	List<EnglishWrongQuestionView> wrongQuestions(String userId, Integer limit);
+	List<EnglishWrongQuestionView> wrongQuestions(String userId, Integer limit, String version, String grade, String term);
 
 	/**
 	 * 取单道英语错题的重做用题目（含标准答案，仅当确为本人英语错题时返回）。

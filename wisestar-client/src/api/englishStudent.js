@@ -32,6 +32,11 @@ export function getEnglishUnits(params) {
   return request.get('/english/student/units', { params });
 }
 
+/** 今日学习汇总（当前册别） */
+export function getEnglishDailySummary(params) {
+  return request.get('/english/student/today', { params });
+}
+
 /** 单元句子列表（含熟练度） */
 export function getEnglishSentences(params) {
   return request.get('/english/student/sentences', { params });

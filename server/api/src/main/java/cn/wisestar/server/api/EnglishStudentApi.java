@@ -14,6 +14,7 @@ import cn.wisestar.server.domain.dto.english.EnglishPatternScenarioView;
 import cn.wisestar.server.domain.dto.english.EnglishPracticeHistoryView;
 import cn.wisestar.server.domain.dto.english.EnglishPracticeRecordRequest;
 import cn.wisestar.server.domain.dto.english.EnglishPracticeRecordView;
+import cn.wisestar.server.domain.dto.english.EnglishDailySummaryView;
 import cn.wisestar.server.domain.dto.english.EnglishPracticeSummaryView;
 import cn.wisestar.server.domain.dto.english.EnglishReadAloudView;
 import cn.wisestar.server.domain.dto.english.EnglishReviewCandidateView;
@@ -350,8 +351,11 @@ public class EnglishStudentApi {
 	 */
 	@GetMapping("/wrong-questions")
 	@PreAuthorize("isAuthenticated()")
-	public List<EnglishWrongQuestionView> wrongQuestions(@RequestParam(required = false) Integer limit) {
-		return englishStudentService.wrongQuestions(SecurityContextUtils.getUserId(), limit);
+	public List<EnglishWrongQuestionView> wrongQuestions(@RequestParam(required = false) Integer limit,
+			@RequestParam(required = false) String version,
+			@RequestParam(required = false) String grade,
+			@RequestParam(required = false) String term) {
+		return englishStudentService.wrongQuestions(SecurityContextUtils.getUserId(), limit, version, grade, term);
 	}
 
 	/**
@@ -422,6 +426,17 @@ public class EnglishStudentApi {
 	@PreAuthorize("isAuthenticated()")
 	public EnglishPracticeSummaryView recordPractice(@RequestBody EnglishPracticeRecordRequest request) {
 		return englishPracticeRecordService.record(SecurityContextUtils.getUserId(), request);
+	}
+
+	/**
+	 * 今日学习汇总：当前册别今天学到的单词/句式/语法、练习场次与正确率。
+	 */
+	@GetMapping("/today")
+	@PreAuthorize("isAuthenticated()")
+	public EnglishDailySummaryView today(@RequestParam(required = false) String version,
+			@RequestParam(required = false) String grade,
+			@RequestParam(required = false) String term) {
+		return englishPracticeRecordService.todaySummary(SecurityContextUtils.getUserId(), version, grade, term);
 	}
 
 	/**

@@ -979,8 +979,7 @@ public class EnglishUnitPaperServiceImpl implements EnglishUnitPaperService {
 	 * 完形整篇判分：15 空计入报告总题数与逐题解析。
 	 */
 	private void appendClozeReport(DetectReportView report, EnglishDetectSubmitRequest request) {
-		if (!StringUtils.hasText(request.getClozeUnit()) || request.getClozeAnswers() == null
-				|| request.getClozeAnswers().isEmpty()) {
+		if (!StringUtils.hasText(request.getClozeUnit())) {
 			return;
 		}
 		EnglishClozeView cloze = cachedCloze(request.getVersion(), request.getGrade(), request.getTerm(),
@@ -989,13 +988,15 @@ public class EnglishUnitPaperServiceImpl implements EnglishUnitPaperService {
 			return;
 		}
 		String title = StringUtils.hasText(cloze.getTitle()) ? cloze.getTitle() : "完形填空";
+		Map<String, Integer> clozeAnswers = request.getClozeAnswers() == null ? Collections.emptyMap()
+				: request.getClozeAnswers();
 		int correctCount = 0;
 		int total = 0;
 		for (EnglishClozeView.Blank blank : cloze.getBlanks()) {
 			if (blank.getNo() == null || blank.getOptions() == null || blank.getOptions().isEmpty()) {
 				continue;
 			}
-			Integer student = request.getClozeAnswers().get(String.valueOf(blank.getNo()));
+			Integer student = clozeAnswers.get(String.valueOf(blank.getNo()));
 			int answer = blank.getAnswerIndex() == null ? -1 : blank.getAnswerIndex();
 			boolean right = student != null && student == answer;
 			total++;

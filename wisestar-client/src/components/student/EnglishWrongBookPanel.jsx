@@ -17,6 +17,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Empty, Tag } from 'antd';
+import useStudentStore from '../../stores/useStudentStore';
 import QuestionPreview from '../practice/QuestionPreview';
 import { WrongStats } from './WrongBookCharts';
 import WrongDrillModal from '../../pages/student/WrongDrillModal';
@@ -53,16 +54,19 @@ function buildEnglishWrongStats(list) {
  * @param {string} [props.emptyText] 空态文案
  */
 export default function EnglishWrongBookPanel({ items, onEliminated, emptyText = '暂无错题，继续加油' }) {
+  const version = useStudentStore((s) => s.version);
+  const grade = useStudentStore((s) => s.grade);
+  const term = useStudentStore((s) => s.term);
   const [list, setList] = useState(items || []);
   const [drillItem, setDrillItem] = useState(null);
 
   const stats = useMemo(() => buildEnglishWrongStats(list), [list]);
 
   const load = useCallback(() => {
-    getEnglishWrongQuestions({ limit: 200 })
+    getEnglishWrongQuestions({ limit: 200, version, grade, term })
       .then((res) => setList(res?.data || []))
       .catch(() => setList([]));
-  }, []);
+  }, [version, grade, term]);
 
   useEffect(() => {
     if (items) {
