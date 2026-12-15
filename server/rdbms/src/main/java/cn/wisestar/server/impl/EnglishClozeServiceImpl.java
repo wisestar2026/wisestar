@@ -2,6 +2,7 @@ package cn.wisestar.server.impl;
 
 import cn.wisestar.server.core.constant.AiPromptKeys;
 import cn.wisestar.server.core.uitls.AiEndpointUtils;
+import cn.wisestar.server.core.uitls.EnglishExplainHint;
 import cn.wisestar.server.domain.dto.SystemInfo;
 import cn.wisestar.server.domain.dto.english.EnglishClozeView;
 import cn.wisestar.server.domain.model.EnglishScenarioPack;
@@ -167,6 +168,7 @@ public class EnglishClozeServiceImpl implements EnglishClozeService {
 	/** 打乱每空的选项顺序；正确项位置按空内容稳定乱序。 */
 	private List<EnglishClozeView> shuffleBlankOptions(List<EnglishClozeView> articles) {
 		for (EnglishClozeView article : articles) {
+			fillExplainHints(article);
 			for (EnglishClozeView.Blank blank : article.getBlanks()) {
 				String key = "cloze:" + article.getTitle() + ":" + blank.getNo() + ":"
 						+ String.join("|", blank.getOptions());
@@ -261,11 +263,15 @@ public class EnglishClozeServiceImpl implements EnglishClozeService {
 			JsonNode articles = root.path("articles");
 			if (articles.isArray()) {
 				for (JsonNode node : articles) {
-					result.add(lenientMapper.treeToValue(node, EnglishClozeView.class));
+					EnglishClozeView view = lenientMapper.treeToValue(node, EnglishClozeView.class);
+					fillExplainHints(view);
+					result.add(view);
 				}
 			}
 			else if (root.isObject()) {
-				result.add(lenientMapper.treeToValue(root, EnglishClozeView.class));
+				EnglishClozeView view = lenientMapper.treeToValue(root, EnglishClozeView.class);
+				fillExplainHints(view);
+				result.add(view);
 			}
 			result.sort((left, right) -> {
 				int a = left.getArticleNo() == null ? Integer.MAX_VALUE : left.getArticleNo();
@@ -278,6 +284,18 @@ public class EnglishClozeServiceImpl implements EnglishClozeService {
 			result.clear();
 		}
 		return result;
+	}
+
+	/** 为每个空补充「考点 / 做题技巧」独立字段（不改动原解析文本）。 */
+	private void fillExplainHints(EnglishClozeView view) {
+		if (view == null || view.getBlanks() == null) {
+			return;
+		}
+		for (EnglishClozeView.Blank blank : view.getBlanks()) {
+			String[] hint = EnglishExplainHint.cloze(blank.getOptions(), blank.getExplanation());
+			blank.setKnowledgePoint(hint[0]);
+			blank.setTip(hint[1]);
+		}
 	}
 
 	/** 判断是否为模型限流/过载，命中时在重试间退避等待。 */

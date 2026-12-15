@@ -50,6 +50,12 @@ public class EnglishReadingView {
 		/** 中文解析 */
 		private String explanation;
 
+		/** 考点/知识点（题型归类，独立于解析展示） */
+		private String knowledgePoint;
+
+		/** 做题技巧（阅读理解方法提示，独立于解析展示） */
+		private String tip;
+
 	}
 
 }

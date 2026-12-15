@@ -240,6 +240,15 @@
   border-radius: calc(8 * var(--page-u));
   background: #f2f8fd;
 }
+.kd-detail-tip {
+  margin-top: calc(6 * var(--page-u));
+  font-size: calc(17 * var(--page-u));
+  color: #7a5a1f;
+  line-height: 1.8;
+  padding: calc(6 * var(--page-u)) calc(10 * var(--page-u));
+  border-radius: calc(8 * var(--page-u));
+  background: #fdf6e3;
+}
 .kd-detail-question { margin-bottom: calc(8 * var(--page-u)); }
 .kd-detail-question-label {
   font-size: calc(18 * var(--page-u));

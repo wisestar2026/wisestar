@@ -187,6 +187,9 @@ public class DetectReportView {
 		/** 答案解析 */
 		private String analysis;
 
+		/** 做题技巧（独立于解析展示，可为空） */
+		private String tip;
+
 	}
 
 }

@@ -240,10 +240,11 @@ export default function EnglishClozePage() {
         questionId: key,
         questionType: 'Radio',
         chapter: unit,
-        knowledgePoint: '完形填空',
         studentAnswer: picked != null && options[picked] ? `${letter(picked)}. ${options[picked]}` : '',
         correctAnswer: options[b.answerIndex] ? `${letter(b.answerIndex)}. ${options[b.answerIndex]}` : '',
         analysis: b.explanation || '',
+        knowledgePoint: b.knowledgePoint || '完形填空',
+        tip: b.tip || '',
         correct,
         question: toQuestionView(unit, articleNo, b),
       };
@@ -481,8 +482,12 @@ export default function EnglishClozePage() {
                     );
                   })}
                 </div>
-                {submitted && b.explanation && (
-                  <div className="eng-cloze-explain">{b.explanation}</div>
+                {submitted && (b.explanation || b.knowledgePoint || b.tip) && (
+                  <div className="eng-cloze-explain">
+                    {b.explanation ? <div className="eng-cloze-explain-body">{b.explanation}</div> : null}
+                    {b.knowledgePoint ? <div className="eng-cloze-explain-kp">考点：{b.knowledgePoint}</div> : null}
+                    {b.tip ? <div className="eng-cloze-explain-tip">技巧：{b.tip}</div> : null}
+                  </div>
                 )}
               </div>
             );

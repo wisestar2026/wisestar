@@ -53,6 +53,12 @@ public class EnglishClozeView {
 		/** 中文解析 */
 		private String explanation;
 
+		/** 考点/知识点（词汇辨析 / 语法结构 / 上下文逻辑，独立于解析展示） */
+		private String knowledgePoint;
+
+		/** 做题技巧（完形填空方法提示，独立于解析展示） */
+		private String tip;
+
 	}
 
 }

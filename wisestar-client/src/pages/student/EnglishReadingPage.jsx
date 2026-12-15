@@ -328,10 +328,11 @@ export default function EnglishReadingPage() {
         questionId: key,
         questionType: 'Radio',
         chapter: unit,
-        knowledgePoint: '阅读理解',
         studentAnswer: picked != null && options[picked] ? `${letter(picked)}. ${options[picked]}` : '',
         correctAnswer: options[q.answerIndex] ? `${letter(q.answerIndex)}. ${options[q.answerIndex]}` : '',
         analysis: q.explanation || '',
+        knowledgePoint: q.knowledgePoint || '阅读理解',
+        tip: q.tip || '',
         correct,
         question: toQuestionView(unit, articleNo, qi, q),
       };
@@ -538,6 +539,8 @@ export default function EnglishReadingPage() {
                     {answers[qi] === q.answerIndex ? '回答正确' : `正确答案：${String.fromCharCode(65 + q.answerIndex)}`}
                   </div>
                   {q.explanation ? <div className="eng-read-explain-body">解析：{q.explanation}</div> : null}
+                  {q.knowledgePoint ? <div className="eng-read-explain-kp">考点：{q.knowledgePoint}</div> : null}
+                  {q.tip ? <div className="eng-read-explain-tip">技巧：{q.tip}</div> : null}
                 </div>
               )}
             </div>

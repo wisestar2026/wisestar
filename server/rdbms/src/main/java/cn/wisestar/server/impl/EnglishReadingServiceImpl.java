@@ -2,6 +2,7 @@ package cn.wisestar.server.impl;
 
 import cn.wisestar.server.core.constant.AiPromptKeys;
 import cn.wisestar.server.core.uitls.AiEndpointUtils;
+import cn.wisestar.server.core.uitls.EnglishExplainHint;
 import cn.wisestar.server.domain.dto.SystemInfo;
 import cn.wisestar.server.domain.dto.english.EnglishReadingView;
 import cn.wisestar.server.domain.model.EnglishScenarioPack;
@@ -98,6 +99,7 @@ public class EnglishReadingServiceImpl implements EnglishReadingService {
 	 */
 	private List<EnglishReadingView> shuffleQuestionOptions(List<EnglishReadingView> articles) {
 		for (EnglishReadingView article : articles) {
+			fillExplainHints(article);
 			for (EnglishReadingView.Question question : article.getQuestions()) {
 				String key = "reading:" + article.getTitle() + ":" + question.getStem() + ":"
 						+ String.join("|", question.getOptions());
@@ -237,11 +239,15 @@ public class EnglishReadingServiceImpl implements EnglishReadingService {
 			JsonNode articles = root.path("articles");
 			if (articles.isArray()) {
 				for (JsonNode node : articles) {
-					result.add(objectMapper.treeToValue(node, EnglishReadingView.class));
+					EnglishReadingView view = objectMapper.treeToValue(node, EnglishReadingView.class);
+					fillExplainHints(view);
+					result.add(view);
 				}
 			}
 			else if (root.isObject()) {
-				result.add(objectMapper.treeToValue(root, EnglishReadingView.class));
+				EnglishReadingView view = objectMapper.treeToValue(root, EnglishReadingView.class);
+				fillExplainHints(view);
+				result.add(view);
 			}
 			result.sort((left, right) -> {
 				int a = left.getArticleNo() == null ? Integer.MAX_VALUE : left.getArticleNo();
@@ -254,6 +260,18 @@ public class EnglishReadingServiceImpl implements EnglishReadingService {
 			result.clear();
 		}
 		return result;
+	}
+
+	/** 为每道阅读题补充「考点 / 做题技巧」独立字段（不改动原解析文本）。 */
+	private void fillExplainHints(EnglishReadingView view) {
+		if (view == null || view.getQuestions() == null) {
+			return;
+		}
+		for (EnglishReadingView.Question question : view.getQuestions()) {
+			String[] hint = EnglishExplainHint.reading(question.getStem(), question.getExplanation());
+			question.setKnowledgePoint(hint[0]);
+			question.setTip(hint[1]);
+		}
 	}
 
 	private EnglishReadingView generate(String version, String grade, String term, String unit) {

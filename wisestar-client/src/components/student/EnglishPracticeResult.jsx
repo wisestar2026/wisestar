@@ -53,6 +53,11 @@ export function ResultItem({ item, index }) {
             <b>解析：</b><RichContent text={item.analysis} />
           </div>
         )}
+        {item.tip && (
+          <div className="kd-detail-tip">
+            <b>技巧：</b>{item.tip}
+          </div>
+        )}
       </div>
     </div>
   );

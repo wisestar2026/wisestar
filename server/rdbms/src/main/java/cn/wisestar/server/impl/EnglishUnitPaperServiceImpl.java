@@ -2,6 +2,7 @@ package cn.wisestar.server.impl;
 
 import cn.wisestar.server.core.constant.StudentRewardConstants;
 import cn.wisestar.server.core.uitls.EnglishDifficultyUtil;
+import cn.wisestar.server.core.uitls.EnglishExplainHint;
 import cn.wisestar.server.core.uitls.SecurityContextUtils;
 import cn.wisestar.server.domain.dto.SurveySchema;
 import cn.wisestar.server.domain.dto.detect.DetectReportView;
@@ -1018,6 +1019,7 @@ public class EnglishUnitPaperServiceImpl implements EnglishUnitPaperService {
 			detail.setStudentAnswer(student != null && student >= 0 && student < blank.getOptions().size()
 					? blank.getOptions().get(student) : "（未作答）");
 			detail.setAnalysis(blank.getExplanation());
+			detail.setTip(EnglishExplainHint.cloze(blank.getOptions(), blank.getExplanation())[1]);
 			report.getDetails().add(detail);
 		}
 		if (total == 0) {
@@ -1226,6 +1228,7 @@ public class EnglishUnitPaperServiceImpl implements EnglishUnitPaperService {
 			detail.setCorrectAnswers(q.correctAnswers());
 			detail.setStudentAnswer(formatStudentAnswer(q, item.getAnswer()));
 			detail.setAnalysis(q.analysis);
+			detail.setTip(EnglishExplainHint.questionTip(q.module, q.type == null ? null : q.type.name()));
 			report.getDetails().add(detail);
 
 			int[] ch = chapterAgg.computeIfAbsent(chapter, k -> new int[3]);

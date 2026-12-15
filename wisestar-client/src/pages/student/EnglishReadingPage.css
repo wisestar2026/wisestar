@@ -152,6 +152,8 @@
 }
 .eng-read-verdict { font-weight: 800; }
 .eng-read-explain-body { margin-top: calc(6 * var(--page-u)); font-size: calc(18 * var(--page-u)); font-weight: 500; color: #33414f; line-height: 1.8; white-space: pre-line; text-align: left; }
+.eng-read-explain-kp { margin-top: calc(6 * var(--page-u)); display: inline-block; font-size: calc(16 * var(--page-u)); font-weight: 700; color: #1f6fb2; background: #e6f1fb; padding: calc(3 * var(--page-u)) calc(10 * var(--page-u)); border-radius: calc(8 * var(--page-u)); }
+.eng-read-explain-tip { margin-top: calc(6 * var(--page-u)); font-size: calc(16 * var(--page-u)); color: #7a5a1f; line-height: 1.7; text-align: left; }
 .eng-read-explain.ok { background: #eaf9f0; color: #1b7c49; }
 .eng-read-explain.bad { background: #fff1ef; color: #b04835; }
 
