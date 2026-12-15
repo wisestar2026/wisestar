@@ -1,6 +1,7 @@
 package cn.wisestar.server.impl;
 
 import cn.wisestar.server.core.constant.StudentRewardConstants;
+import cn.wisestar.server.core.uitls.EnglishDifficultyUtil;
 import cn.wisestar.server.core.uitls.SecurityContextUtils;
 import cn.wisestar.server.domain.dto.SurveySchema;
 import cn.wisestar.server.domain.dto.detect.DetectReportView;
@@ -1974,7 +1975,6 @@ public class EnglishUnitPaperServiceImpl implements EnglishUnitPaperService {
 		tag.setLanguageSkill(node.path("languageSkill").asText("语法"));
 		tag.setCognitiveLevel(node.path("cognitiveLevel").asText("应用"));
 		tag.setDistractorStrength("无");
-		tag.setDifficultySeed(node.path("difficulty").asText("D2"));
 		tag.setIsExamQuestion(1);
 		Q q = new Q();
 		q.tag = tag;
@@ -1989,6 +1989,15 @@ public class EnglishUnitPaperServiceImpl implements EnglishUnitPaperService {
 		q.answer = answer;
 		q.answers = answers;
 		q.analysis = node.path("analysis").asText("");
+		// 难度按黄冈考情标准用四维度加权即时定级（旧数据统一 D2，不再直接沿用 JSON 占位值）。
+		boolean radio = q.type == SurveySchema.QuestionType.Radio;
+		EnglishDifficultyUtil.Demand demand = radio ? EnglishDifficultyUtil.Demand.RECOGNITION
+				: EnglishDifficultyUtil.Demand.CUED;
+		EnglishDifficultyUtil.QuestionType qtype = radio ? EnglishDifficultyUtil.QuestionType.SINGLE_CHOICE
+				: EnglishDifficultyUtil.QuestionType.FILL_BLANK;
+		int blanks = radio ? 0 : Math.max(1, countBlanks(title));
+		tag.setDifficultySeed(EnglishDifficultyUtil.evaluate(title, answer, tag.getGrade(), demand, qtype, blanks,
+				options, radio ? answer : null).getDLevel());
 		return q;
 	}
 
