@@ -183,3 +183,40 @@
   .eng-read-options { grid-template-columns: 1fr; }
   .eng-read-actions { margin-top: calc(8 * var(--page-u)); }
 }
+
+/* 真题筛选与来源标识 */
+.eng-read-filter,
+.eng-cloze-filter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: calc(8 * var(--page-u));
+  margin: calc(8 * var(--page-u)) 0 calc(4 * var(--page-u));
+}
+
+.eng-read-filter-count,
+.eng-cloze-filter-count {
+  font-size: calc(14 * var(--page-u));
+  color: #8aa2b5;
+}
+
+.eng-read-source,
+.eng-cloze-source {
+  margin-left: auto;
+  padding: calc(2 * var(--page-u)) calc(10 * var(--page-u));
+  border-radius: calc(999 * var(--page-u));
+  background: #f1f6fb;
+  color: #6b8296;
+  font-size: calc(13 * var(--page-u));
+  font-weight: 600;
+  max-width: calc(320 * var(--page-u));
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.eng-read-source.is-exam,
+.eng-cloze-source.is-exam {
+  background: #fff3e0;
+  color: #c26a00;
+}

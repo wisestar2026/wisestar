@@ -24,7 +24,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Spin, message } from 'antd';
 import useStudentStore from '../../stores/useStudentStore';
-import { getEnglishGrammars, getEnglishUnitPaper } from '../../api/englishStudent';
+import { getEnglishGrammars, getEnglishUnitPaper, getEnglishUnits } from '../../api/englishStudent';
 import { speakEnglish } from '../../utils/english';
 import './EnglishCenterPage.css';
 
@@ -86,6 +86,8 @@ export default function EnglishGrammarLearnPage() {
   const [loading, setLoading] = useState(true);
   // 本单元可用练习题量（用于练习入口展示，失败静默为 0）
   const [questionCount, setQuestionCount] = useState(0);
+  // 语法通关进度：与学习中心、语法练习共用同一份加权覆盖度
+  const [progress, setProgress] = useState(null);
 
   const load = useCallback(() => {
     if (!unit) {
@@ -102,6 +104,22 @@ export default function EnglishGrammarLearnPage() {
   useEffect(() => {
     load();
   }, [load]);
+
+  useEffect(() => {
+    if (!unit) {
+      setProgress(null);
+      return undefined;
+    }
+    let cancelled = false;
+    getEnglishUnits({ version, grade, term })
+      .then((res) => {
+        if (cancelled) return;
+        const list = res?.data || [];
+        setProgress(list.find((item) => item.unit === unit) || null);
+      })
+      .catch(() => { if (!cancelled) setProgress(null); });
+    return () => { cancelled = true; };
+  }, [version, grade, term, unit]);
 
   // 仅取本单元真实语法练习题量用于入口展示；实际作答在独立的语法练习页完成。
   // 以语法组卷结果为准（不再用检测单元匹配，避免九年级 Module/Unit 错配导致误判 0 题）。
@@ -145,6 +163,15 @@ export default function EnglishGrammarLearnPage() {
             <div className="eng-detail-head">
               <div className="eng-detail-title">
                 {unit}<span className="eng-detail-title-sub">重点语法</span>
+              </div>
+              <div className="eng-word-progress">
+                <span className="eng-word-progress-label">语法</span>
+                <span className="eng-word-progress-track">
+                  <span className="eng-word-progress-fill" style={{ width: `${progress?.grammarCoverage ?? 0}%` }} />
+                </span>
+                <span className="eng-word-progress-count">
+                  {progress?.grammarCoverage ?? 0}%{progress?.grammarFullyMastered ? ' · 完全掌握' : ''}
+                </span>
               </div>
               {questionCount > 0 && (
                 <button

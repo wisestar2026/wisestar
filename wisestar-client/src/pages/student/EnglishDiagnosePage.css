@@ -59,6 +59,38 @@
   font-weight: 600;
 }
 
+.eng-diag-config {
+  margin-top: calc(20 * var(--page-u));
+  padding: calc(18 * var(--page-u)) calc(20 * var(--page-u));
+  border-radius: calc(20 * var(--page-u));
+  background: #fff;
+  box-shadow: 0 calc(10 * var(--page-u)) calc(22 * var(--page-u)) rgba(40, 110, 170, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: calc(14 * var(--page-u));
+}
+
+.eng-diag-config-row {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(14 * var(--page-u));
+  font-size: calc(18 * var(--page-u));
+}
+
+.eng-diag-config-label {
+  flex: none;
+  width: calc(84 * var(--page-u));
+  color: #47657c;
+  font-weight: 600;
+  line-height: calc(32 * var(--page-u));
+}
+
+.eng-diag-config-tip {
+  font-size: calc(16.5 * var(--page-u));
+  color: #8aa2b5;
+  line-height: 1.6;
+}
+
 .eng-diag-intro-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

@@ -31,6 +31,7 @@ import { Button, Checkbox, Drawer, Modal, Spin, message } from 'antd';
 import useStudentStore, { SUBJECTS } from '../../stores/useStudentStore';
 import { getStudentStats, getMyToday, getCheckin, doCheckin } from '../../api/student';
 import { getDetectUnits } from '../../api/detect';
+import { getEnglishUnits } from '../../api/englishStudent';
 import { listMyStudentTasks, completeStudentTask } from '../../api/studentTask';
 import { getMyStudySummary } from '../../api/studentStudy';
 import IconTile from '../../components/common/IconTile';
@@ -104,8 +105,17 @@ export default function StudentHomePage() {
   useEffect(() => {
     if (!assessOpen) return;
     setAssessLoading(true);
-    const { grade: g, term: t } = useStudentStore.getState();
-    getDetectUnits({ subjectId: activeSubject, grade: g, term: t })
+    const { grade: g, term: t, version: v } = useStudentStore.getState();
+    const load = isEnglish
+      ? getEnglishUnits({ version: v, grade: g, term: t }).then((res) => ({
+        data: (res?.data || []).map((u) => ({
+          id: u.unit,
+          name: u.unit,
+          questionCount: (u.wordCount || 0) + (u.sentenceCount || 0) + (u.grammarCount || 0),
+        })),
+      }))
+      : getDetectUnits({ subjectId: activeSubject, grade: g, term: t });
+    load
       .then((res) => {
         const list = res?.data || [];
         setAssessUnits(list);
@@ -116,7 +126,7 @@ export default function StudentHomePage() {
       })
       .catch(() => setAssessUnits([]))
       .finally(() => setAssessLoading(false));
-  }, [assessOpen, activeSubject]);
+  }, [assessOpen, activeSubject, isEnglish]);
   const startAssess = (mode) => {
     if (assessUnitIds.length === 0) {
       message.warning('请至少选择一个单元');

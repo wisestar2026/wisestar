@@ -195,6 +195,12 @@ public class EnglishPracticeRecordServiceImpl implements EnglishPracticeRecordSe
 	 */
 	private void saveWrongQuestions(String userId, String module, EnglishPracticeRecordRequest request,
 			List<EnglishPracticeItemView> items, Date now) {
+		// 单词 / 句式 / 语法通关只回写对应知识点的掌握度，不进入错题本；
+		// 错题本只保留阅读理解、完形填空与单元练习。
+		String scope = module == null ? "" : module.trim().toLowerCase();
+		if ("word".equals(scope) || "sentence".equals(scope) || "grammar".equals(scope)) {
+			return;
+		}
 		for (EnglishPracticeItemView item : items) {
 			if (Integer.valueOf(1).equals(item.getCorrect())
 					|| !StringUtils.hasText(item.getQuestionId())) {

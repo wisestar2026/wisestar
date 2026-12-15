@@ -75,6 +75,8 @@ export default function EnglishCenterPage() {
   const [clozeSummary, setClozeSummary] = useState(null);
   const [unitSummary, setUnitSummary] = useState(null);
   const [historyModal, setHistoryModal] = useState({ open: false, module: 'unit', title: '' });
+  // 强制巩固每个自然天只检查一次，避免切换单元反复请求/弹窗
+  const drillChecked = useRef(false);
 
   const loadUnits = useCallback(() => {
     setLoading(true);
@@ -109,16 +111,18 @@ export default function EnglishCenterPage() {
   // 进入本页时的强制巩固弹窗：以服务端记录为准（账号维度、跨设备），
   // 仅当当天尚未完成巩固时才拉取待巩固单词并弹出；当天完成后不再弹。
   useEffect(() => {
-    if (!userId) {
+    if (!userId || !activeUnit || drillChecked.current) {
       return undefined;
     }
+    drillChecked.current = true;
     let cancelled = false;
     getEnglishDrillCompleted()
       .then((res) => {
         if (cancelled || res?.data === true) {
           return null;
         }
-        return getEnglishDrillWords({ limit: 10 }).then((wordRes) => {
+        // 每天固定 10 词：到期/答错优先，不足用已学词补足；没有已学词时后端按当前单元兜底
+        return getEnglishDrillWords({ limit: 10, version, grade, term, unit: activeUnit }).then((wordRes) => {
           if (cancelled) {
             return;
           }
@@ -133,7 +137,7 @@ export default function EnglishCenterPage() {
     return () => {
       cancelled = true;
     };
-  }, [userId]);
+  }, [userId, activeUnit, version, grade, term]);
 
   // 强制巩固的干扰项池：随当前单元刷新，供「看英文选中文」凑齐四个不重复释义
   useEffect(() => {
@@ -271,6 +275,46 @@ export default function EnglishCenterPage() {
           </div>
         </div>
 
+        {active && (
+          <div className="eng-daily-report">
+            <div className="eng-daily-report-head">
+              <span className="eng-daily-report-title">今日学习汇报</span>
+              <span className="eng-daily-report-unit">{active.unit}</span>
+            </div>
+            <div className="eng-daily-report-stats">
+              <div className="eng-daily-report-item">
+                <b>{active.wordFullyMastered || 0}<small>/{active.wordCount || 0}</small></b>
+                <span>单词已掌握</span>
+              </div>
+              <div className="eng-daily-report-item">
+                <b>{active.sentenceFullyMastered || 0}<small>/{active.sentenceCount || 0}</small></b>
+                <span>句式已掌握</span>
+              </div>
+              <div className="eng-daily-report-item">
+                <b>{active.grammarCoverage || 0}<small>%</small></b>
+                <span>语法覆盖</span>
+              </div>
+              <div className="eng-daily-report-item">
+                <b>{active.reviewDue || 0}<small>个</small></b>
+                <span>待复习</span>
+              </div>
+            </div>
+            <div className="eng-daily-report-tip">
+              {(() => {
+                const weakest = [
+                  { name: '单词', value: active.wordCoverage || 0 },
+                  { name: '句式', value: active.sentenceCoverage || 0 },
+                  { name: '语法', value: active.grammarCoverage || 0 },
+                ].sort((a, b) => a.value - b.value)[0];
+                if ((active.reviewDue || 0) > 0) {
+                  return `今天先把 ${active.reviewDue} 个待复习内容过一遍，再回来补「${weakest.name}」，记忆最牢。`;
+                }
+                return `当前最需要补的是「${weakest.name}」（${weakest.value}%），点下面的入口练 10 分钟就能看到变化。`;
+              })()}
+            </div>
+          </div>
+        )}
+
         {!loading && units.length === 0 && (
           <div className="eng-empty" style={{ marginTop: 20 }}>
             <div className="eng-empty-emoji">🐚</div>
@@ -313,28 +357,28 @@ export default function EnglishCenterPage() {
                   <div className="eng-progress-item">
                     <div className="eng-stat-label">
                       <span>单词</span>
-                      <span>{active.wordFinished || 0}/{active.wordCount || 0}</span>
+                      <span>{active.wordCoverage ?? percent(active.wordFinished, active.wordCount)}%</span>
                     </div>
                     <div className="eng-stat-bar">
-                      <span style={{ width: `${percent(active.wordFinished, active.wordCount)}%` }} />
+                      <span style={{ width: `${active.wordCoverage ?? percent(active.wordFinished, active.wordCount)}%` }} />
                     </div>
                   </div>
                   <div className="eng-progress-item">
                     <div className="eng-stat-label">
                       <span>句子</span>
-                      <span>{active.sentenceFinished || 0}/{active.sentenceCount || 0}</span>
+                      <span>{active.sentenceCoverage ?? percent(active.sentenceFinished, active.sentenceCount)}%</span>
                     </div>
                     <div className="eng-stat-bar sentence">
-                      <span style={{ width: `${percent(active.sentenceFinished, active.sentenceCount)}%` }} />
+                      <span style={{ width: `${active.sentenceCoverage ?? percent(active.sentenceFinished, active.sentenceCount)}%` }} />
                     </div>
                   </div>
                   <div className="eng-progress-item">
                     <div className="eng-stat-label">
                       <span>语法</span>
-                      <span>{active.grammarFinished || 0}/{active.grammarCount || 0}</span>
+                      <span>{active.grammarCoverage ?? percent(active.grammarFinished, active.grammarCount)}%</span>
                     </div>
                     <div className="eng-stat-bar grammar">
-                      <span style={{ width: `${percent(active.grammarFinished, active.grammarCount)}%` }} />
+                      <span style={{ width: `${active.grammarCoverage ?? percent(active.grammarFinished, active.grammarCount)}%` }} />
                     </div>
                   </div>
                 </div>
@@ -375,9 +419,11 @@ export default function EnglishCenterPage() {
                     onClick={() => go('/student/english/grammar', active.unit)}
                   >
                     <span className="eng-mod-icon"><CompassOutlined /></span>
-                    <span className="eng-mod-title">语法通关<em>{percent(active.grammarFinished, active.grammarCount)}%</em></span>
-                    <span className="eng-mod-sub">规则 · 例句</span>
-                    <span className="eng-mod-track"><i style={{ width: `${percent(active.grammarFinished, active.grammarCount)}%` }} /></span>
+                    <span className="eng-mod-title">语法通关<em>{active.grammarCoverage ?? 0}%</em></span>
+                    <span className="eng-mod-sub">
+                      {active.grammarFullyMastered ? '已完全掌握本单元语法' : '语法单选 · 变形 · 改写'}
+                    </span>
+                    <span className="eng-mod-track"><i style={{ width: `${active.grammarCoverage ?? 0}%` }} /></span>
                   </button>
                   <button
                     type="button"

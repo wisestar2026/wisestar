@@ -164,6 +164,22 @@ public final class EnglishExamAngle {
 	}
 
 	/**
+	 * 单元语法知识点的稳定标识。
+	 *
+	 * <p>语法题按「单元」整体考察（语法单选 / 变形 / 改写），不拆到单条语法点，
+	 * 因此用版本+年级+册别+单元生成一个稳定 ID，供角度与复习记录归档。</p>
+	 *
+	 * @param version 版本
+	 * @param grade 年级
+	 * @param term 册别
+	 * @param unit 单元
+	 * @return 单元语法知识点 ID
+	 */
+	public static String unitGrammarKey(String version, String grade, String term, String unit) {
+		return "grammar-unit|" + version + "|" + grade + "|" + term + "|" + unit;
+	}
+
+	/**
 	 * 某模块允许的角度池（按默认顺序）。
 	 *
 	 * @param module word / sentence / grammar

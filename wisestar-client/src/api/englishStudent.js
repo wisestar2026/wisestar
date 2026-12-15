@@ -227,6 +227,20 @@ export function submitEnglishDiagnose(data) {
 }
 
 /**
+ * 英语知识点检测组卷（单词/句式/语法 + 可选完形整篇）
+ */
+export function generateEnglishDetectPaper(data) {
+  return request.post('/english/student/detect-paper', data);
+}
+
+/**
+ * 英语知识点检测交卷（生成检测报告，不写练习记录）
+ */
+export function submitEnglishDetectPaper(data) {
+  return request.post('/english/student/detect-submit', data);
+}
+
+/**
  * 英语练习交卷上报（阅读理解等前端判分页面）
  * 入参 { module, version, grade, term, unit, durationSeconds, items:[{questionId,questionType,chapter,
  * knowledgePoint,studentAnswer,correctAnswer,analysis,correct,question}] }

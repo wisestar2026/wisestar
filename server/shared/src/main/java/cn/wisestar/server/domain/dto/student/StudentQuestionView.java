@@ -25,6 +25,9 @@ public class StudentQuestionView {
 	/** 题型 */
 	private SurveySchema.QuestionType questionType;
 
+	/** 难度 D1~D5（D1 入门、D5 挑战；来自题目打标） */
+	private String difficulty;
+
 	/** 标签 */
 	private String[] tag;
 

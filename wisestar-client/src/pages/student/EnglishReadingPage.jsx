@@ -10,9 +10,9 @@
  * 被谁引用: App.jsx 路由表；入口来自英语学习中心模块卡
  */
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { Spin, message } from 'antd';
+import { Radio, Select, Spin, message } from 'antd';
 import useStudentStore from '../../stores/useStudentStore';
 import {
   getEnglishPracticeLast,
@@ -20,6 +20,7 @@ import {
   recordEnglishPractice,
 } from '../../api/englishStudent';
 import { PracticeRecordModal } from '../../components/student/EnglishPracticeResult';
+import { examMeta, examOptions, filterByExam } from '../../utils/examSource';
 import HandRaiseButton from '../../components/student/HandRaiseButton';
 import './EnglishReadingPage.css';
 import './KnowledgeDetectPage.css';
@@ -205,6 +206,10 @@ export default function EnglishReadingPage() {
 
   const [readings, setReadings] = useState([]);
   const [activeIndex, setActiveIndex] = useState(0);
+  // 真题筛选：全部 / 只看真题 + 省份 + 年份
+  const [filterMode, setFilterMode] = useState('all');
+  const [filterProvince, setFilterProvince] = useState('');
+  const [filterYear, setFilterYear] = useState('');
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState('');
   const [answers, setAnswers] = useState({});
@@ -267,6 +272,9 @@ export default function EnglishReadingPage() {
         const list = Array.isArray(res?.data) ? res.data : (res?.data ? [res.data] : []);
         setReadings(list);
         setActiveIndex(0);
+        setFilterMode('all');
+        setFilterProvince('');
+        setFilterYear('');
       })
       .catch((e) => setFailed(e?.message || '阅读内容加载失败'))
       .finally(() => setLoading(false));
@@ -276,7 +284,21 @@ export default function EnglishReadingPage() {
     load();
   }, [load]);
 
-  const reading = readings[activeIndex] || null;
+  const options = useMemo(() => examOptions(readings), [readings]);
+  const visibleReadings = useMemo(
+    () => filterByExam(readings, { mode: filterMode, province: filterProvince, year: filterYear }),
+    [readings, filterMode, filterProvince, filterYear],
+  );
+  useEffect(() => {
+    setActiveIndex(0);
+    setAnswers({});
+    setSubmitted(false);
+    setShowZh(false);
+    setSummary(null);
+    setLastAnswered(0);
+    setLastRecord(null);
+  }, [filterMode, filterProvince, filterYear]);
+  const reading = visibleReadings[activeIndex] || null;
   const questions = reading?.questions || [];
 
   const switchArticle = (index) => {
@@ -290,7 +312,7 @@ export default function EnglishReadingPage() {
     startedAtRef.current = Date.now();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
-  const hasNext = activeIndex < readings.length - 1;
+  const hasNext = activeIndex < visibleReadings.length - 1;
   const correctCount = questions.reduce(
     (sum, q, index) => sum + (answers[index] === q.answerIndex ? 1 : 0), 0,
   );
@@ -371,6 +393,15 @@ export default function EnglishReadingPage() {
           <div className="eng-read-empty-emoji">📖</div>
           <div className="eng-read-empty-title">{!unit ? '未选择单元' : failed || '暂无阅读内容'}</div>
           {failed && <button type="button" className="eng-read-btn" onClick={load}>重新加载</button>}
+          {(filterMode !== 'all' || filterProvince || filterYear) && (
+            <button
+              type="button"
+              className="eng-read-btn ghost"
+              onClick={() => { setFilterMode('all'); setFilterProvince(''); setFilterYear(''); }}
+            >
+              清除筛选
+            </button>
+          )}
           <button type="button" className="eng-read-btn ghost" onClick={() => navigate('/student/english')}>
             返回英语学习中心
           </button>
@@ -380,6 +411,7 @@ export default function EnglishReadingPage() {
   }
 
   const paragraphs = buildParagraphs(reading.passage);
+  const sourceMeta = examMeta(reading.source);
 
   return (
     <div className="eng-read-wrap" ref={wrapRef}>
@@ -404,14 +436,57 @@ export default function EnglishReadingPage() {
         )}
       </div>
 
-      {readings.length > 1 && (
-        <div className="eng-read-pager">第 {activeIndex + 1} / {readings.length} 篇 · 做完本篇点「下一篇」继续</div>
+      {readings.some((item) => item.source) && (
+        <div className="eng-read-filter">
+          <Radio.Group
+            value={filterMode}
+            onChange={(e) => setFilterMode(e.target.value)}
+            optionType="button"
+            buttonStyle="solid"
+            size="small"
+            options={[{ label: '全部', value: 'all' }, { label: '只看真题', value: 'exam' }]}
+          />
+          {options.provinces.length > 0 && (
+            <Select
+              allowClear
+              size="small"
+              placeholder="省份"
+              value={filterProvince || undefined}
+              onChange={(v) => setFilterProvince(v || '')}
+              options={options.provinces.map((p) => ({ label: p, value: p }))}
+              style={{ width: 130 }}
+            />
+          )}
+          {options.years.length > 0 && (
+            <Select
+              allowClear
+              size="small"
+              placeholder="年份"
+              value={filterYear || undefined}
+              onChange={(v) => setFilterYear(v || '')}
+              options={options.years.map((y) => ({ label: `${y} 年`, value: y }))}
+              style={{ width: 120 }}
+            />
+          )}
+          <span className="eng-read-filter-count">共 {visibleReadings.length} 篇</span>
+        </div>
+      )}
+
+      {visibleReadings.length > 1 && (
+        <div className="eng-read-pager">第 {activeIndex + 1} / {visibleReadings.length} 篇 · 做完本篇点「下一篇」继续</div>
       )}
 
       <div className="eng-read-main">
         <article className="eng-read-passage">
           <div className="eng-read-passage-top">
             <span className="eng-read-passage-tag">Read</span>
+            {reading.source && (
+              <span className={`eng-read-source ${sourceMeta.isExam ? 'is-exam' : ''}`} title={reading.source}>
+                {sourceMeta.isExam
+                  ? `真题${sourceMeta.year ? ` · ${sourceMeta.year}` : ''}${sourceMeta.province ? ` · ${sourceMeta.province}` : ''}`
+                  : reading.source}
+              </span>
+            )}
             {submitted && reading.passageZh && (
               <button type="button" className="eng-read-zh-toggle" onClick={() => setShowZh((v) => !v)}>
                 {showZh ? '隐藏译文' : '查看译文'}

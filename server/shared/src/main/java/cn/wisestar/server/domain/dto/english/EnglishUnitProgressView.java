@@ -55,6 +55,12 @@ public class EnglishUnitProgressView {
 	/** 句式加权熟悉度（按题型难度权重折算的单元均值，0~100） */
 	private Integer sentenceCoverage;
 
+	/** 语法加权覆盖度（按语法必做角度权重折算，0~100） */
+	private Integer grammarCoverage;
+
+	/** 语法是否完全掌握（语法必做角度全部答对过）：1 是、0 否 */
+	private Integer grammarFullyMastered;
+
 	/** 待巩固单词数（有练习记录但未达熟悉门槛） */
 	private Integer wordWeak;
 

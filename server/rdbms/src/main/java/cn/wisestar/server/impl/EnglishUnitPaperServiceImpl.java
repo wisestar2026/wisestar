@@ -7,6 +7,10 @@ import cn.wisestar.server.domain.dto.detect.DetectReportView;
 import cn.wisestar.server.domain.dto.english.EnglishDiagnosePaperView;
 import cn.wisestar.server.domain.dto.english.EnglishDiagnoseRequest;
 import cn.wisestar.server.domain.dto.english.EnglishDiagnoseSubmitRequest;
+import cn.wisestar.server.domain.dto.english.EnglishDetectPaperView;
+import cn.wisestar.server.domain.dto.english.EnglishDetectRequest;
+import cn.wisestar.server.domain.dto.english.EnglishDetectSubmitRequest;
+import cn.wisestar.server.domain.dto.english.EnglishClozeView;
 import cn.wisestar.server.domain.dto.english.EnglishSentenceExercise;
 import cn.wisestar.server.domain.dto.english.EnglishUnitPaperRequest;
 import cn.wisestar.server.domain.dto.english.EnglishUnitPaperSubmitRequest;
@@ -31,7 +35,13 @@ import cn.wisestar.server.mapper.KnowledgePointMapper;
 import cn.wisestar.server.mapper.SubjectMapper;
 import cn.wisestar.server.mapper.UserWeakKnowledgeMapper;
 import cn.wisestar.server.service.EnglishUnitPaperService;
+import cn.wisestar.server.service.EnglishUnitService;
 import cn.wisestar.server.service.EnglishPracticeRecordService;
+import cn.wisestar.server.service.EnglishLearningRuleService;
+import cn.wisestar.server.service.MemoryReviewService;
+import cn.wisestar.server.core.constant.ReviewConsts;
+import cn.wisestar.server.domain.dto.review.ReviewAnswerCommand;
+import cn.wisestar.server.impl.fsrs.ReviewDemand;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.JsonNode;
@@ -90,13 +100,20 @@ public class EnglishUnitPaperServiceImpl implements EnglishUnitPaperService {
 	private static final int MAX_EXAM_PER_UNIT = 30;
 
 	/** 诊断卷每档题量（三档共 24 题，覆盖更多单元与知识点） */
-	private static final int DIAGNOSE_PER_LEVEL = 8;
+	private static final int DIAGNOSE_DEFAULT_COUNT = 24;
 
-	private static final Map<String, String> LEVEL_LABELS = Map.of("D1", "基础", "D2", "进阶", "D3", "挑战");
+	private static final Map<String, String> LEVEL_LABELS = Map.of(
+			"D1", "入门", "D2", "基础", "D3", "提高", "D4", "进阶", "D5", "挑战");
 
 	private static final DateTimeFormatter TREND_DATE = DateTimeFormatter.ofPattern("MM-dd");
 
-	private static final List<String> LEVELS = List.of("D1", "D2", "D3");
+	private static final List<String> LEVELS = List.of("D1", "D2", "D3", "D4", "D5");
+
+	/** 诊断默认难度（基础→进阶→挑战）。 */
+	private static final List<String> DIAGNOSE_DEFAULT_LEVELS = List.of("D1", "D2", "D3");
+
+	/** 诊断默认参与模块。 */
+	private static final List<String> DIAGNOSE_DEFAULT_MODULES = List.of("单词", "句式", "语法");
 
 	private static final List<String> MODULES = List.of("单词", "句式", "语法");
 
@@ -165,6 +182,10 @@ public class EnglishUnitPaperServiceImpl implements EnglishUnitPaperService {
 	private final EnglishFusionQuestionFactory fusionQuestionFactory;
 
 	private final EnglishPracticeRecordService practiceRecordService;
+	private final EnglishLearningRuleService englishLearningRuleService;
+	private final MemoryReviewService memoryReviewService;
+
+	private final EnglishUnitService englishUnitService;
 
 	private final EnglishVocabScope vocabScope;
 
@@ -216,6 +237,13 @@ public class EnglishUnitPaperServiceImpl implements EnglishUnitPaperService {
 		if (StringUtils.hasText(request.getModule())) {
 			all.removeIf(q -> !request.getModule().equals(q.module));
 			exams.removeIf(q -> !request.getModule().equals(q.module));
+		}
+		// 难度筛选：D1~D5 精确档；easy= D1、medium = D2~D3、hard = D4~D5
+		if (StringUtils.hasText(request.getDifficulty())) {
+			Set<String> allowed = difficultyLevels(request.getDifficulty());
+			all.removeIf(q -> !allowed.contains(normalizeDifficulty(q.tag.getDifficultySeed())));
+			exams.removeIf(q -> !allowed.contains(normalizeDifficulty(q.tag.getDifficultySeed())));
+			pronunciations.removeIf(q -> !allowed.contains(normalizeDifficulty(q.tag.getDifficultySeed())));
 		}
 		if (all.isEmpty() && exams.isEmpty() && pronunciations.isEmpty()) {
 			return Collections.emptyList();
@@ -663,6 +691,8 @@ public class EnglishUnitPaperServiceImpl implements EnglishUnitPaperService {
 		// 练习结果另存一份：保留最高分、上次答题与错题本；诊断报告仍由学习诊断单独产出
 		String userId = SecurityContextUtils.getUserId();
 		if (StringUtils.hasText(userId)) {
+			// 语法题按单元整体回写「语法单选 / 变形 / 改写」角度，语法通关进度据此计算。
+			recordGrammarAnswers(userId, request, questions, report);
 			String module = StringUtils.hasText(request.getModule()) ? request.getModule().trim().toLowerCase() : "unit";
 			try {
 				practiceRecordService.recordFromReport(userId, module, request.getVersion(), request.getGrade(),
@@ -675,6 +705,66 @@ public class EnglishUnitPaperServiceImpl implements EnglishUnitPaperService {
 		return report;
 	}
 
+	/**
+	 * 语法作答回写：同一单元的语法题共享一个知识点 ID，按题型换算成考察角度。
+	 */
+	private void recordGrammarAnswers(String userId, EnglishUnitPaperSubmitRequest request, Map<String, Q> questions,
+			DetectReportView report) {
+		if (report.getDetails() == null || report.getDetails().isEmpty()) {
+			return;
+		}
+		String unitKey = EnglishExamAngle.unitGrammarKey(request.getVersion(), request.getGrade(), request.getTerm(),
+				request.getUnit());
+		Map<String, DetectReportView.Detail> detailByKey = new HashMap<>();
+		for (DetectReportView.Detail detail : report.getDetails()) {
+			if (detail.getQuestionId() != null) {
+				detailByKey.put(detail.getQuestionId(), detail);
+			}
+		}
+		for (EnglishUnitPaperSubmitRequest.Item item : request.getItems()) {
+			Q q = questions.get(item.getContentKey());
+			DetectReportView.Detail detail = detailByKey.get(item.getContentKey());
+			if (q == null || detail == null || !"语法".equals(q.tag.getModule())) {
+				continue;
+			}
+			boolean correct = Integer.valueOf(1).equals(detail.getCorrect());
+			String angle = grammarAngleOf(q.tag.getQuestionType());
+			try {
+				englishLearningRuleService.recordAnswer(userId, EnglishExamAngle.MODULE_GRAMMAR, unitKey, angle, correct,
+						"practice", true);
+				ReviewAnswerCommand review = new ReviewAnswerCommand();
+				review.setModule(ReviewConsts.MODULE_GRAMMAR);
+				review.setKnowledgeId(unitKey);
+				review.setAngle(angle);
+				review.setDemand(ReviewDemand.of(angle, "practice"));
+				review.setCorrect(correct);
+				review.setFirstAttempt(true);
+				memoryReviewService.recordAnswer(userId, review);
+			}
+			catch (Exception e) {
+				log.warn("语法作答回写失败 unit={} key={}: {}", request.getUnit(), item.getContentKey(), e.getMessage());
+			}
+		}
+	}
+
+	/** 语法题型 → 考察角度。 */
+	private String grammarAngleOf(String questionType) {
+		String type = questionType == null ? "" : questionType;
+		if (type.contains("连词成句") || type.contains("改写")) {
+			return EnglishExamAngle.GRAMMAR_REWRITE;
+		}
+		if (type.contains("变形") || type.contains("填空")) {
+			return EnglishExamAngle.GRAMMAR_TRANSFORM;
+		}
+		if (type.contains("判断")) {
+			return EnglishExamAngle.GRAMMAR_JUDGE;
+		}
+		if (type.contains("规则")) {
+			return EnglishExamAngle.GRAMMAR_RULE_ID;
+		}
+		return EnglishExamAngle.GRAMMAR_CHOICE;
+	}
+
 	@Override
 	public EnglishDiagnosePaperView diagnosePaper(EnglishDiagnoseRequest request) {
 		EnglishDiagnosePaperView paper = new EnglishDiagnosePaperView();
@@ -685,17 +775,51 @@ public class EnglishUnitPaperServiceImpl implements EnglishUnitPaperService {
 		if (units.isEmpty()) {
 			return paper;
 		}
-		List<Q> all = loadQuestions(request.getVersion(), request.getGrade(), request.getTerm(), units);
+		List<Q> all = new ArrayList<>(loadQuestions(request.getVersion(), request.getGrade(), request.getTerm(), units));
 		if (all.isEmpty()) {
 			return paper;
 		}
 		paper.setTitle("英语学习诊断");
+		// 诊断只考单词、句式、语法；阅读与完形属专项，不进入诊断。
+		List<String> modules = request.getModules() == null || request.getModules().isEmpty()
+				? DIAGNOSE_DEFAULT_MODULES : request.getModules();
+		all.removeIf(q -> modules.stream().noneMatch(m -> m.equals(q.module)));
+		List<String> levels = request.getDifficulties() == null || request.getDifficulties().isEmpty()
+				? new ArrayList<>(DIAGNOSE_DEFAULT_LEVELS) : request.getDifficulties().stream()
+						.map(this::normalizeDifficulty).distinct().sorted().collect(Collectors.toList());
+		levels.retainAll(LEVELS);
+		if (all.isEmpty() || levels.isEmpty()) {
+			return paper;
+		}
+		int limit = request.getQuestionCount() == null ? DIAGNOSE_DEFAULT_COUNT
+				: Math.max(8, Math.min(request.getQuestionCount(), 40));
 		String userId = SecurityContextUtils.getUserId();
 		long seed = (userId == null ? 0 : userId.hashCode()) * 31L
 				+ java.time.LocalDate.now().toString().hashCode();
 		Set<String> used = new LinkedHashSet<>();
-		for (String level : LEVELS) {
-			List<Q> picked = pickLevel(all, level, DIAGNOSE_PER_LEVEL, used, seed);
+		Map<String, List<Q>> byLevel = new LinkedHashMap<>();
+		int quota = Math.max(1, limit / levels.size());
+		for (String level : levels) {
+			List<Q> picked = pickLevel(all, level, quota, used, seed);
+			byLevel.put(level, picked);
+		}
+		// 各档题量不足时，从剩余题目补足总题量。
+		int pickedTotal = byLevel.values().stream().mapToInt(List::size).sum();
+		if (pickedTotal < limit) {
+			List<Q> rest = all.stream().filter(q -> !used.contains(q.tag.getContentKey()))
+					.collect(Collectors.toList());
+			Collections.shuffle(rest, new Random(seed));
+			for (Q q : rest) {
+				if (pickedTotal >= limit) {
+					break;
+				}
+				byLevel.computeIfAbsent(normalizeDifficulty(q.tag.getDifficultySeed()), key -> new ArrayList<>()).add(q);
+				used.add(q.tag.getContentKey());
+				pickedTotal++;
+			}
+		}
+		for (String level : levels) {
+			List<Q> picked = byLevel.getOrDefault(level, Collections.emptyList());
 			if (picked.isEmpty()) {
 				continue;
 			}
@@ -720,15 +844,22 @@ public class EnglishUnitPaperServiceImpl implements EnglishUnitPaperService {
 		if (keys.isEmpty()) {
 			return report;
 		}
+		Map<String, String> chapterByKey = new LinkedHashMap<>();
 		List<EnglishContentTag> tags = tagMapper.selectList(Wrappers.<EnglishContentTag>lambdaQuery()
 				.in(EnglishContentTag::getContentKey, keys));
-		if (tags.isEmpty()) {
-			return report;
+		for (EnglishContentTag tag : tags) {
+			if (StringUtils.hasText(tag.getContentKey()) && StringUtils.hasText(tag.getUnit())) {
+				chapterByKey.put(tag.getContentKey(), tag.getUnit());
+			}
 		}
-		Map<String, String> chapterByKey = tags.stream().collect(Collectors.toMap(
-				EnglishContentTag::getContentKey, EnglishContentTag::getUnit, (a, b) -> a));
-		List<String> units = chapterByKey.values().stream().filter(StringUtils::hasText)
-				.distinct().collect(Collectors.toList());
+		List<String> units = new ArrayList<>(chapterByKey.values());
+		units = units.stream().filter(StringUtils::hasText).distinct().collect(Collectors.toList());
+		if (units.isEmpty()) {
+			units = unitsFromKeys(keys, request.getTerm());
+		}
+		if (units.isEmpty()) {
+			units = allContentUnits(request.getVersion(), request.getGrade(), request.getTerm());
+		}
 		Map<String, Q> questions = loadQuestions(request.getVersion(), request.getGrade(), request.getTerm(),
 				units).stream().collect(Collectors.toMap(q -> q.tag.getContentKey(), q -> q, (a, b) -> a));
 		report = buildReport(request.getVersion(), request.getGrade(), request.getTerm(), questions,
@@ -744,6 +875,264 @@ public class EnglishUnitPaperServiceImpl implements EnglishUnitPaperService {
 		return report;
 	}
 
+	@Override
+	public EnglishDetectPaperView detectPaper(EnglishDetectRequest request) {
+		EnglishDetectPaperView paper = new EnglishDetectPaperView();
+		if (request == null) {
+			return paper;
+		}
+		List<String> units = request.getUnits() == null || request.getUnits().isEmpty()
+				? allContentUnits(request.getVersion(), request.getGrade(), request.getTerm())
+				: request.getUnits().stream().filter(StringUtils::hasText).map(String::trim)
+						.distinct().collect(Collectors.toList());
+		if (units.isEmpty()) {
+			return paper;
+		}
+		List<Q> all = loadQuestions(request.getVersion(), request.getGrade(), request.getTerm(), units);
+		// 检测只考单词、句式、语法；阅读属专项练习。
+		all.removeIf(q -> !MODULES.contains(q.module));
+		if (StringUtils.hasText(request.getDifficulty())) {
+			Set<String> allowed = difficultyLevels(request.getDifficulty());
+			all.removeIf(q -> !allowed.contains(normalizeDifficulty(q.tag.getDifficultySeed())));
+		}
+		int limit = request.getQuestionCount() == null ? 10
+				: Math.max(1, Math.min(request.getQuestionCount(), 40));
+		long seed = (SecurityContextUtils.getUserId() == null ? 0 : SecurityContextUtils.getUserId().hashCode())
+				* 31L + java.time.LocalDate.now().toString().hashCode();
+		Collections.shuffle(all, new Random(seed));
+		// 单元轮转取题，尽量覆盖不同单元
+		List<Q> picked = new ArrayList<>(limit);
+		Set<String> pickedUnits = new LinkedHashSet<>();
+		for (int round = 0; round < 2 && picked.size() < limit; round++) {
+			for (Q q : all) {
+				if (picked.size() >= limit) {
+					break;
+				}
+				if (picked.contains(q)) {
+					continue;
+				}
+				if (round == 0 && !pickedUnits.add(q.tag.getUnit())) {
+					continue;
+				}
+				picked.add(q);
+			}
+		}
+		paper.setQuestions(picked.stream().map(this::toView).collect(Collectors.toList()));
+		// 完形：仅在已有缓存时附加，整篇作为一道大题。
+		if (!Boolean.FALSE.equals(request.getIncludeCloze())) {
+			for (String unit : units) {
+				EnglishClozeView cloze = cachedCloze(request.getVersion(), request.getGrade(), request.getTerm(), unit);
+				if (cloze == null) {
+					continue;
+				}
+				EnglishClozeView paperCloze = objectMapper.convertValue(cloze, EnglishClozeView.class);
+				if (paperCloze.getBlanks() != null) {
+					for (EnglishClozeView.Blank blank : paperCloze.getBlanks()) {
+						blank.setAnswerIndex(null);
+						blank.setExplanation(null);
+					}
+				}
+				paper.setCloze(paperCloze);
+				paper.setClozeUnit(unit);
+				break;
+			}
+		}
+		return paper;
+	}
+
+	@Override
+	public DetectReportView detectSubmit(EnglishDetectSubmitRequest request) {
+		DetectReportView report = new DetectReportView();
+		if (request == null) {
+			return report;
+		}
+		List<EnglishUnitPaperSubmitRequest.Item> items = request.getItems() == null
+				? Collections.emptyList() : request.getItems();
+		if (!items.isEmpty()) {
+			List<String> keys = items.stream().map(EnglishUnitPaperSubmitRequest.Item::getContentKey)
+					.filter(StringUtils::hasText).distinct().collect(Collectors.toList());
+			Map<String, String> chapterByKey = new LinkedHashMap<>();
+			List<EnglishContentTag> tags = tagMapper.selectList(Wrappers.<EnglishContentTag>lambdaQuery()
+					.in(EnglishContentTag::getContentKey, keys));
+			for (EnglishContentTag tag : tags) {
+				if (StringUtils.hasText(tag.getContentKey()) && StringUtils.hasText(tag.getUnit())) {
+					chapterByKey.put(tag.getContentKey(), tag.getUnit());
+				}
+			}
+			List<String> units = request.getUnits() == null || request.getUnits().isEmpty()
+					? unitsFromKeys(keys, request.getTerm()) : request.getUnits().stream().filter(StringUtils::hasText).map(String::trim)
+							.distinct().collect(Collectors.toList());
+			if (units.isEmpty()) {
+				units = allContentUnits(request.getVersion(), request.getGrade(), request.getTerm());
+			}
+			Map<String, Q> questions = loadQuestions(request.getVersion(), request.getGrade(), request.getTerm(), units)
+					.stream().collect(Collectors.toMap(q -> q.tag.getContentKey(), q -> q, (a, b) -> a));
+			report = buildReport(request.getVersion(), request.getGrade(), request.getTerm(), questions,
+					items, chapterByKey, null, false);
+		}
+		appendClozeReport(report, request);
+		report.setDetectType("STAGE");
+		return report;
+	}
+
+	/**
+	 * 完形整篇判分：15 空计入报告总题数与逐题解析。
+	 */
+	private void appendClozeReport(DetectReportView report, EnglishDetectSubmitRequest request) {
+		if (!StringUtils.hasText(request.getClozeUnit()) || request.getClozeAnswers() == null
+				|| request.getClozeAnswers().isEmpty()) {
+			return;
+		}
+		EnglishClozeView cloze = cachedCloze(request.getVersion(), request.getGrade(), request.getTerm(),
+				request.getClozeUnit());
+		if (cloze == null || cloze.getBlanks() == null || cloze.getBlanks().isEmpty()) {
+			return;
+		}
+		String title = StringUtils.hasText(cloze.getTitle()) ? cloze.getTitle() : "完形填空";
+		int correctCount = 0;
+		int total = 0;
+		for (EnglishClozeView.Blank blank : cloze.getBlanks()) {
+			if (blank.getNo() == null || blank.getOptions() == null || blank.getOptions().isEmpty()) {
+				continue;
+			}
+			Integer student = request.getClozeAnswers().get(String.valueOf(blank.getNo()));
+			int answer = blank.getAnswerIndex() == null ? -1 : blank.getAnswerIndex();
+			boolean right = student != null && student == answer;
+			total++;
+			if (right) {
+				correctCount++;
+			}
+			DetectReportView.Detail detail = new DetectReportView.Detail();
+			detail.setQuestionId("cloze:" + request.getClozeUnit() + ":" + blank.getNo());
+			detail.setChapter("完形填空");
+			detail.setKnowledgePoint(title);
+			detail.setQuestionType("Radio");
+			detail.setCorrect(right ? 1 : 0);
+			detail.setMastery(right ? "掌握" : "漏洞");
+			detail.setScore(right ? 100 : 0);
+			if (answer >= 0 && answer < blank.getOptions().size()) {
+				detail.setCorrectAnswers(List.of(blank.getOptions().get(answer)));
+			}
+			detail.setStudentAnswer(student != null && student >= 0 && student < blank.getOptions().size()
+					? blank.getOptions().get(student) : "（未作答）");
+			detail.setAnalysis(blank.getExplanation());
+			report.getDetails().add(detail);
+		}
+		if (total == 0) {
+			return;
+		}
+		DetectReportView.ChapterStat chapter = new DetectReportView.ChapterStat();
+		chapter.setName("完形填空");
+		chapter.setCorrect(correctCount);
+		chapter.setTotal(total);
+		chapter.setAccuracy(Math.round(correctCount * 100f / total));
+		report.getChapterStats().add(chapter);
+		report.setTotal(report.getTotal() + total);
+		report.setCorrect(report.getCorrect() + correctCount);
+		report.setMastered(report.getMastered() + correctCount);
+		report.setFlawed(report.getFlawed() + (total - correctCount));
+		if (report.getTotal() > 0) {
+			report.setAccuracy(Math.round(report.getCorrect() * 100f / report.getTotal()));
+		}
+	}
+
+	/** 读取指定单元已缓存的完形（带答案，选项顺序与完形页一致）；无缓存返回 null。 */
+	private EnglishClozeView cachedCloze(String version, String grade, String term, String unit) {
+		EnglishScenarioPack pack = scenarioPackMapper.selectOne(Wrappers.<EnglishScenarioPack>lambdaQuery()
+				.eq(EnglishScenarioPack::getVersion, version)
+				.eq(EnglishScenarioPack::getGrade, grade)
+				.eq(EnglishScenarioPack::getTerm, term)
+				.eq(EnglishScenarioPack::getUnit, unit)
+				.last("limit 1"));
+		if (pack == null || !StringUtils.hasText(pack.getClozeContent())) {
+			return null;
+		}
+		try {
+			JsonNode root = objectMapper.readTree(pack.getClozeContent());
+			JsonNode article = root.path("articles");
+			if (article.isArray() && article.size() > 0) {
+				article = article.get(0);
+			}
+			else if (!article.isObject()) {
+				article = root;
+			}
+			EnglishClozeView view = objectMapper.treeToValue(article, EnglishClozeView.class);
+			if (view.getBlanks() == null) {
+				return null;
+			}
+			for (EnglishClozeView.Blank blank : view.getBlanks()) {
+				if (blank.getOptions() == null) {
+					blank.setOptions(new ArrayList<>());
+				}
+				String key = "cloze:" + view.getTitle() + ":" + blank.getNo() + ":"
+						+ String.join("|", blank.getOptions());
+				blank.setAnswerIndex(EnglishOptionShuffler.shuffle(blank.getOptions(), blank.getAnswerIndex(), key));
+			}
+			return view;
+		}
+		catch (Exception e) {
+			log.warn("english detect cloze parse failed: {}", e.getMessage());
+			return null;
+		}
+	}
+
+	/**
+	 * 内容键里的单元：format = 模块:版本:年级:册别:单元:...，模块名自身可能带冒号，
+	 * 因此按册别定位单元，取不到时再找 Unit/Module/Welcome/Starter 开头的片段。
+	 */
+	private List<String> unitsFromKeys(List<String> keys, String term) {
+		Set<String> units = new LinkedHashSet<>();
+		for (String key : keys) {
+			if (!StringUtils.hasText(key)) {
+				continue;
+			}
+			String[] parts = key.split(":");
+			String unit = null;
+			if (StringUtils.hasText(term)) {
+				for (int i = 0; i + 1 < parts.length; i++) {
+					if (term.trim().equals(parts[i])) {
+						unit = parts[i + 1];
+						break;
+					}
+				}
+			}
+			if (!StringUtils.hasText(unit)) {
+				for (String part : parts) {
+					String lower = part.toLowerCase(java.util.Locale.ROOT);
+					if (lower.startsWith("unit ") || lower.startsWith("module ")
+							|| lower.startsWith("welcome") || lower.startsWith("starter")) {
+						unit = part;
+						break;
+					}
+				}
+			}
+			if (StringUtils.hasText(unit)) {
+				units.add(unit.trim());
+			}
+		}
+		return new ArrayList<>(units);
+	}
+
+	/** 当前版本/年级/册别下全部有内容的单元。 */
+	private List<String> allContentUnits(String version, String grade, String term) {
+		List<EnglishContentTag> tags = tagMapper.selectList(Wrappers.<EnglishContentTag>lambdaQuery()
+				.select(EnglishContentTag::getUnit)
+				.eq(StringUtils.hasText(version), EnglishContentTag::getVersion, version)
+				.eq(StringUtils.hasText(grade), EnglishContentTag::getGrade, grade)
+				.eq(StringUtils.hasText(term), EnglishContentTag::getTerm, term));
+		List<String> units = tags.stream().map(EnglishContentTag::getUnit).filter(StringUtils::hasText)
+				.map(String::trim).distinct().sorted().collect(Collectors.toList());
+		// 标签表只覆盖部分历史内容，缺失时从词库/句库/语法目录反推真实单元。
+		if (units.isEmpty() && StringUtils.hasText(version) && StringUtils.hasText(grade)
+				&& StringUtils.hasText(term)) {
+			units = englishUnitService.listByBook(version, grade, term).stream()
+					.map(cn.wisestar.server.domain.dto.english.EnglishUnitView::getUnit)
+					.filter(StringUtils::hasText).map(String::trim).distinct().sorted()
+					.collect(Collectors.toList());
+		}
+		return units;
+	}
+
 	/**
 	 * 诊断卷可选单元：显式指定优先，否则取当前版本/年级/册别的全部单元。
 	 */
@@ -752,14 +1141,7 @@ public class EnglishUnitPaperServiceImpl implements EnglishUnitPaperService {
 			return request.getUnits().stream().filter(StringUtils::hasText).map(String::trim)
 					.distinct().collect(Collectors.toList());
 		}
-		List<EnglishContentTag> tags = tagMapper.selectList(Wrappers.<EnglishContentTag>lambdaQuery()
-				.select(EnglishContentTag::getUnit)
-				.eq(StringUtils.hasText(request.getVersion()), EnglishContentTag::getVersion, request.getVersion())
-				.eq(StringUtils.hasText(request.getGrade()), EnglishContentTag::getGrade, request.getGrade())
-				.eq(StringUtils.hasText(request.getTerm()), EnglishContentTag::getTerm, request.getTerm())
-				.eq(EnglishContentTag::getIsExamQuestion, 1));
-		return tags.stream().map(EnglishContentTag::getUnit).filter(StringUtils::hasText).map(String::trim)
-				.distinct().sorted().collect(Collectors.toList());
+		return allContentUnits(request.getVersion(), request.getGrade(), request.getTerm());
 	}
 
 	/**
@@ -2041,6 +2423,30 @@ public class EnglishUnitPaperServiceImpl implements EnglishUnitPaperService {
 		return used;
 	}
 
+	/** 难度筛选：D1~D5；兼容 easy / medium / hard。 */
+	private Set<String> difficultyLevels(String difficulty) {
+		String value = difficulty == null ? "" : difficulty.trim().toLowerCase(Locale.ROOT);
+		if ("easy".equals(value)) {
+			return new LinkedHashSet<>(List.of("D1"));
+		}
+		if ("medium".equals(value)) {
+			return new LinkedHashSet<>(List.of("D2", "D3"));
+		}
+		if ("hard".equals(value)) {
+			return new LinkedHashSet<>(List.of("D4", "D5"));
+		}
+		return new LinkedHashSet<>(List.of(normalizeDifficulty(difficulty)));
+	}
+
+	/** 统一难度编码为 D1~D5，未知默认 D2。 */
+	private String normalizeDifficulty(String difficulty) {
+		if (!StringUtils.hasText(difficulty)) {
+			return "D2";
+		}
+		String value = difficulty.trim().toUpperCase(Locale.ROOT);
+		return LEVELS.contains(value) ? value : "D2";
+	}
+
 	private int difficultyRank(String difficulty) {
 		int index = difficulty == null ? -1 : LEVELS.indexOf(difficulty.trim().toUpperCase(Locale.ROOT));
 		return index < 0 ? LEVELS.size() : index;
@@ -2051,6 +2457,7 @@ public class EnglishUnitPaperServiceImpl implements EnglishUnitPaperService {
 		view.setId(q.tag.getContentKey());
 		view.setName(q.title);
 		view.setQuestionType(q.type);
+		view.setDifficulty(q.tag.getDifficultySeed());
 		view.setTag(new String[] { q.tag.getKnowledgePoint(), q.tag.getDifficultySeed() });
 		view.setSectionKey(q.sectionKey);
 		view.setSectionTitle(q.sectionTitle);

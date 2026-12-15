@@ -29,4 +29,13 @@ public class EnglishDiagnoseRequest {
 	/** 指定单元（为空时取当前年级/册别全部单元） */
 	private List<String> units = new ArrayList<>();
 
+	/** 题量，默认 24，范围 8~40 */
+	private Integer questionCount;
+
+	/** 参与题型（单词 / 句式 / 语法），为空默认三模块 */
+	private List<String> modules = new ArrayList<>();
+
+	/** 参与难度（D1~D5），为空默认 D1~D3 */
+	private List<String> difficulties = new ArrayList<>();
+
 }

@@ -18,11 +18,11 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { Button, Progress, Spin, message } from 'antd';
+import { Button, Checkbox, Progress, Radio, Select, Spin, message } from 'antd';
 import { LeftOutlined, PrinterOutlined, ThunderboltOutlined } from '@ant-design/icons';
 import useStudentStore from '../../stores/useStudentStore';
 import { getMyArchive } from '../../api/archive';
-import { getEnglishDiagnosePaper, submitEnglishDiagnose } from '../../api/englishStudent';
+import { getEnglishDiagnosePaper, getEnglishUnits, submitEnglishDiagnose } from '../../api/englishStudent';
 import { getDetectHistory } from '../../api/detect';
 import QuestionCard from '../../components/practice/QuestionCard';
 import EnglishQuizLayout from '../../components/student/EnglishQuizLayout';
@@ -31,7 +31,7 @@ import RichContent from '../../components/common/RichContent';
 import { formatCorrectAnswers, isAnsweredAnswer } from '../../utils/practiceHelpers';
 import './EnglishDiagnosePage.css';
 
-const LEVEL_COLOR = { D1: '#34c759', D2: '#2f8ae0', D3: '#f5a623' };
+const LEVEL_COLOR = { D1: '#34c759', D2: '#2f8ae0', D3: '#f5a623', D4: '#f97316', D5: '#ef4444' };
 
 function scoreColor(score) {
   if (score >= 85) return '#34c759';
@@ -151,6 +151,12 @@ export default function EnglishDiagnosePage() {
   const [report, setReport] = useState(null);
   const [archive, setArchive] = useState(null);
   const [startAt, setStartAt] = useState(0);
+  // 诊断配置：单元 / 题量 / 题型 / 难度
+  const [unitOptions, setUnitOptions] = useState([]);
+  const [configUnits, setConfigUnits] = useState(scopeUnits);
+  const [questionCount, setQuestionCount] = useState(24);
+  const [modules, setModules] = useState(['单词', '句式', '语法']);
+  const [difficulties, setDifficulties] = useState(['D1', 'D2', 'D3']);
 
   useEffect(() => {
     getMyArchive().then((res) => setArchive(res?.data || null)).catch(() => setArchive(null));
@@ -166,6 +172,20 @@ export default function EnglishDiagnosePage() {
   useEffect(() => {
     loadHistory();
   }, [loadHistory]);
+
+  // 可选单元：当前版本/年级/册别，带题量提示
+  useEffect(() => {
+    if (!version || !grade || !term) return;
+    getEnglishUnits({ version, grade, term })
+      .then((res) => {
+        const list = (res?.data || []).map((u) => ({
+          label: `${u.unit}（${(u.wordCount || 0) + (u.sentenceCount || 0) + (u.grammarCount || 0)} 题）`,
+          value: u.unit,
+        }));
+        setUnitOptions(list);
+      })
+      .catch(() => setUnitOptions([]));
+  }, [version, grade, term]);
 
   const questions = useMemo(() => sections.flatMap((section) => (
     section.questions.map((q) => ({ ...q, level: section.level, levelLabel: section.label }))
@@ -184,7 +204,10 @@ export default function EnglishDiagnosePage() {
         version,
         grade,
         term,
-        units: scopeUnits.length > 0 ? scopeUnits : undefined,
+        units: configUnits.length > 0 ? configUnits : undefined,
+        questionCount,
+        modules,
+        difficulties,
       });
       const list = (res?.data?.sections || []).filter((s) => s.questions?.length);
       if (list.length === 0) {
@@ -204,7 +227,7 @@ export default function EnglishDiagnosePage() {
     } finally {
       setLoading(false);
     }
-  }, [version, grade, term, scopeUnits]);
+  }, [version, grade, term, configUnits, questionCount, modules, difficulties]);
 
   // 记录选项改选次数：交给后端做「掌握 / 不稳定 / 漏洞」三态判定
   const handleAnswerChange = (id, value) => {
@@ -249,22 +272,57 @@ export default function EnglishDiagnosePage() {
       <div className="eng-diag-wrap sll-page-enter">
         <div className="eng-diag-intro">
           <div className="eng-diag-intro-badge">英语学习诊断</div>
-          <h1 className="eng-diag-intro-title">一次最多 24 题，看清孩子的英语掌握情况</h1>
+          <h1 className="eng-diag-intro-title">选好范围，一次看清孩子的英语掌握情况</h1>
           <p className="eng-diag-intro-desc">
-            诊断卷按基础、进阶、挑战三档递进，从当前册别所选单元抽取真实题目。
+            诊断卷按所选难度递进，从指定单元抽取真实题目；单元、题量、题型与难度都可自选。
             交卷后生成一份可打印的学习报告，包含综合得分、知识模块、能力分析与学习趋势，
             方便老师与家长一起看。
           </p>
-          {scopeUnits.length > 0 && (
-            <div className="eng-diag-intro-scope">本次范围：{scopeUnits.join(' / ')}</div>
-          )}
+          <div className="eng-diag-config">
+            <div className="eng-diag-config-row">
+              <span className="eng-diag-config-label">诊断单元</span>
+              <Select
+                mode="multiple"
+                allowClear
+                maxTagCount="responsive"
+                placeholder="不选则覆盖当前册别全部单元"
+                value={configUnits}
+                onChange={setConfigUnits}
+                options={unitOptions}
+                style={{ flex: 1 }}
+              />
+            </div>
+            <div className="eng-diag-config-row">
+              <span className="eng-diag-config-label">题量</span>
+              <Radio.Group value={questionCount} onChange={(e) => setQuestionCount(e.target.value)} optionType="button" buttonStyle="solid">
+                {[12, 24, 36].map((n) => <Radio.Button key={n} value={n}>{n} 题</Radio.Button>)}
+              </Radio.Group>
+            </div>
+            <div className="eng-diag-config-row">
+              <span className="eng-diag-config-label">题型</span>
+              <Checkbox.Group
+                value={modules}
+                onChange={(list) => setModules(list.length ? list : ['单词', '句式', '语法'])}
+                options={['单词', '句式', '语法']}
+              />
+            </div>
+            <div className="eng-diag-config-row">
+              <span className="eng-diag-config-label">难度</span>
+              <Checkbox.Group
+                value={difficulties}
+                onChange={(list) => setDifficulties(list.length ? list : ['D1', 'D2', 'D3'])}
+                options={['D1', 'D2', 'D3', 'D4', 'D5'].map((v) => ({ label: v, value: v }))}
+              />
+            </div>
+            <div className="eng-diag-config-tip">诊断只含单词、句式、语法；阅读与完形属专项练习，不进入诊断。</div>
+          </div>
           <div className="eng-diag-intro-grid">
             <div className="eng-diag-intro-item">
-              <span className="eng-diag-intro-num">24</span>
+              <span className="eng-diag-intro-num">{questionCount}</span>
               <span className="eng-diag-intro-label">道诊断题</span>
             </div>
             <div className="eng-diag-intro-item">
-              <span className="eng-diag-intro-num">3</span>
+              <span className="eng-diag-intro-num">{difficulties.length || 3}</span>
               <span className="eng-diag-intro-label">档难度递进</span>
             </div>
             <div className="eng-diag-intro-item">
@@ -273,9 +331,9 @@ export default function EnglishDiagnosePage() {
             </div>
           </div>
           <div className="eng-diag-intro-tips">
-            <div>基础 8 题：确认已学内容是否扎实</div>
-            <div>进阶 8 题：检验能否灵活运用</div>
-            <div>挑战 8 题：看下一步提升空间</div>
+            <div>D1~D2：确认已学内容是否扎实</div>
+            <div>D3：检验能否灵活运用</div>
+            <div>D4~D5：看下一步提升空间</div>
           </div>
           <Button
             type="primary"
@@ -454,7 +512,7 @@ export default function EnglishDiagnosePage() {
               <span className="eng-diag-chip" style={{ '--chip-color': '#ff5b5b' }}>漏洞 {rep.flawed}</span>
             </div>
             <div className="eng-diag-level-bars">
-              {(rep.difficultyStats || []).filter((d) => ['D1', 'D2', 'D3'].includes(d.name)).map((d) => (
+              {(rep.difficultyStats || []).filter((d) => LEVEL_COLOR[d.name]).map((d) => (
                 <div className="eng-diag-level-row" key={d.name}>
                   <span className="eng-diag-level-name" style={{ color: LEVEL_COLOR[d.name] }}>{d.name}</span>
                   <span className="eng-diag-bar-track">

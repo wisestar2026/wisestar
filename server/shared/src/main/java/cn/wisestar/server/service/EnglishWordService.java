@@ -43,9 +43,14 @@ public interface EnglishWordService {
 	 *
 	 * @param userId 用户 ID
 	 * @param limit 数量上限
+	 * @param version 教材版本（无已学词时按当前单元补足，可为空）
+	 * @param grade 年级（同上，可为空）
+	 * @param term 册别（同上，可为空）
+	 * @param unit 单元（同上，可为空）
 	 * @return 待巩固单词列表
 	 */
-	java.util.List<EnglishWordView> getDrillWords(String userId, int limit);
+	java.util.List<EnglishWordView> getDrillWords(String userId, int limit, String version, String grade,
+			String term, String unit);
 
 	/**
 	 * 是否已完成当天的强制巩固（按账号 + 自然日，跨设备生效）。

@@ -146,6 +146,13 @@ public class EnglishStudentServiceImpl implements EnglishStudentService {
 		// 单词通关口径与小节三阶一致，统一由规则服务计算，避免列表页与详情页数字打架
 		Map<String, EnglishUnitProgressView> wordPassSummary = englishLearningRuleService.wordPassSummary(userId,
 				version, grade, term);
+		// 语法按单元整体计算加权覆盖度（语法单选 / 变形 / 改写三个必做角度）
+		List<String> grammarKeys = new ArrayList<>();
+		for (EnglishUnitView unit : units) {
+			grammarKeys.add(EnglishExamAngle.unitGrammarKey(version, grade, term, unit.getUnit()));
+		}
+		Map<String, List<String>> grammarCorrectAngles = englishLearningRuleService.angleCorrect(userId,
+				EnglishExamAngle.MODULE_GRAMMAR, grammarKeys);
 		List<EnglishUnitProgressView> result = new ArrayList<>();
 		for (EnglishUnitView unit : units) {
 			EnglishUnitProgressView view = new EnglishUnitProgressView();
@@ -280,6 +287,11 @@ public class EnglishStudentServiceImpl implements EnglishStudentService {
 			view.setSentencePassRate(sentenceCount == 0 ? 0
 					: (int) Math.round(sentenceFullyMastered * 100.0 / sentenceCount));
 			view.setGrammarFinished(grammarFinished);
+			String grammarKey = EnglishExamAngle.unitGrammarKey(version, grade, term, unit.getUnit());
+			List<String> grammarCorrect = grammarCorrectAngles.get(grammarKey);
+			view.setGrammarCoverage(EnglishMastery.coverageRate(EnglishExamAngle.MODULE_GRAMMAR, grammarCorrect));
+			view.setGrammarFullyMastered(
+					EnglishMastery.fullyMastered(EnglishExamAngle.MODULE_GRAMMAR, grammarCorrect) ? 1 : 0);
 			view.setMastery(mastery);
 			view.setReviewDue(candidates.size());
 			view.setReviewDueWord(dueWord);

@@ -4,6 +4,9 @@ import cn.wisestar.server.domain.dto.detect.DetectReportView;
 import cn.wisestar.server.domain.dto.english.EnglishDiagnosePaperView;
 import cn.wisestar.server.domain.dto.english.EnglishDiagnoseRequest;
 import cn.wisestar.server.domain.dto.english.EnglishDiagnoseSubmitRequest;
+import cn.wisestar.server.domain.dto.english.EnglishDetectPaperView;
+import cn.wisestar.server.domain.dto.english.EnglishDetectRequest;
+import cn.wisestar.server.domain.dto.english.EnglishDetectSubmitRequest;
 import cn.wisestar.server.domain.dto.english.EnglishUnitPaperRequest;
 import cn.wisestar.server.domain.dto.english.EnglishUnitPaperSubmitRequest;
 import cn.wisestar.server.domain.dto.english.EnglishUnitPaperView;
@@ -62,5 +65,21 @@ public interface EnglishUnitPaperService {
 	 * @return 诊断报告（含学习趋势）
 	 */
 	DetectReportView diagnoseSubmit(EnglishDiagnoseSubmitRequest request);
+
+	/**
+	 * 英语知识点检测组卷：单词/句式/语法 + 可选完形整篇。
+	 *
+	 * @param request 组卷请求
+	 * @return 检测卷（剥离答案）
+	 */
+	EnglishDetectPaperView detectPaper(EnglishDetectRequest request);
+
+	/**
+	 * 英语知识点检测交卷：判分并生成检测报告（不入练习记录，不影响学习进度）。
+	 *
+	 * @param request 交卷请求
+	 * @return 检测报告
+	 */
+	DetectReportView detectSubmit(EnglishDetectSubmitRequest request);
 
 }

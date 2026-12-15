@@ -1966,3 +1966,69 @@ input.eng-dictation-field:focus {
   .eng-center .eng-mod-track { margin-top: calc(4 * var(--page-u)); }
   .eng-center .eng-mod-history { font-size: calc(13 * var(--page-u)); }
 }
+
+/* 今日学习汇报（精简版，一眼看明白） */
+.eng-daily-report {
+  margin-top: calc(14 * var(--page-u));
+  padding: calc(16 * var(--page-u)) calc(20 * var(--page-u));
+  border-radius: calc(18 * var(--page-u));
+  background: #fff;
+  box-shadow: 0 calc(8 * var(--page-u)) calc(22 * var(--page-u)) rgba(40, 110, 170, 0.1);
+}
+
+.eng-daily-report-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(12 * var(--page-u));
+}
+
+.eng-daily-report-title {
+  font-size: calc(19 * var(--page-u));
+  font-weight: 700;
+  color: #1f5c8b;
+}
+
+.eng-daily-report-unit {
+  font-size: calc(14 * var(--page-u));
+  color: #8aa2b5;
+}
+
+.eng-daily-report-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: calc(10 * var(--page-u));
+  margin: calc(12 * var(--page-u)) 0 calc(8 * var(--page-u));
+}
+
+.eng-daily-report-item {
+  display: flex;
+  flex-direction: column;
+  gap: calc(2 * var(--page-u));
+  padding: calc(10 * var(--page-u)) calc(12 * var(--page-u));
+  border-radius: calc(14 * var(--page-u));
+  background: #f5faff;
+}
+
+.eng-daily-report-item b {
+  font-size: calc(24 * var(--page-u));
+  color: #2f8ae0;
+  line-height: 1.1;
+}
+
+.eng-daily-report-item b small {
+  font-size: calc(14 * var(--page-u));
+  color: #8aa2b5;
+  font-weight: 500;
+}
+
+.eng-daily-report-item span {
+  font-size: calc(13 * var(--page-u));
+  color: #6b8296;
+}
+
+.eng-daily-report-tip {
+  font-size: calc(14 * var(--page-u));
+  line-height: 1.7;
+  color: #5d7c92;
+}

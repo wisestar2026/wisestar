@@ -26,6 +26,9 @@ import {
 import { ReloadOutlined, ThunderboltOutlined } from '@ant-design/icons';
 import useStudentStore from '../../stores/useStudentStore';
 import { getDetectUnits, generateDetectPaper, submitDetectPaper } from '../../api/detect';
+import {
+  generateEnglishDetectPaper, getEnglishUnits, submitEnglishDetectPaper,
+} from '../../api/englishStudent';
 import QuestionCard from '../../components/practice/QuestionCard';
 import QuestionPreview from '../../components/practice/QuestionPreview';
 import RichContent from '../../components/common/RichContent';
@@ -39,6 +42,74 @@ const DIFFICULTY_OPTIONS = [
   { label: '中等', value: 'medium' },
   { label: '困难', value: 'hard' },
 ];
+const ENGLISH_DIFFICULTY_OPTIONS = [
+  { label: '不限', value: '' },
+  { label: 'D1 入门', value: 'D1' },
+  { label: 'D2 基础', value: 'D2' },
+  { label: 'D3 提高', value: 'D3' },
+  { label: 'D4 进阶', value: 'D4' },
+  { label: 'D5 挑战', value: 'D5' },
+];
+
+/** 把含 {{n}} 的短文切成「普通文本 / 空位」片段 */
+function tokenizeCloze(passage) {
+  const text = String(passage || '');
+  const parts = [];
+  const regex = /\{\{\s*(\d+)\s*\}\}/g;
+  let last = 0;
+  let match = regex.exec(text);
+  while (match) {
+    if (match.index > last) parts.push({ type: 'text', text: text.slice(last, match.index) });
+    parts.push({ type: 'blank', no: Number(match[1]) });
+    last = regex.lastIndex;
+    match = regex.exec(text);
+  }
+  if (last < text.length) parts.push({ type: 'text', text: text.slice(last) });
+  return parts;
+}
+
+/** 英语检测中的完形整篇：一篇短文 + 15 个空的 4 选 1 */
+function DetectClozeCard({ cloze, answers, onChange }) {
+  if (!cloze) return null;
+  const blanks = cloze.blanks || [];
+  return (
+    <div className="kd-cloze">
+      <div className="kd-cloze-head">
+        <span className="kd-cloze-title">{cloze.title || '完形填空'}</span>
+        <span className="kd-cloze-tip">整篇算一道大题 · 共 {blanks.length} 空</span>
+      </div>
+      <div className="kd-cloze-passage">
+        {tokenizeCloze(cloze.passage).map((part, idx) => (part.type === 'text' ? (
+          <span key={idx}>{part.text}</span>
+        ) : (
+          <span key={idx} className={`kd-cloze-no ${answers[part.no] != null ? 'is-done' : ''}`}>
+            ({part.no})
+          </span>
+        )))}
+      </div>
+      <div className="kd-cloze-blanks">
+        {blanks.map((blank) => (
+          <div className="kd-cloze-row" key={blank.no}>
+            <span className="kd-cloze-row-no">{blank.no}</span>
+            <Radio.Group
+              value={answers[blank.no]}
+              onChange={(e) => onChange(blank.no, e.target.value)}
+              optionType="button"
+              buttonStyle="solid"
+              size="small"
+            >
+              {(blank.options || []).map((opt, i) => (
+                <Radio.Button key={`${blank.no}-${i}`} value={i}>
+                  {String.fromCharCode(65 + i)}. {opt}
+                </Radio.Button>
+              ))}
+            </Radio.Group>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export default function KnowledgeDetectPage() {
   const navigate = useNavigate();
@@ -49,6 +120,7 @@ export default function KnowledgeDetectPage() {
   const grade = useStudentStore((s) => s.grade);
   const term = useStudentStore((s) => s.term);
   const version = useStudentStore((s) => s.version);
+  const isEnglish = activeSubject === '1003' || activeSubject === 'english';
 
   // 步骤：config 配置 → answer 作答 → report 报告
   const [step, setStep] = useState('config');
@@ -59,6 +131,10 @@ export default function KnowledgeDetectPage() {
   const [selectedUnits, setSelectedUnits] = useState([]);
   const [count, setCount] = useState(10);
   const [difficulty, setDifficulty] = useState('');
+  // 英语检测附加的一整篇完形填空
+  const [cloze, setCloze] = useState(null);
+  const [clozeUnit, setClozeUnit] = useState('');
+  const [clozeAnswers, setClozeAnswers] = useState({});
 
   // ---- 作答态 ----
   const [questions, setQuestions] = useState([]);
@@ -77,7 +153,16 @@ export default function KnowledgeDetectPage() {
       return;
     }
     setUnitsLoading(true);
-    getDetectUnits({ subjectId: activeSubject, grade, term })
+    const request = isEnglish
+      ? getEnglishUnits({ version, grade, term }).then((res) => ({
+        data: (res?.data || []).map((u) => ({
+          id: u.unit,
+          name: u.unit,
+          questionCount: (u.wordCount || 0) + (u.sentenceCount || 0) + (u.grammarCount || 0),
+        })),
+      }))
+      : getDetectUnits({ subjectId: activeSubject, grade, term });
+    request
       .then((res) => {
         const list = res?.data || [];
         setUnits(list);
@@ -93,7 +178,7 @@ export default function KnowledgeDetectPage() {
       })
       .catch(() => message.error('单元加载失败'))
       .finally(() => setUnitsLoading(false));
-  }, [activeSubject, grade, term, presetUnit, presetUnitIdsParam]);
+  }, [activeSubject, grade, term, version, isEnglish, presetUnit, presetUnitIdsParam]);
 
   useEffect(() => {
     loadUnits();
@@ -118,6 +203,32 @@ export default function KnowledgeDetectPage() {
     }
     setGenerating(true);
     try {
+      if (isEnglish) {
+        const res = await generateEnglishDetectPaper({
+          version,
+          grade,
+          term,
+          units: selectedUnits,
+          questionCount: count,
+          difficulty: difficulty || undefined,
+          includeCloze: true,
+        });
+        const list = res?.data?.questions || [];
+        const paperCloze = res?.data?.cloze || null;
+        if (list.length === 0 && !paperCloze) {
+          message.warning('所选条件下暂无题目，请调整单元或难度');
+          return;
+        }
+        setQuestions(list);
+        setCloze(paperCloze);
+        setClozeUnit(res?.data?.clozeUnit || '');
+        setClozeAnswers({});
+        setAnswers({});
+        setCurrent(0);
+        setReport(null);
+        setStep('answer');
+        return;
+      }
       const res = await generateDetectPaper({
         subjectId: activeSubject,
         grade,
@@ -132,6 +243,9 @@ export default function KnowledgeDetectPage() {
         return;
       }
       setQuestions(list);
+      setCloze(null);
+      setClozeUnit('');
+      setClozeAnswers({});
       setAnswers({});
       setCurrent(0);
       setReport(null);
@@ -147,10 +261,27 @@ export default function KnowledgeDetectPage() {
   const handleSubmit = async () => {
     const items = questions.map((q) => ({
       questionId: q.id,
+      contentKey: q.id,
       answer: answers[q.id] || {},
     }));
     setSubmitting(true);
     try {
+      if (isEnglish) {
+        const res = await submitEnglishDetectPaper({
+          version,
+          grade,
+          term,
+          units: selectedUnits,
+          items,
+          clozeUnit: cloze ? clozeUnit : undefined,
+          clozeArticleNo: cloze?.articleNo,
+          clozeAnswers,
+        });
+        setReport(res?.data || null);
+        setStep('report');
+        message.success('检测完成，已生成诊断报告');
+        return;
+      }
       const res = await submitDetectPaper({
         items,
         subjectId: activeSubject,
@@ -250,7 +381,7 @@ export default function KnowledgeDetectPage() {
               onChange={(e) => setDifficulty(e.target.value)}
               optionType="button"
               buttonStyle="solid"
-              options={DIFFICULTY_OPTIONS}
+              options={isEnglish ? ENGLISH_DIFFICULTY_OPTIONS : DIFFICULTY_OPTIONS}
             />
           </div>
         </div>
@@ -267,12 +398,16 @@ export default function KnowledgeDetectPage() {
   // ============================ 渲染：作答 ============================
   if (step === 'answer') {
     const q = questions[current];
+    const clozeBlanks = cloze?.blanks || [];
+    const clozeDone = clozeBlanks.length > 0 && clozeBlanks.every((b) => clozeAnswers[b.no] != null);
+    const totalItems = questions.length + (cloze ? 1 : 0);
+    const isClozeStep = cloze && current >= questions.length;
     const answeredCount = questions.filter((item) => {
       const a = answers[item.id];
       return a && ((a.type === 'option' && a.optionId)
         || (a.type === 'options' && a.optionIds?.length > 0)
         || (a.type === 'text' && String(a.text || '').trim()));
-    }).length;
+    }).length + (clozeDone ? 1 : 0);
     return (
       <div className="kd-wrap kd-answer-wrap sll-page-enter">
         <div className="kd-answer-top">
@@ -281,11 +416,11 @@ export default function KnowledgeDetectPage() {
             知识点检测
           </div>
           <div className="kd-answer-meta">
-            已作答 {answeredCount} / {questions.length}
+            已作答 {answeredCount} / {totalItems}
           </div>
         </div>
         <Progress
-          percent={Math.round((answeredCount / questions.length) * 100)}
+          percent={Math.round((answeredCount / Math.max(1, totalItems)) * 100)}
           showInfo={false}
           strokeColor="#2f8ae0"
           style={{ marginBottom: 16 }}
@@ -309,24 +444,41 @@ export default function KnowledgeDetectPage() {
               </button>
             );
           })}
+          {cloze && (
+            <button
+              type="button"
+              className={`kd-nav-dot ${isClozeStep ? 'is-current' : ''} ${clozeDone ? 'is-done' : ''}`}
+              onClick={() => setCurrent(questions.length)}
+            >
+              完形
+            </button>
+          )}
         </div>
 
         <div className="kd-question-box quiz-stage">
-          <QuestionCard
-            question={{ ...q, template: q.schema }}
-            index={current + 1}
-            total={questions.length}
-            value={answers[q.id]}
-            onChange={(v) => setAnswers((prev) => ({ ...prev, [q.id]: v }))}
-            judgeMode={false}
-          />
+          {isClozeStep ? (
+            <DetectClozeCard
+              cloze={cloze}
+              answers={clozeAnswers}
+              onChange={(no, value) => setClozeAnswers((prev) => ({ ...prev, [no]: value }))}
+            />
+          ) : (
+            <QuestionCard
+              question={{ ...q, template: q.schema }}
+              index={current + 1}
+              total={totalItems}
+              value={answers[q.id]}
+              onChange={(v) => setAnswers((prev) => ({ ...prev, [q.id]: v }))}
+              judgeMode={false}
+            />
+          )}
         </div>
 
         <div className="kd-answer-actions">
           <Button size="large" disabled={current === 0} onClick={() => setCurrent((c) => c - 1)}>
             上一题
           </Button>
-          {current < questions.length - 1 ? (
+          {current < totalItems - 1 ? (
             <Button type="primary" size="large" onClick={() => setCurrent((c) => c + 1)}>
               下一题
             </Button>

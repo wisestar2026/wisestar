@@ -19,6 +19,7 @@ import { Button } from 'antd';
 import { PrinterOutlined } from '@ant-design/icons';
 import { getMyArchive } from '../../api/archive';
 import { getGrowthCompare, getGrowthTimeline } from '../../api/growth';
+import { getEnglishUnits } from '../../api/englishStudent';
 import useStudentStore from '../../stores/useStudentStore';
 import './StudentMyArchivePage.css';
 
@@ -27,7 +28,11 @@ export default function StudentMyArchivePage() {
   const [loading, setLoading] = useState(true);
   const [compare, setCompare] = useState(null);
   const [timeline, setTimeline] = useState([]);
+  const [englishUnits, setEnglishUnits] = useState([]);
   const activeSubject = useStudentStore((s) => s.activeSubject);
+  const version = useStudentStore((s) => s.version);
+  const grade = useStudentStore((s) => s.grade);
+  const term = useStudentStore((s) => s.term);
 
   useEffect(() => {
     getMyArchive()
@@ -41,6 +46,18 @@ export default function StudentMyArchivePage() {
     getGrowthCompare(params).then((res) => setCompare(res?.data || null)).catch(() => setCompare(null));
     getGrowthTimeline(params).then((res) => setTimeline(res?.data || [])).catch(() => setTimeline([]));
   }, [activeSubject]);
+
+  // 英语学科：展示「已经掌握了哪些内容」，与英语中心同一 coverage 口径
+  const isEnglish = activeSubject === '1003' || activeSubject === 'english';
+  useEffect(() => {
+    if (!isEnglish || !version || !grade || !term) {
+      setEnglishUnits([]);
+      return;
+    }
+    getEnglishUnits({ version, grade, term })
+      .then((res) => setEnglishUnits(res?.data || []))
+      .catch(() => setEnglishUnits([]));
+  }, [isEnglish, version, grade, term]);
 
   const today = detail?.today;
 
@@ -91,6 +108,24 @@ export default function StudentMyArchivePage() {
             : <span className="my-archive-empty">暂无薄弱知识点，继续保持！</span>}
         </div>
       </div>
+
+      {/* 三、英语掌握内容（按单元汇总，精简展示） */}
+      {isEnglish && englishUnits.length > 0 && (
+        <div className="sll-card my-archive-section">
+          <h3 className="my-archive-section-title">英语掌握内容</h3>
+          <div className="my-archive-meta" style={{ marginBottom: 8 }}>
+            按单元统计「必做题型全部答对」的掌握情况，和英语学习中心的进度条同一口径。
+          </div>
+          <div className="my-archive-tags">
+            {englishUnits.map((u) => (
+              <span key={u.unit} className="my-archive-chip">
+                {u.unit} · 单词 {u.wordCoverage || 0}% · 句式 {u.sentenceCoverage || 0}% · 语法 {u.grammarCoverage || 0}%
+                {u.wordFullyMastered >= (u.wordCount || 0) && u.wordCount > 0 ? ' · 单词已掌握' : ''}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* 三、成长对比（以学前检测为基线） */}
       {compare?.hasBaseline && (

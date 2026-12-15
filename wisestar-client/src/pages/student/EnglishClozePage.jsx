@@ -10,9 +10,9 @@
  * 被谁引用: App.jsx 路由表；入口来自英语学习中心模块卡
  */
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { Spin, message } from 'antd';
+import { Radio, Select, Spin, message } from 'antd';
 import useStudentStore from '../../stores/useStudentStore';
 import {
   getEnglishCloze,
@@ -20,6 +20,7 @@ import {
   recordEnglishPractice,
 } from '../../api/englishStudent';
 import { PracticeRecordModal } from '../../components/student/EnglishPracticeResult';
+import { examMeta, examOptions, filterByExam } from '../../utils/examSource';
 import HandRaiseButton from '../../components/student/HandRaiseButton';
 import './EnglishClozePage.css';
 
@@ -92,6 +93,10 @@ export default function EnglishClozePage() {
 
   const [clozes, setClozes] = useState([]);
   const [activeIndex, setActiveIndex] = useState(0);
+  // 真题筛选：全部 / 只看真题 + 省份 + 年份
+  const [filterMode, setFilterMode] = useState('all');
+  const [filterProvince, setFilterProvince] = useState('');
+  const [filterYear, setFilterYear] = useState('');
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState('');
   const [answers, setAnswers] = useState({});
@@ -156,6 +161,9 @@ export default function EnglishClozePage() {
         const list = Array.isArray(res?.data) ? res.data : (res?.data ? [res.data] : []);
         setClozes(list);
         setActiveIndex(0);
+        setFilterMode('all');
+        setFilterProvince('');
+        setFilterYear('');
       })
       .catch((e) => setFailed(e?.message || '完形填空加载失败'))
       .finally(() => setLoading(false));
@@ -165,9 +173,25 @@ export default function EnglishClozePage() {
     load();
   }, [load]);
 
-  const article = clozes[activeIndex] || null;
+  const options = useMemo(() => examOptions(clozes), [clozes]);
+  const visibleClozes = useMemo(
+    () => filterByExam(clozes, { mode: filterMode, province: filterProvince, year: filterYear }),
+    [clozes, filterMode, filterProvince, filterYear],
+  );
+  useEffect(() => {
+    setActiveIndex(0);
+    setAnswers({});
+    setSubmitted(false);
+    setShowZh(false);
+    setSummary(null);
+    setLastAnswered(0);
+    setFocusNo(0);
+    setLastRecord(null);
+  }, [filterMode, filterProvince, filterYear]);
+  const article = visibleClozes[activeIndex] || null;
   const blanks = article?.blanks || [];
   const articleNo = article?.articleNo || activeIndex + 1;
+  const sourceMeta = examMeta(article?.source);
 
   const resetAnswerState = () => {
     setAnswers({});
@@ -186,7 +210,7 @@ export default function EnglishClozePage() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const hasNext = activeIndex < clozes.length - 1;
+  const hasNext = activeIndex < visibleClozes.length - 1;
   const answeredCount = blanks.filter((b) => answers[b.no] != null).length;
   const correctCount = blanks.reduce(
     (sum, b) => sum + (answers[b.no] === b.answerIndex ? 1 : 0), 0,
@@ -280,6 +304,15 @@ export default function EnglishClozePage() {
         <div className="eng-cloze-empty">
           <div className="eng-cloze-empty-title">{!unit ? '未选择单元' : failed || '暂无完形填空内容'}</div>
           {failed && <button type="button" className="eng-cloze-btn" onClick={load}>重新加载</button>}
+          {(filterMode !== 'all' || filterProvince || filterYear) && (
+            <button
+              type="button"
+              className="eng-cloze-btn ghost"
+              onClick={() => { setFilterMode('all'); setFilterProvince(''); setFilterYear(''); }}
+            >
+              清除筛选
+            </button>
+          )}
           <button type="button" className="eng-cloze-btn ghost" onClick={() => navigate('/student/english')}>
             返回英语学习中心
           </button>
@@ -315,14 +348,57 @@ export default function EnglishClozePage() {
         )}
       </div>
 
-      {clozes.length > 1 && (
-        <div className="eng-cloze-pager">第 {activeIndex + 1} / {clozes.length} 篇 · 做完本篇点「下一篇」继续</div>
+      {clozes.some((item) => item.source) && (
+        <div className="eng-cloze-filter">
+          <Radio.Group
+            value={filterMode}
+            onChange={(e) => setFilterMode(e.target.value)}
+            optionType="button"
+            buttonStyle="solid"
+            size="small"
+            options={[{ label: '全部', value: 'all' }, { label: '只看真题', value: 'exam' }]}
+          />
+          {options.provinces.length > 0 && (
+            <Select
+              allowClear
+              size="small"
+              placeholder="省份"
+              value={filterProvince || undefined}
+              onChange={(v) => setFilterProvince(v || '')}
+              options={options.provinces.map((p) => ({ label: p, value: p }))}
+              style={{ width: 130 }}
+            />
+          )}
+          {options.years.length > 0 && (
+            <Select
+              allowClear
+              size="small"
+              placeholder="年份"
+              value={filterYear || undefined}
+              onChange={(v) => setFilterYear(v || '')}
+              options={options.years.map((y) => ({ label: `${y} 年`, value: y }))}
+              style={{ width: 120 }}
+            />
+          )}
+          <span className="eng-cloze-filter-count">共 {visibleClozes.length} 篇</span>
+        </div>
+      )}
+
+      {visibleClozes.length > 1 && (
+        <div className="eng-cloze-pager">第 {activeIndex + 1} / {visibleClozes.length} 篇 · 做完本篇点「下一篇」继续</div>
       )}
 
       <div className="eng-cloze-main">
         <article className="eng-cloze-passage">
           <div className="eng-cloze-passage-top">
             <span className="eng-cloze-passage-tag">Cloze</span>
+            {article.source && (
+              <span className={`eng-cloze-source ${sourceMeta.isExam ? 'is-exam' : ''}`} title={article.source}>
+                {sourceMeta.isExam
+                  ? `真题${sourceMeta.year ? ` · ${sourceMeta.year}` : ''}${sourceMeta.province ? ` · ${sourceMeta.province}` : ''}`
+                  : article.source}
+              </span>
+            )}
             {submitted && article.passageZh && (
               <button type="button" className="eng-cloze-zh-toggle" onClick={() => setShowZh((v) => !v)}>
                 {showZh ? '隐藏译文' : '查看译文'}
@@ -429,7 +505,7 @@ export default function EnglishClozePage() {
             <button type="button" className="eng-cloze-btn ghost" onClick={() => navigate('/student/english/review')}>去错题本</button>
           </>
         )}
-        {submitted && !hasNext && clozes.length > 1 && (
+        {submitted && !hasNext && visibleClozes.length > 1 && (
           <span className="eng-cloze-finish-tip">本单元完形已全部完成</span>
         )}
         <button type="button" className="eng-cloze-btn ghost" onClick={() => navigate('/student/english')}>返回学习中心</button>

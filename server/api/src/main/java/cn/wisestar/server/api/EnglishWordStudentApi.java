@@ -41,13 +41,19 @@ public class EnglishWordStudentApi {
 	 * 学生端：进入学习前强制巩固的单词（最近答错 + 复习到期，排除已熟悉）。
 	 *
 	 * @param limit 数量上限
+	 * @param version 教材版本（无已学词时按当前单元补足）
+	 * @param grade 年级（无已学词时按当前单元补足）
+	 * @param term 册别（无已学词时按当前单元补足）
+	 * @param unit 单元（无已学词时按当前单元补足）
 	 * @return 待巩固单词列表
 	 */
 	@GetMapping("/drill")
 	@PreAuthorize("isAuthenticated()")
-	public List<EnglishWordView> drillWords(@RequestParam(defaultValue = "10") Integer limit) {
+	public List<EnglishWordView> drillWords(@RequestParam(defaultValue = "10") Integer limit,
+			@RequestParam(required = false) String version, @RequestParam(required = false) String grade,
+			@RequestParam(required = false) String term, @RequestParam(required = false) String unit) {
 		String userId = SecurityContextUtils.getUserId();
-		return englishWordService.getDrillWords(userId, limit);
+		return englishWordService.getDrillWords(userId, limit, version, grade, term, unit);
 	}
 
 	/**

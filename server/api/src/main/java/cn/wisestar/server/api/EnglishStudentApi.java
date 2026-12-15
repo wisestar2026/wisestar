@@ -5,6 +5,9 @@ import cn.wisestar.server.domain.dto.detect.DetectReportView;
 import cn.wisestar.server.domain.dto.english.EnglishDiagnosePaperView;
 import cn.wisestar.server.domain.dto.english.EnglishDiagnoseRequest;
 import cn.wisestar.server.domain.dto.english.EnglishDiagnoseSubmitRequest;
+import cn.wisestar.server.domain.dto.english.EnglishDetectPaperView;
+import cn.wisestar.server.domain.dto.english.EnglishDetectRequest;
+import cn.wisestar.server.domain.dto.english.EnglishDetectSubmitRequest;
 import cn.wisestar.server.domain.dto.english.EnglishGrammarView;
 import cn.wisestar.server.domain.dto.english.EnglishLearnStateRequest;
 import cn.wisestar.server.domain.dto.english.EnglishPatternScenarioView;
@@ -478,6 +481,24 @@ public class EnglishStudentApi {
 	@PreAuthorize("isAuthenticated()")
 	public DetectReportView diagnoseSubmit(@RequestBody EnglishDiagnoseSubmitRequest request) {
 		return unitPaperService.diagnoseSubmit(request);
+	}
+
+	/**
+	 * 英语知识点检测组卷：单词/句式/语法 + 可选完形整篇。
+	 */
+	@PostMapping("/detect-paper")
+	@PreAuthorize("isAuthenticated()")
+	public EnglishDetectPaperView detectPaper(@RequestBody EnglishDetectRequest request) {
+		return unitPaperService.detectPaper(request);
+	}
+
+	/**
+	 * 英语知识点检测交卷：生成检测报告（不写练习记录，不影响学习进度）。
+	 */
+	@PostMapping("/detect-submit")
+	@PreAuthorize("isAuthenticated()")
+	public DetectReportView detectSubmit(@RequestBody EnglishDetectSubmitRequest request) {
+		return unitPaperService.detectSubmit(request);
 	}
 
 	/**

@@ -259,3 +259,81 @@
 .kd-dim-bar { flex: 1; height: calc(8 * var(--page-u)); border-radius: calc(999 * var(--page-u)); background: #e2eefb; overflow: hidden; }
 .kd-dim-bar span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #63b8ff, #3d8bfd); }
 .kd-dim-value { width: calc(26 * var(--page-u)); flex: none; text-align: right; font-size: calc(18 * var(--page-u)); font-weight: 800; color: #2f5d8a; }
+
+/* 英语检测中的完形整篇 */
+.kd-cloze {
+  display: flex;
+  flex-direction: column;
+  gap: calc(14 * var(--page-u));
+}
+
+.kd-cloze-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(12 * var(--page-u));
+  border-bottom: 1px dashed #dbe8f4;
+  padding-bottom: calc(8 * var(--page-u));
+}
+
+.kd-cloze-title {
+  font-size: calc(20 * var(--page-u));
+  font-weight: 700;
+  color: #1f5c8b;
+}
+
+.kd-cloze-tip {
+  font-size: calc(15 * var(--page-u));
+  color: #8aa2b5;
+}
+
+.kd-cloze-passage {
+  font-size: calc(17 * var(--page-u));
+  line-height: 2;
+  color: #2b4256;
+  white-space: pre-wrap;
+}
+
+.kd-cloze-no {
+  display: inline-block;
+  min-width: calc(34 * var(--page-u));
+  padding: 0 calc(6 * var(--page-u));
+  margin: 0 calc(2 * var(--page-u));
+  border-bottom: 2px solid #b9d4ea;
+  color: #2f8ae0;
+  font-weight: 700;
+  text-align: center;
+}
+
+.kd-cloze-no.is-done {
+  border-bottom-color: #34c759;
+  color: #1f9d4d;
+}
+
+.kd-cloze-blanks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(320 * var(--page-u)), 1fr));
+  gap: calc(10 * var(--page-u));
+  max-height: calc(360 * var(--page-u));
+  overflow-y: auto;
+  padding-right: calc(6 * var(--page-u));
+}
+
+.kd-cloze-row {
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--page-u));
+  font-size: calc(15 * var(--page-u));
+}
+
+.kd-cloze-row-no {
+  flex: none;
+  width: calc(26 * var(--page-u));
+  height: calc(26 * var(--page-u));
+  line-height: calc(26 * var(--page-u));
+  border-radius: 50%;
+  background: #eaf4ff;
+  color: #2f6fa0;
+  font-weight: 700;
+  text-align: center;
+}

@@ -28,9 +28,13 @@ import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 /**
@@ -248,57 +252,91 @@ public class EnglishWordServiceImpl implements EnglishWordService {
 	}
 
 	@Override
-	public List<EnglishWordView> getDrillWords(String userId, int limit) {
+	public List<EnglishWordView> getDrillWords(String userId, int limit, String version, String grade,
+			String term, String unit) {
 		if (userId == null || limit <= 0) {
 			return new ArrayList<>();
 		}
-		// 第一批：最近答错（wrongCount>0）或复习到期（nextReviewTime<=now），且尚未熟悉的单词，优先复习
-		List<EnglishWordBook> books = new ArrayList<>(englishWordBookMapper.selectList(
+		int size = Math.min(limit, 10);
+		List<EnglishWordBook> books = new ArrayList<>();
+		Set<String> seenBookIds = new LinkedHashSet<>();
+		// 第一批：最近答错（wrongCount>0）或复习到期（nextReviewTime<=now），且尚未熟悉的单词
+		List<EnglishWordBook> due = englishWordBookMapper.selectList(
 				Wrappers.<EnglishWordBook>lambdaQuery()
 						.eq(EnglishWordBook::getUserId, userId)
 						.lt(EnglishWordBook::getFamiliarity, DRILL_FAMILIARITY_CEILING)
 						.and(w -> w.gt(EnglishWordBook::getWrongCount, 0)
-								.or().le(EnglishWordBook::getNextReviewTime, new java.util.Date()))
+								.or().le(EnglishWordBook::getNextReviewTime, new Date()))
 						.orderByDesc(EnglishWordBook::getUpdateAt)
-						.last("LIMIT " + limit)));
-		if (books.isEmpty()) {
-			return new ArrayList<>();
-		}
-		// 应多尽多：到期/答错不足上限（10）时，用其它尚未熟悉的单词补足，按熟练度低、复习时间早优先。
-		// 仅在已有复习对象时才补，避免「无到期词也强制弹窗」；补足后总数仍不超过 limit。
-		if (books.size() < limit) {
+						.last("LIMIT " + size));
+		appendBooks(books, seenBookIds, due, size);
+		// 每天必弹 10 词：到期/答错不足时，用其它尚未熟悉的已学词按熟练度低、复习时间早补足。
+		if (books.size() < size) {
 			List<EnglishWordBook> extra = englishWordBookMapper.selectList(
 					Wrappers.<EnglishWordBook>lambdaQuery()
 							.eq(EnglishWordBook::getUserId, userId)
 							.lt(EnglishWordBook::getFamiliarity, DRILL_FAMILIARITY_CEILING)
 							.orderByAsc(EnglishWordBook::getFamiliarity)
 							.orderByAsc(EnglishWordBook::getNextReviewTime)
-							.last("LIMIT " + (limit * 2)));
-			for (EnglishWordBook candidate : extra) {
-				if (books.size() >= limit) {
-					break;
+							.last("LIMIT " + (size * 3)));
+			appendBooks(books, seenBookIds, extra, size);
+		}
+		List<EnglishWordView> views = new ArrayList<>();
+		Set<String> seenSpell = new HashSet<>();
+		if (!books.isEmpty()) {
+			List<String> wordIds = books.stream().map(EnglishWordBook::getWordId).collect(Collectors.toList());
+			Map<String, EnglishWord> byId = new LinkedHashMap<>();
+			englishWordMapper.selectBatchIds(wordIds).forEach(w -> byId.put(w.getId(), w));
+			for (EnglishWordBook book : books) {
+				EnglishWord word = byId.get(book.getWordId());
+				if (word == null || !seenSpell.add(spellKey(word.getSpell()))) {
+					continue;
 				}
-				String candidateId = candidate.getId();
-				boolean exists = books.stream().anyMatch(b -> b.getId().equals(candidateId));
-				if (!exists) {
-					books.add(candidate);
-				}
+				views.add(toView(word));
 			}
 		}
-		List<String> wordIds = books.stream()
-				.map(EnglishWordBook::getWordId)
-				.collect(Collectors.toList());
-		Map<String, EnglishWord> byId = new LinkedHashMap<>();
-		englishWordMapper.selectBatchIds(wordIds).forEach(w -> byId.put(w.getId(), w));
-		List<EnglishWordView> views = new ArrayList<>();
-		for (EnglishWordBook book : books) {
-			EnglishWord word = byId.get(book.getWordId());
-			if (word != null) {
-				views.add(toView(word));
+		// 已学词不足 10 个时用当前单元词库兜底，保证每天仍有完整的 10 词巩固。
+		if (views.size() < size && hasText(version) && hasText(grade) && hasText(term) && hasText(unit)) {
+			List<EnglishWord> unitWords = englishWordMapper.selectList(
+					Wrappers.<EnglishWord>lambdaQuery()
+							.eq(EnglishWord::getVersion, version)
+							.eq(EnglishWord::getGrade, grade)
+							.eq(EnglishWord::getTerm, term)
+							.eq(EnglishWord::getUnit, unit)
+							.orderByAsc(EnglishWord::getSection)
+							.orderByAsc(EnglishWord::getSpell));
+			for (EnglishWord word : unitWords) {
+				if (views.size() >= size) {
+					break;
+				}
+				if (seenSpell.add(spellKey(word.getSpell()))) {
+					views.add(toView(word));
+				}
 			}
 		}
 		fillFamiliarity(userId, views);
 		return views;
+	}
+
+	/** 追加单词本并去重，保持到期/答错词在前的顺序。 */
+	private void appendBooks(List<EnglishWordBook> target, Set<String> seen, List<EnglishWordBook> source,
+			int limit) {
+		for (EnglishWordBook book : source) {
+			if (target.size() >= limit) {
+				return;
+			}
+			if (book.getId() != null && seen.add(book.getId())) {
+				target.add(book);
+			}
+		}
+	}
+
+	private String spellKey(String spell) {
+		return spell == null ? "" : spell.trim().toLowerCase(Locale.ROOT);
+	}
+
+	private boolean hasText(String value) {
+		return value != null && !value.isBlank();
 	}
 
 	@Override

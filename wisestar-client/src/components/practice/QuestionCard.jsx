@@ -62,6 +62,7 @@ const TYPE_LABELS = {
 // 难度映射
 const DIFFICULTY_LABELS = {
   easy: ['简单', 'green'], medium: ['中等', 'orange'], hard: ['困难', 'red'],
+  D1: ['入门', 'green'], D2: ['基础', 'cyan'], D3: ['提高', 'blue'], D4: ['进阶', 'orange'], D5: ['挑战', 'red'],
 };
 
 export default function QuestionCard({

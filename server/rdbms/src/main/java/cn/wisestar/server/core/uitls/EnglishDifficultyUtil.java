@@ -90,9 +90,9 @@ public final class EnglishDifficultyUtil {
 			return level;
 		}
 
-		/** D1~D3，供只接受三档标签的场景使用 */
+		/** D1~D5 细分档位（五档题目难度） */
 		public String getDLevel() {
-			return "D" + level;
+			return "D" + rank;
 		}
 
 		/** easy / medium / hard */

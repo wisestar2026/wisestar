@@ -35,4 +35,7 @@ public class EnglishUnitPaperRequest {
 	/** 题量，默认 20，最大 30 */
 	private Integer questionCount;
 
+	/** 难度筛选：D1~D5；兼容 easy / medium / hard */
+	private String difficulty;
+
 }
