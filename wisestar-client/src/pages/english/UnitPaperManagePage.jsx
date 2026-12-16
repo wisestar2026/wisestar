@@ -17,7 +17,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Button, Card, Checkbox, Empty, Radio, Select, Space, Spin, Tag, Typography, message } from 'antd';
 import { PrinterOutlined, ThunderboltOutlined } from '@ant-design/icons';
 import { getDetectUnits, generateDetectPaper } from '../../api/detect';
-import { generateEnglishWrongPaper, searchEnglishPaperStudents } from '../../api/englishPaper';
+import { generateEnglishWrongPaper, searchEnglishPaperStudents, getEnglishPaperStudentOptions } from '../../api/englishPaper';
 import RichContent from '../../components/common/RichContent';
 import { ENGLISH_GRADES } from '../../utils/englishOptions';
 import './UnitPaperManagePage.css';
@@ -193,6 +193,12 @@ export default function UnitPaperManagePage() {
   const [searching, setSearching] = useState(false);
   const searchTimer = useRef(null);
 
+  const [paperOptions, setPaperOptions] = useState({ modules: [], units: [] });
+  const [loadingOptions, setLoadingOptions] = useState(false);
+  const [paperModules, setPaperModules] = useState([]);
+  const [paperUnits, setPaperUnits] = useState([]);
+  const [prioritizeWeak, setPrioritizeWeak] = useState(true);
+
   const [generating, setGenerating] = useState(false);
   const [questions, setQuestions] = useState(null); // null=未组卷；[]=无题
   const [wrongPaper, setWrongPaper] = useState(null);
@@ -251,6 +257,22 @@ export default function UnitPaperManagePage() {
     searchTimer.current = setTimeout(() => loadStudents(value), 300);
   };
 
+  const loadStudentOptions = useCallback(async (studentId) => {
+    if (!studentId) {
+      setPaperOptions({ modules: [], units: [] });
+      return;
+    }
+    setLoadingOptions(true);
+    try {
+      const res = await getEnglishPaperStudentOptions(studentId);
+      setPaperOptions(dataOf(res) || { modules: [], units: [] });
+    } catch {
+      setPaperOptions({ modules: [], units: [] });
+    } finally {
+      setLoadingOptions(false);
+    }
+  }, []);
+
   const resetPaper = () => {
     setQuestions(null);
     setWrongPaper(null);
@@ -269,6 +291,9 @@ export default function UnitPaperManagePage() {
         const res = await generateEnglishWrongPaper({
           studentId: student.id,
           questionCount,
+          modules: paperModules,
+          units: paperUnits,
+          prioritizeWeak,
         });
         setWrongPaper(dataOf(res) || null);
         setQuestions(null);
@@ -343,6 +368,7 @@ export default function UnitPaperManagePage() {
               />
             </>
           ) : (
+            <>
             <Select
               showSearch
               allowClear
@@ -358,6 +384,9 @@ export default function UnitPaperManagePage() {
               onChange={(value) => {
                 const picked = students.find((s) => s.id === value) || null;
                 setStudent(picked);
+                setPaperModules([]);
+                setPaperUnits([]);
+                loadStudentOptions(picked?.id);
                 resetPaper();
               }}
               options={(student && !students.some((s) => s.id === student.id)
@@ -368,6 +397,40 @@ export default function UnitPaperManagePage() {
               }))}
               notFoundContent={searching ? <Spin size="small" /> : '无匹配学员'}
             />
+            <Select
+              mode="multiple"
+              allowClear
+              style={{ minWidth: 180 }}
+              placeholder="题型（默认全部）"
+              disabled={!student}
+              loading={loadingOptions}
+              value={paperModules}
+              onChange={setPaperModules}
+              options={(paperOptions.modules || []).map((m) => ({
+                value: m.value,
+                label: `${m.label}（${m.count}）`,
+              }))}
+              notFoundContent={loadingOptions ? <Spin size="small" /> : '暂无题型'}
+            />
+            <Select
+              mode="multiple"
+              allowClear
+              style={{ minWidth: 220 }}
+              placeholder="单元（默认全部，薄弱在前）"
+              disabled={!student}
+              loading={loadingOptions}
+              value={paperUnits}
+              onChange={setPaperUnits}
+              options={(paperOptions.units || []).map((u) => ({
+                value: u.value,
+                label: `${u.value}（${u.count} 错）`,
+              }))}
+              notFoundContent={loadingOptions ? <Spin size="small" /> : '暂无单元'}
+            />
+            <Checkbox checked={prioritizeWeak} onChange={(e) => setPrioritizeWeak(e.target.checked)}>
+              薄弱优先
+            </Checkbox>
+            </>
           )}
           <Select
             style={{ width: 120 }}
@@ -403,7 +466,7 @@ export default function UnitPaperManagePage() {
         <Card className="no-print">
           <Empty
             description={student
-              ? `点击「生成错题卷」按最近 ${questionCount} 道英语错题组卷，阅读/完形按整篇输出`
+              ? `按该学员最近 ${questionCount} 道英语错题组卷，可筛选题型/单元并优先薄弱错题；阅读/完形按整篇输出`
               : '请先搜索并选择学员'}
             image={Empty.PRESENTED_IMAGE_SIMPLE}
           />

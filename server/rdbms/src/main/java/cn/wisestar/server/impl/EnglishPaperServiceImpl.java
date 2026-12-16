@@ -2,6 +2,7 @@ package cn.wisestar.server.impl;
 
 import cn.wisestar.server.domain.dto.SurveySchema;
 import cn.wisestar.server.domain.dto.english.EnglishClozeView;
+import cn.wisestar.server.domain.dto.english.EnglishPaperOptionsView;
 import cn.wisestar.server.domain.dto.english.EnglishPaperRequest;
 import cn.wisestar.server.domain.dto.english.EnglishPaperStudentView;
 import cn.wisestar.server.domain.dto.english.EnglishPaperView;
@@ -22,7 +23,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
-import org.springframework.util.CollectionUtils;
 import org.springframework.util.StringUtils;
 
 import javax.validation.ValidationException;
@@ -31,6 +31,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -62,6 +63,17 @@ public class EnglishPaperServiceImpl implements EnglishPaperService {
 	private static final String TYPE_READING = "reading";
 
 	private static final String TYPE_CLOZE = "cloze";
+
+	private static final Map<String, String> MODULE_LABELS = new LinkedHashMap<>();
+
+	static {
+		MODULE_LABELS.put("reading", "阅读理解");
+		MODULE_LABELS.put("cloze", "完形填空");
+		MODULE_LABELS.put("unit", "单元练习");
+		MODULE_LABELS.put("word", "单词练习");
+		MODULE_LABELS.put("sentence", "句式练习");
+		MODULE_LABELS.put("grammar", "语法练习");
+	}
 
 	private static final Map<String, String> TYPE_LABELS = new LinkedHashMap<>();
 
@@ -114,6 +126,61 @@ public class EnglishPaperServiceImpl implements EnglishPaperService {
 	}
 
 	@Override
+	public EnglishPaperOptionsView studentOptions(String studentId) {
+		EnglishPaperOptionsView view = new EnglishPaperOptionsView();
+		if (!StringUtils.hasText(studentId)) {
+			view.setWrongCount(0);
+			return view;
+		}
+		List<EnglishWrongQuestion> wrongs = listActiveWrongs(studentId);
+		view.setWrongCount(wrongs.size());
+		Map<String, Integer> moduleCount = new LinkedHashMap<>();
+		Map<String, Integer> unitCount = new LinkedHashMap<>();
+		for (EnglishWrongQuestion wrong : wrongs) {
+			moduleCount.merge(moduleOf(wrong), 1, Integer::sum);
+			if (StringUtils.hasText(wrong.getUnit())) {
+				unitCount.merge(wrong.getUnit(), 1, Integer::sum);
+			}
+		}
+		moduleCount.entrySet().stream()
+				.sorted(Map.Entry.<String, Integer>comparingByValue().reversed())
+				.forEach(entry -> {
+					EnglishPaperOptionsView.ModuleOption option = new EnglishPaperOptionsView.ModuleOption();
+					option.setValue(entry.getKey());
+					option.setLabel(MODULE_LABELS.getOrDefault(entry.getKey(), entry.getKey()));
+					option.setCount(entry.getValue());
+					view.getModules().add(option);
+				});
+		unitCount.entrySet().stream()
+				.sorted(Map.Entry.<String, Integer>comparingByValue().reversed())
+				.forEach(entry -> {
+					EnglishPaperOptionsView.UnitOption option = new EnglishPaperOptionsView.UnitOption();
+					option.setValue(entry.getKey());
+					option.setCount(entry.getValue());
+					view.getUnits().add(option);
+				});
+		return view;
+	}
+
+	/** 该学员未消灭的英语错题。 */
+	private List<EnglishWrongQuestion> listActiveWrongs(String userId) {
+		List<EnglishWrongQuestion> list = wrongQuestionMapper.selectList(
+				Wrappers.<EnglishWrongQuestion>lambdaQuery()
+						.eq(EnglishWrongQuestion::getUserId, userId)
+						.eq(EnglishWrongQuestion::getEliminated, 0));
+		return list == null ? Collections.emptyList() : list;
+	}
+
+	/** 错题所属题型（module）：优先取持久化字段，缺失时按内容键推断。 */
+	private String moduleOf(EnglishWrongQuestion wrong) {
+		String module = wrong.getModule();
+		if (StringUtils.hasText(module)) {
+			return module.trim().toLowerCase();
+		}
+		return contentModule(wrong.getQuestionId());
+	}
+
+	@Override
 	public EnglishPaperView generateWrongPaper(EnglishPaperRequest request) {
 		EnglishPaperRequest req = request == null ? new EnglishPaperRequest() : request;
 		Student student = resolveStudent(req);
@@ -129,24 +196,57 @@ public class EnglishPaperServiceImpl implements EnglishPaperService {
 		view.setTitle(buildTitle(student));
 		view.setGeneratedAt(LocalDateTime.now().format(GENERATED_AT));
 
-		List<EnglishWrongQuestion> allWrongs = wrongQuestionMapper.selectList(
-				Wrappers.<EnglishWrongQuestion>lambdaQuery()
-						.eq(EnglishWrongQuestion::getUserId, student.getId())
-						.eq(EnglishWrongQuestion::getEliminated, 0)
-						.orderByDesc(EnglishWrongQuestion::getLastWrongTime));
-		view.setWrongQuestionCount(allWrongs == null ? 0 : allWrongs.size());
-		if (CollectionUtils.isEmpty(allWrongs)) {
-			addWarning(view, "该学员暂无未消灭的英语错题，请先完成英语练习或复习。");
+		List<EnglishWrongQuestion> allWrongs = listActiveWrongs(student.getId());
+		Set<String> moduleFilter = normalizeSet(req.getModules());
+		Set<String> unitFilter = normalizeSet(req.getUnits());
+		boolean prioritizeWeak = req.getPrioritizeWeak() == null || req.getPrioritizeWeak();
+
+		List<EnglishWrongQuestion> filtered = new ArrayList<>();
+		for (EnglishWrongQuestion wrong : allWrongs) {
+			if (!moduleFilter.isEmpty() && !moduleFilter.contains(moduleOf(wrong))) {
+				continue;
+			}
+			if (!unitFilter.isEmpty() && !unitFilter.contains(nullToEmpty(wrong.getUnit()).trim().toLowerCase())) {
+				continue;
+			}
+			filtered.add(wrong);
+		}
+		if (prioritizeWeak) {
+			// 薄弱优先：错误次数多者在前，其次最近做错时间新者在前
+			filtered.sort(Comparator
+					.comparingInt((EnglishWrongQuestion w) -> w.getWrongCount() == null ? 1 : w.getWrongCount())
+					.reversed()
+					.thenComparing(Comparator.comparingLong(
+							(EnglishWrongQuestion w) -> w.getLastWrongTime() == null ? 0L
+									: w.getLastWrongTime().getTime())
+							.reversed()));
+		}
+		else {
+			filtered.sort(Comparator.comparingLong(
+					(EnglishWrongQuestion w) -> w.getLastWrongTime() == null ? 0L
+							: w.getLastWrongTime().getTime())
+					.reversed());
+		}
+
+		view.setWrongQuestionCount(filtered.size());
+		if (filtered.isEmpty()) {
+			if (!moduleFilter.isEmpty() || !unitFilter.isEmpty()) {
+				addWarning(view, "所选题型/单元下没有该学员的错题，请调整筛选条件。");
+			}
+			else {
+				addWarning(view, "该学员暂无未消灭的英语错题，请先完成英语练习或复习。");
+			}
 			view.setQuestionCount(0);
 			return view;
 		}
 
 		int limit = req.getQuestionCount() == null ? DEFAULT_COUNT
 				: Math.max(1, Math.min(req.getQuestionCount(), MAX_COUNT));
-		List<EnglishWrongQuestion> wrongs = allWrongs.size() > limit
-				? new ArrayList<>(allWrongs.subList(0, limit)) : allWrongs;
-		if (allWrongs.size() > limit) {
-			addWarning(view, "按最近做错时间选取前 " + limit + " 道错题；阅读/完形按整篇展开，卷面题量会多于错题数。");
+		List<EnglishWrongQuestion> wrongs = filtered.size() > limit
+				? new ArrayList<>(filtered.subList(0, limit)) : filtered;
+		if (filtered.size() > limit) {
+			addWarning(view, "按" + (prioritizeWeak ? "薄弱优先" : "最近做错") + "选取前 " + limit
+					+ " 道错题；阅读/完形按整篇展开，卷面题量会多于错题数。");
 		}
 
 		Map<String, EnglishWrongQuestion> wrongByKey = new HashMap<>();
@@ -485,6 +585,20 @@ public class EnglishPaperServiceImpl implements EnglishPaperService {
 
 	private String nullToEmpty(String value) {
 		return value == null ? "" : value;
+	}
+
+	/** 过滤值规整为小写集合，空值自动忽略。 */
+	private Set<String> normalizeSet(List<String> values) {
+		Set<String> set = new HashSet<>();
+		if (values == null) {
+			return set;
+		}
+		for (String value : values) {
+			if (StringUtils.hasText(value)) {
+				set.add(value.trim().toLowerCase());
+			}
+		}
+		return set;
 	}
 
 	private static class ArticleRef {

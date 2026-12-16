@@ -1,5 +1,6 @@
 package cn.wisestar.server.api;
 
+import cn.wisestar.server.domain.dto.english.EnglishPaperOptionsView;
 import cn.wisestar.server.domain.dto.english.EnglishPaperRequest;
 import cn.wisestar.server.domain.dto.english.EnglishPaperStudentView;
 import cn.wisestar.server.domain.dto.english.EnglishPaperView;
@@ -42,6 +43,17 @@ public class EnglishPaperApi {
 	@PreAuthorize("hasAuthority('template:list')")
 	public List<EnglishPaperStudentView> students(@RequestParam(required = false) String keyword) {
 		return englishPaperService.searchStudents(keyword);
+	}
+
+	/**
+	 * 按学员未消灭错题汇总可选题型与单元（单元按错题数从多到少，薄弱优先）。
+	 *
+	 * <p><b>HTTP 方法 + 完整路径</b>：GET ${api.prefix}/english/paper/student-options?studentId=。</p>
+	 */
+	@GetMapping("/student-options")
+	@PreAuthorize("hasAuthority('template:list')")
+	public EnglishPaperOptionsView studentOptions(@RequestParam String studentId) {
+		return englishPaperService.studentOptions(studentId);
 	}
 
 	/**
