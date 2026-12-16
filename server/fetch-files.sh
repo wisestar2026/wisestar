@@ -7,7 +7,8 @@
 #   1. 从 GitHub Release 资产（一个 tar.gz 被切分为 9 片）下载、逐片
 #      sha256 校验、按序合并并解压，覆盖 data-20260930 之前的存量文件；
 #   2. 从仓库内 server/db-snapshot/media/ 复制 release 之后新增的非单词
-#      图片（10 月的 12 个文件），避免这些「后加的 t_file 记录」在新环境 404。
+#      图片（散图直接复制，wisestar-images-*.tar.gz 解压），避免这些「后加的
+#      t_file 记录」在新环境 404。
 #
 # 单词配图（约 60MB）不在备份范围，由 AI 重新生成。
 #
@@ -102,10 +103,16 @@ if [ "$SKIP_RELEASE" = "0" ]; then
   echo "==> 已恢复 $(ls "$TARGET_DIR" | wc -l) 个文件到 $TARGET_DIR"
 fi
 
-# release 之后新增的非单词图片（10 月上传，t_file 有记录但不在 release 内）。
+# release 之后新增的非单词图片（t_file 有记录但不在 release 内）。
+# 散图直接复制，wisestar-images-*.tar.gz 解压到目标目录。
 if [ -d "$MEDIA_DIR" ] && [ -n "$(ls -A "$MEDIA_DIR" 2>/dev/null)" ]; then
-  cp -a "$MEDIA_DIR/." "$TARGET_DIR/"
-  echo "==> 已补齐 $(ls "$MEDIA_DIR" | wc -l) 个增量媒体文件（db-snapshot/media）"
+  find "$MEDIA_DIR" -maxdepth 1 -type f ! -name '*.tar.gz' -exec cp -a {} "$TARGET_DIR/" \;
+  for archive in "$MEDIA_DIR"/*.tar.gz; do
+    [ -f "$archive" ] || continue
+    tar xzf "$archive" -C "$TARGET_DIR"
+    echo "==> 已解压 $(basename "$archive")"
+  done
+  echo "==> 已补齐增量媒体文件（db-snapshot/media）"
 fi
 
 echo "==> 目标目录共 $(ls "$TARGET_DIR" | wc -l) 个文件：$TARGET_DIR"
